@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// 机型（MVP 只有尼康 Z30，预留多机型）
+model Camera {
+  id          Int      @id @default(autoincrement())
+  name        String
+  slug        String   @unique
+  brand       String
+  description String?
+  coverImage  String?
+  isoMin      Int      @default(100)
+  isoMax      Int      @default(51200)
+  apertureMin Float    @default(1.2)
+  apertureMax Float    @default(22)
+  /// 快门单位统一为「秒」，0.00025 = 1/4000s
+  shutterMin  Float    @default(0.00025)
+  shutterMax  Float    @default(30)
+  sortOrder   Int      @default(0)
+  scenes      Scene[]
+  tutorials   Tutorial[]
+  presets     SimulatorPreset[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+/// 拍照场景指南
+model Scene {
+  id          Int      @id @default(autoincrement())
+  cameraId    Int
+  camera      Camera   @relation(fields: [cameraId], references: [id], onDelete: Cascade)
+  title       String
+  slug        String   @unique
+  /// portrait / landscape / night / food / street / other
+  category    String   @default("other")
+  coverImage  String?
+  summary     String?
+  recAperture String?
+  recShutter  String?
+  recIso      String?
+  /// string[]
+  steps       Json     @default("[]")
+  /// string[]
+  tips        Json     @default("[]")
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum TutorialCategory {
+  device
+  shooting
+}
+
+/// 图文教程
+model Tutorial {
+  id         Int              @id @default(autoincrement())
+  cameraId   Int
+  camera     Camera           @relation(fields: [cameraId], references: [id], onDelete: Cascade)
+  title      String
+  slug       String           @unique
+  coverImage String?
+  excerpt    String?
+  category   TutorialCategory @default(shooting)
+  /// Markdown 正文
+  content    String           @default("")
+  sortOrder  Int              @default(0)
+  published  Boolean          @default(false)
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+}
+
+/// 模拟器预设
+model SimulatorPreset {
+  id              Int      @id @default(autoincrement())
+  cameraId        Int
+  camera          Camera   @relation(fields: [cameraId], references: [id], onDelete: Cascade)
+  name            String
+  baseImage       String
+  defaultAperture Float    @default(2.8)
+  /// 秒，0.008 = 1/125s
+  defaultShutter  Float    @default(0.008)
+  defaultIso      Int      @default(400)
+  sortOrder       Int      @default(0)
+  published       Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+/// 管理员
+model Admin {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
