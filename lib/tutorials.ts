@@ -2,8 +2,8 @@
 export type TutorialCategoryValue = "device" | "shooting";
 
 export const TUTORIAL_CATEGORIES: { value: TutorialCategoryValue; label: string }[] = [
-  { value: "device", label: "相机操作" },
-  { value: "shooting", label: "拍摄技巧" },
+  { value: "device", label: "认识相机" },
+  { value: "shooting", label: "怎么拍" },
 ];
 
 /** 把 URL 参数转成合法分类，非法值一律当作「全部」 */

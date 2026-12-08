@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="620" viewBox="0 0 880 620" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="880" height="620" fill="none"/>
+
+  <!-- 机身轮廓 -->
+  <rect x="40" y="40" width="800" height="520" rx="28" fill="#e8eaed" stroke="#3f4653" stroke-width="3"/>
+  <!-- 顶部隆起（热靴区域） -->
+  <rect x="300" y="40" width="200" height="18" rx="6" fill="#dcdfe4" stroke="#3f4653" stroke-width="2"/>
+
+  <!-- 屏幕 -->
+  <rect x="78" y="80" width="410" height="430" rx="10" fill="#1f2937" stroke="#3f4653" stroke-width="3"/>
+  <rect x="92" y="94" width="382" height="402" rx="4" fill="#111827"/>
+  <!-- 屏幕内的模拟画面 -->
+  <defs>
+    <linearGradient id="screenSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+  </defs>
+  <rect x="92" y="94" width="382" height="402" rx="4" fill="url(#screenSky)"/>
+  <circle cx="200" cy="210" r="26" fill="#fde68a" opacity="0.95"/>
+  <path d="M92 380 L200 300 L300 370 L420 280 L474 330 L474 496 L92 496 Z" fill="#1f2937" opacity="0.85"/>
+  <!-- 屏幕上叠加的图标示意 -->
+  <rect x="104" y="106" width="86" height="22" rx="4" fill="#000" opacity="0.55"/>
+  <text x="112" y="122" font-size="13" fill="#ffffff">M  1/125  F2.8</text>
+  <rect x="104" y="452" width="60" height="22" rx="4" fill="#000" opacity="0.55"/>
+  <text x="112" y="468" font-size="13" fill="#ffffff">ISO 400</text>
+  <rect x="376" y="106" width="86" height="22" rx="4" fill="#000" opacity="0.55"/>
+  <text x="384" y="122" font-size="13" fill="#ffffff">RAW+JPEG</text>
+
+  <!-- 屏幕标注 ⑩ -->
+  <circle cx="78" cy="80" r="15" fill="#dc2626"/>
+  <text x="78" y="86" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">10</text>
+
+  <!-- 主指令拨盘（齿轮感） -->
+  <circle cx="676" cy="132" r="52" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
+  <g stroke="#9ca3af" stroke-width="3">
+    <line x1="676" y1="82" x2="676" y2="92"/>
+    <line x1="676" y1="172" x2="676" y2="182"/>
+    <line x1="626" y1="132" x2="636" y2="132"/>
+    <line x1="716" y1="132" x2="726" y2="132"/>
+    <line x1="641" y1="97" x2="648" y2="104"/>
+    <line x1="704" y1="160" x2="711" y2="167"/>
+    <line x1="711" y1="97" x2="704" y2="104"/>
+    <line x1="648" y1="160" x2="641" y2="167"/>
+  </g>
+  <circle cx="676" cy="132" r="30" fill="#e8eaed" stroke="#3f4653" stroke-width="2"/>
+  <circle cx="676" cy="84" r="15" fill="#dc2626"/>
+  <text x="676" y="90" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+
+  <!-- 放大 + -->
+  <circle cx="628" cy="216" r="19" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
+  <text x="628" y="223" font-size="20" fill="#111827" text-anchor="middle" font-weight="bold">+</text>
+  <circle cx="612" cy="197" r="15" fill="#dc2626"/>
+  <text x="612" y="203" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+
+  <!-- 缩小 - -->
+  <circle cx="724" cy="216" r="19" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
+  <text x="724" y="223" font-size="22" fill="#111827" text-anchor="middle" font-weight="bold">−</text>
+
+  <!-- AE-L / AF-L -->
+  <circle cx="676" cy="286" r="21" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
+  <text x="676" y="281" font-size="11" fill="#111827" text-anchor="middle" font-weight="bold">AE-L</text>
+  <text x="676" y="296" font-size="11" fill="#111827" text-anchor="middle" font-weight="bold">AF-L</text>
+  <circle cx="649" cy="267" r="15" fill="#dc2626"/>
+  <text x="649" y="273" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+
+  <!-- 多重选择器 -->
+  <circle cx="676" cy="386" r="56" fill="#dcdfe4" stroke="#3f4653" stroke-width="3"/>
+  <circle cx="676" cy="386" r="26" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
+  <text x="676" y="393" font-size="15" fill="#111827" text-anchor="middle" font-weight="bold">OK</text>
+  <polygon points="676,340 668,352 684,352" fill="#3f4653"/>
+  <polygon points="676,432 668,420 684,420" fill="#3f4653"/>
+  <polygon points="630,386 642,378 642,394" fill="#3f4653"/>
+  <polygon points="722,386 710,378 710,394" fill="#3f4653"/>
+  <circle cx="628" cy="338" r="15" fill="#dc2626"/>
+  <text x="628" y="344" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+
+  <!-- i 按钮 -->
+  <circle cx="572" cy="470" r="18" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
+  <text x="572" y="477" font-size="17" fill="#111827" text-anchor="middle" font-weight="bold" font-style="italic">i</text>
+  <circle cx="548" cy="452" r="15" fill="#dc2626"/>
+  <text x="548" y="458" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+
+  <!-- MENU 按钮 -->
+  <circle cx="676" cy="470" r="18" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
+  <text x="676" y="476" font-size="11" fill="#111827" text-anchor="middle" font-weight="bold">MENU</text>
+  <circle cx="700" cy="452" r="15" fill="#dc2626"/>
+  <text x="700" y="458" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">6</text>
+
+  <!-- 播放按钮 -->
+  <circle cx="624" cy="524" r="18" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
+  <polygon points="619,516 619,532 632,524" fill="#111827"/>
+  <circle cx="602" cy="506" r="15" fill="#dc2626"/>
+  <text x="602" y="512" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">7</text>
+
+  <!-- 删除按钮 -->
+  <circle cx="730" cy="524" r="18" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
+  <path d="M722 520 h16 M728 516 v16 M736 516 v16" stroke="#111827" stroke-width="2.4" fill="none"/>
+  <circle cx="754" cy="506" r="15" fill="#dc2626"/>
+  <text x="754" y="512" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">8</text>
+
+  <!-- 触控提示 -->
+  <text x="283" y="590" font-size="15" fill="#111827" text-anchor="middle">背面视图（示意图，位置以实物为准）</text>
+
+  <!-- 图例 -->
+  <circle cx="640" cy="592" r="11" fill="#dc2626"/>
+  <text x="656" y="597" font-size="13" fill="#111827">数字对应下方按键表</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="600" viewBox="0 0 820 600" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <!-- 拨盘 -->
+  <circle cx="230" cy="280" r="180" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
+  <circle cx="230" cy="280" r="140" fill="#e8eaed" stroke="#3f4653" stroke-width="2"/>
+
+  <!-- 8 个档位 -->
+  <g font-size="19" fill="#111827" font-weight="bold" text-anchor="middle">
+    <text x="230" y="128">AUTO</text>
+    <text x="337" y="172">P</text>
+    <text x="376" y="286">S</text>
+    <text x="337" y="400">A</text>
+    <text x="230" y="446">M</text>
+    <text x="123" y="400">SCN</text>
+    <text x="84" y="286">FX</text>
+    <text x="123" y="172">🎬</text>
+  </g>
+
+  <!-- 档位刻度 -->
+  <g stroke="#9ca3af" stroke-width="3">
+    <line x1="230" y1="140" x2="230" y2="152"/>
+    <line x1="336" y1="184" x2="328" y2="192"/>
+    <line x1="376" y1="280" x2="362" y2="280"/>
+    <line x1="336" y1="376" x2="328" y2="368"/>
+    <line x1="230" y1="420" x2="230" y2="408"/>
+    <line x1="124" y1="376" x2="132" y2="368"/>
+    <line x1="84" y1="280" x2="98" y2="280"/>
+    <line x1="124" y1="184" x2="132" y2="192"/>
+  </g>
+
+  <!-- 当前档位指针 -->
+  <circle cx="230" cy="252" r="15" fill="#111827"/>
+  <text x="230" y="258" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">▲</text>
+
+  <!-- 中央锁定键 -->
+  <circle cx="230" cy="280" r="52" fill="#dcdfe4" stroke="#3f4653" stroke-width="2"/>
+  <text x="230" y="275" font-size="13" fill="#111827" text-anchor="middle">中央</text>
+  <text x="230" y="294" font-size="13" fill="#111827" text-anchor="middle">按下解锁</text>
+
+  <!-- 右侧说明 -->
+  <g font-size="17" fill="#111827">
+    <text x="470" y="96" font-weight="bold" fill="#dc2626">档位</text>
+    <text x="600" y="96" font-weight="bold" fill="#dc2626">你想要什么</text>
+
+    <text x="470" y="140" font-weight="bold">AUTO</text>
+    <text x="600" y="140">什么都不想管</text>
+
+    <text x="470" y="192" font-weight="bold">P</text>
+    <text x="600" y="192">相机给参数，你还能调</text>
+
+    <text x="470" y="244" font-weight="bold">A</text>
+    <text x="600" y="244">控制背景虚不虚</text>
+
+    <text x="470" y="296" font-weight="bold">S</text>
+    <text x="600" y="296">控制动的东西糊不糊</text>
+
+    <text x="470" y="348" font-weight="bold">M</text>
+    <text x="600" y="348">三个参数全自己定</text>
+
+    <text x="470" y="400" font-weight="bold">SCN</text>
+    <text x="600" y="400">选场景，相机全包</text>
+
+    <text x="470" y="452" font-weight="bold">FX</text>
+    <text x="600" y="452">加滤镜直出，不后期</text>
+
+    <text x="470" y="504" font-weight="bold">🎬</text>
+    <text x="600" y="504">拍视频</text>
+  </g>
+
+  <line x1="440" y1="70" x2="440" y2="530" stroke="#d1d5db" stroke-width="2"/>
+
+  <text x="410" y="574" font-size="15" fill="#111827" text-anchor="middle">新手建议：从 A 档开始，熟了再试 S 档，最后再上 M 档</text>
+</svg>

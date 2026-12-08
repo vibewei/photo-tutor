@@ -42,7 +42,22 @@ export default async function TutorialDetailPage({
       </div>
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{tutorial.content}</ReactMarkdown>
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          components={{
+            img: ({ src, alt }) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={typeof src === "string" ? src : undefined}
+                alt={alt ?? ""}
+                loading="lazy"
+                className="rounded-xl border bg-white"
+              />
+            ),
+          }}
+        >
+          {tutorial.content}
+        </ReactMarkdown>
       </div>
     </article>
   );

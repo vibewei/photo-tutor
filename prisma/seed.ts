@@ -2,6 +2,7 @@ import "dotenv/config";
 import bcrypt from "bcryptjs";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../lib/generated/prisma/client";
+import { tutorialSeeds } from "./content/tutorials";
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {
@@ -42,160 +43,24 @@ async function main() {
   });
   console.log("管理员:", username);
 
-  // 3. 示例教程（device = 相机操作，shooting = 拍摄技巧）
-  const tutorials = [
-    {
-      slug: "z30-buttons",
-      title: "尼康 Z30 按键与拨盘：10 分钟认全",
-      category: "device" as const,
-      excerpt: "新手拿到机器最先该认清的几个按键和拨盘，照着摸一遍就会用。",
-      sortOrder: 0,
-      content: `## 先认这几个地方
-
-Z30 的按键看着多，真正高频的只有 6 个。打开相机，一边看一边按。
-
-### 顶部
-
-| 位置 | 名称 | 干什么用 |
-| --- | --- | --- |
-| 右侧大拨盘 | 模式拨盘 | 切 P / A / S / M，新手先用 **A（光圈优先）** |
-| 快门按钮 | 半按 / 全按 | 半按对焦，全按拍照 |
-| 快门旁边的红点 | 录像键 | 一键开始录视频 |
-
-### 背面
-
-1. **i 键**：快捷菜单，常用设置都藏在这里。
-2. **放大 / 缩小键**：回放照片时放大看对焦实不实。
-3. **多重选择器（方向键）**：移动对焦点。
-4. **OK 键**：确认。
-
-## 第一次开机要设的三件事
-
-1. 按 **i 键** → 找到「影像品质」，选 **JPEG 精细**（新手先别碰 RAW）。
-2. 找到「自动对焦区域」，选 **单点 AF**，用方向键把对焦点移到主体上。
-3. 找到「测光」，先用 **矩阵测光**，绝大多数场景都够用。
-
-## 半按快门是对焦，不是拍照
-
-按到底之前先**半按**，听到「嘀」一声、对焦框变绿，说明对上了，再按到底。这一步没做对，照片十有八九是虚的。
-
-> 记住一句话：**半按对焦，全按拍照，中间不要松手。**`,
-    },
-    {
-      slug: "exposure-triangle",
-      title: "曝光三要素：光圈、快门、ISO 怎么配",
-      category: "shooting" as const,
-      excerpt: "三句话搞懂曝光三角，附 5 个常见场景的起步参数。",
-      sortOrder: 0,
-      content: `## 照片亮不亮，看这三个数
-
-一张照片的亮度由三个参数决定，它们互相牵制，所以叫「曝光三角」。
-
-| 参数 | 变大时画面 | 副作用 | 新手怎么理解 |
-| --- | --- | --- | --- |
-| 光圈（f 值变小） | 更亮 | 景深更浅，背景更虚 | 眼睛睁大，进光多，但只看清近处 |
-| 快门（时间变长） | 更亮 | 容易拍虚 | 接水的桶，开口越久接得越多 |
-| ISO（数字变大） | 更亮 | 噪点变多、画质变差 | 把信号硬放大，放大越狠越糊 |
-
-## 一句话口诀
-
-**先用光圈定虚化，再用快门保清晰，最后用 ISO 补亮度。**
-
-意思是：光圈优先决定「背景虚不虚」，快门优先保证「手抖不抖」，ISO 只当最后的补光手段，能不涨就不涨。
-
-## 五个场景的起步参数
-
-1. **人像**：f/2.8、1/250s、ISO 100，背景虚、脸清晰。
-2. **风光**：f/8、1/125s、ISO 100，前后都清楚。
-3. **夜景手持**：f/2.8、1/60s、ISO 3200，宁可有点噪点也别拍虚。
-4. **美食**：f/4、1/100s、ISO 400，盘子里清楚、桌面柔化。
-5. **运动**：f/4、1/1000s、ISO 800，先冻住动作再谈画质。
-
-> 参数不是死的，先照抄拍一张，再根据「太亮 / 太暗」微调快门或 ISO。`,
-    },
-    {
-      slug: "z30-menu-settings",
-      title: "Z30 菜单里只改这 5 项",
-      category: "device" as const,
-      excerpt: "菜单几百项不用全懂，改完这 5 项，出片率立刻不一样。",
-      sortOrder: 1,
-      content: `## 只改 5 项，别陷进菜单
-
-Z30 的菜单有几百项，新手最容易在这里劝退。按顺序改下面 5 项就够了，其它保持默认。
-
-### 1. 影像品质 → JPEG 精细
-
-新手先别碰 RAW：文件小、手机能直接看、不用后期软件。
-
-### 2. 自动对焦区域 → 单点 AF
-
-相机自动猜你想拍谁，经常猜错。单点 AF 让你自己把对焦点移过去，指哪打哪。
-
-### 3. 测光 → 矩阵测光
-
-绝大多数场景都够用。只有拍逆光、拍雪地才需要换其他测光模式。
-
-### 4. 白平衡 → 自动（AUTO）
-
-日常光照下自动白平衡很准。只有在餐厅暖黄灯、日光灯下才需要手动改成对应的灯。
-
-### 5. 快门释放 → 静音
-
-Z30 的静音快门几乎没有声音，拍街头、拍小孩、婚礼现场都不打扰别人。
-
-## 一个反直觉的建议
-
-**先别改「自动 ISO」上限。** 新手最怕的不是噪点，是照片拍虚。ISO 上限设到 6400 甚至 12800，宁可噪一点，先保证照片清楚。
-
-> 菜单改完就把相机放下，去拍 100 张，比在菜单里泡两周有用得多。`,
-    },
-    {
-      slug: "composition-basics",
-      title: "构图：主体该放哪",
-      category: "shooting" as const,
-      excerpt: "三个马上能用上的构图办法，不用记几十种构图法则。",
-      sortOrder: 1,
-      content: `## 别把主体放正中间
-
-把主体放正中间，照片会显得很「证件照」。试试下面三个办法，任意一个都比正中间好。
-
-### 办法一：三分法
-
-想象画面被两条横线、两条竖线切成九宫格，把主体放在**四个交叉点**之一。
-
-- 拍人：眼睛放在上方两个交叉点之一。
-- 拍风景：地平线放在上三分之一或下三分之一，别放正中。
-- 拍小物件：主体偏一侧，另一侧留白。
-
-### 办法二：留出视线方向的空间
-
-人在往左看，左边就多留空间；人在往前走，前边就多留空间。反过来会让画面「堵」。
-
-### 办法三：用近处的东西做前景
-
-隔着栏杆、树叶、玻璃拍，画面立刻有层次。前景还能顺便把你不想拍进去的东西挡掉。
-
-| 场景 | 主体位置 | 额外注意 |
-| --- | --- | --- |
-| 人像 | 左/右三分之一 | 眼睛在上三分之一线 |
-| 风光 | 地平线在 1/3 处 | 找一个前景引导线 |
-| 美食 | 主体偏左或偏右 | 桌面留一点空 |
-| 街拍 | 人就放在交叉点 | 别切脚、别切头 |
-
-## 一个练习
-
-连续拍 20 张，每张都把主体放在不同位置。回看时你会发现：**偏一点的照片都比居中的更有味道**。`,
-    },
-  ];
-
-  for (const tutorial of tutorials) {
+  // 3. 教程（正文维护在 prisma/content/ 下）
+  for (const tutorial of tutorialSeeds) {
+    const data = {
+      cameraId: camera.id,
+      title: tutorial.title,
+      excerpt: tutorial.excerpt,
+      category: tutorial.category,
+      content: tutorial.content,
+      sortOrder: tutorial.sortOrder,
+      published: true,
+    };
     await prisma.tutorial.upsert({
       where: { slug: tutorial.slug },
-      update: { cameraId: camera.id },
-      create: { ...tutorial, cameraId: camera.id, published: true },
+      update: data,
+      create: { slug: tutorial.slug, ...data },
     });
   }
-  console.log("教程:", tutorials.length, "篇");
+  console.log("教程:", tutorialSeeds.length, "篇");
 
   // 4. 示例场景（拍照指南）
   const scenes = [
