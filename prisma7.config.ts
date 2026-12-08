@@ -9,6 +9,6 @@ export default defineConfig({
   },
   datasource: {
     // 迁移走直连，避免 Neon 连接池在 DDL/锁上的限制
-    url: process.env["DATABASE_URL"],
+    url: process.env["DIRECT_URL"] ?? process.env["DATABASE_URL"],
   },
 });
