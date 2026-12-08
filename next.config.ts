@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    // 模拟器底图是项目内置的 SVG
+    dangerouslyAllowSVG: true,
+    contentDispositionType: "attachment",
+  },
   turbopack: {
     rules: {
       "*.css": {

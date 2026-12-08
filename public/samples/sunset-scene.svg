@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- 模拟器演示底图：日落海边人像剪影，明暗变化肉眼可见 -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#241a4d" />
+      <stop offset="38%" stop-color="#6d5aa8" />
+      <stop offset="68%" stop-color="#e8834a" />
+      <stop offset="100%" stop-color="#ffc978" />
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c96a3d" />
+      <stop offset="100%" stop-color="#2a1b33" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4c2" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#fff4c2" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#sky)" />
+  <circle cx="545" cy="330" r="150" fill="url(#glow)" />
+  <circle cx="545" cy="330" r="46" fill="#fff0bd" />
+
+  <!-- 远处云层 -->
+  <g opacity="0.55" fill="#3d2b66">
+    <ellipse cx="180" cy="150" rx="140" ry="34" />
+    <ellipse cx="330" cy="120" rx="110" ry="26" />
+    <ellipse cx="660" cy="170" rx="120" ry="28" />
+  </g>
+
+  <!-- 海平面与倒影 -->
+  <rect y="382" width="800" height="218" fill="url(#sea)" />
+  <g fill="#ffd89b" opacity="0.7">
+    <rect x="524" y="392" width="42" height="5" rx="2" />
+    <rect x="512" y="410" width="66" height="5" rx="2" />
+    <rect x="530" y="428" width="34" height="4" rx="2" />
+    <rect x="500" y="448" width="96" height="4" rx="2" />
+    <rect x="536" y="466" width="26" height="4" rx="2" />
+  </g>
+
+  <!-- 沙滩 -->
+  <path d="M0 520 Q 200 486 420 512 T 800 496 L800 600 L0 600 Z" fill="#1b1224" />
+
+  <!-- 人物剪影 -->
+  <g fill="#150f1c">
+    <circle cx="190" cy="300" r="30" />
+    <path d="M160 600 L160 372 Q 190 344 220 372 L220 600 Z" />
+    <path d="M214 380 Q 246 398 258 432 L246 440 Q 232 414 208 402 Z" />
+    <path d="M170 380 Q 140 396 128 430 L140 438 Q 152 412 176 402 Z" />
+  </g>
+</svg>

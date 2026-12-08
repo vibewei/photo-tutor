@@ -224,6 +224,31 @@ Z30 的按键看着多，真正高频的只有 6 个。打开相机，一边看�
     });
   }
   console.log("场景:", scenes.length, "个");
+
+  // 5. 模拟器预设（演示用底图）
+  const presetName = "日落人像";
+  const presetData = {
+    cameraId: camera.id,
+    name: presetName,
+    baseImage: "/samples/sunset-scene.svg",
+    defaultAperture: 2.8,
+    defaultShutter: 1 / 125,
+    defaultIso: 400,
+    sortOrder: 0,
+    published: true,
+  };
+  const existingPreset = await prisma.simulatorPreset.findFirst({
+    where: { name: presetName },
+  });
+  if (existingPreset) {
+    await prisma.simulatorPreset.update({
+      where: { id: existingPreset.id },
+      data: presetData,
+    });
+  } else {
+    await prisma.simulatorPreset.create({ data: presetData });
+  }
+  console.log("预设:", presetName);
 }
 
 main()
