@@ -13,14 +13,14 @@ export function Navbar() {
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-semibold">
           <CameraIcon className="h-5 w-5" />
-          <span>相机教程</span>
+          <span className="hidden sm:inline">相机教程</span>
         </Link>
-        <nav className="flex items-center gap-1">
+        <nav className="flex items-center gap-0.5 sm:gap-1">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              className="whitespace-nowrap rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:px-3"
             >
               {item.label}
             </Link>
@@ -28,7 +28,10 @@ export function Navbar() {
         </nav>
         <div className="flex items-center gap-3">
           <span className="hidden text-sm text-muted-foreground sm:inline">尼康 Z30</span>
-          <Link href="/admin" className="text-sm text-muted-foreground hover:text-foreground">
+          <Link
+            href="/admin"
+            className="whitespace-nowrap text-sm text-muted-foreground hover:text-foreground"
+          >
             管理
           </Link>
         </div>
