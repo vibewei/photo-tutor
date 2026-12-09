@@ -23,7 +23,7 @@ export function FocusDemo() {
 
   const layerStyle = (layer: number) => ({
     filter: `blur(${blurFor(layer, focusLayer)}px)`,
-    transition: "filter 350ms ease-out",
+    transition: "filter 300ms ease-out",
   });
 
   return (

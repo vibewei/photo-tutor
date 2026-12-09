@@ -22,6 +22,8 @@ export default async function TutorialDetailPage({
 
   if (!tutorial) notFound();
 
+  const [lead, tail] = splitContent(tutorial.content);
+
   return (
     <article className="mx-auto max-w-3xl">
       <Link
@@ -42,26 +44,46 @@ export default async function TutorialDetailPage({
         </p>
       </div>
 
-      <TutorialDemo slug={tutorial.slug} />
-
-      <div className="prose prose-neutral max-w-none dark:prose-invert">
-        <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
-          components={{
-            img: ({ src, alt }) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={typeof src === "string" ? src : undefined}
-                alt={alt ?? ""}
-                loading="lazy"
-                className="rounded-xl border bg-white"
-              />
-            ),
-          }}
-        >
-          {tutorial.content}
-        </ReactMarkdown>
-      </div>
+      <MarkdownBlock content={lead} />
+      {tail !== null && <TutorialDemo slug={tutorial.slug} />}
+      {tail !== null && <MarkdownBlock content={tail} />}
+      {tail === null && <TutorialDemo slug={tutorial.slug} />}
     </article>
+  );
+}
+
+/** 正文里写这个标记，决定互动演示插在哪一段之后 */
+const DEMO_MARKER = "<!--demo-->";
+
+/** 按演示标记把正文切成前后两段；没有标记时返回 [全文, null] */
+function splitContent(content: string): [string, string | null] {
+  const index = content.indexOf(DEMO_MARKER);
+  if (index === -1) return [content, null];
+  return [
+    content.slice(0, index),
+    content.slice(index + DEMO_MARKER.length),
+  ];
+}
+
+function MarkdownBlock({ content }: { content: string }) {
+  return (
+    <div className="prose prose-neutral max-w-none dark:prose-invert">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          img: ({ src, alt }) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={typeof src === "string" ? src : undefined}
+              alt={alt ?? ""}
+              loading="lazy"
+              className="rounded-xl border bg-white"
+            />
+          ),
+        }}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
   );
 }

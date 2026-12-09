@@ -78,7 +78,7 @@ export function WhiteBalanceDemo() {
             backgroundColor: warmer ? "#ff9d2e" : "#5b8bff",
             mixBlendMode: "multiply",
             opacity: strength,
-            transition: "opacity 250ms ease-out, background-color 250ms ease-out",
+            transition: "opacity 200ms ease-out, background-color 200ms ease-out",
           }}
         />
 

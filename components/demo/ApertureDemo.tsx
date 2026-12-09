@@ -41,7 +41,7 @@ export function ApertureDemo() {
         <svg
           viewBox="0 0 800 450"
           className="absolute inset-0 h-full w-full"
-          style={{ filter: `blur(${blur}px)`, transition: "filter 300ms ease-out" }}
+          style={{ filter: `blur(${blur}px)`, transition: "filter 220ms ease-out" }}
           aria-hidden
         >
           <defs>

@@ -37,6 +37,15 @@ export function DemoShell({
   );
 }
 
+/** 找最接近的档位下标，避免浮点数相等比较失效 */
+function nearestIndex(stops: number[], value: number) {
+  let best = 0;
+  for (let i = 1; i < stops.length; i += 1) {
+    if (Math.abs(stops[i] - value) < Math.abs(stops[best] - value)) best = i;
+  }
+  return best;
+}
+
 /** 档位滑块：只能停在给定档位上，和真实相机一致 */
 export function StopSlider({
   label,
@@ -51,10 +60,7 @@ export function StopSlider({
   stops: number[];
   onChange: (value: number) => void;
 }) {
-  const index = Math.max(
-    0,
-    stops.findIndex((stop) => stop === value),
-  );
+  const index = nearestIndex(stops, value);
 
   return (
     <div>

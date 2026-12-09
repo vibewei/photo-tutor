@@ -13,7 +13,7 @@ function formatShutter(seconds: number) {
 function trailConfig(seconds: number) {
   const ratio = seconds / (1 / 125);
   const count = Math.min(9, Math.max(0, Math.round(ratio * 3)));
-  const delay = 0.02 + ratio * 0.055;
+  const delay = 0.02 + ratio * 0.065;
   return { count, delay };
 }
 
@@ -65,7 +65,7 @@ export function ShutterDemo() {
               marginTop: "-16px",
               opacity: 0.5 / (index + 1),
               filter: `blur(${1 + index * 0.6}px)`,
-              animation: `demo-run 2.2s ease-in-out infinite alternate`,
+              animation: `demo-run 2.6s ease-in-out infinite alternate`,
               animationDelay: `${-delay * (index + 1)}s`,
             }}
           />
@@ -77,7 +77,7 @@ export function ShutterDemo() {
           style={{
             left: "50%",
             marginTop: "-16px",
-            animation: `demo-run 2.2s ease-in-out infinite alternate`,
+            animation: `demo-run 2.6s ease-in-out infinite alternate`,
           }}
         />
 

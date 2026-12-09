@@ -135,7 +135,12 @@ export function ModeDialDemo() {
       }
     >
       <div className="p-4">
-        <svg viewBox="0 0 320 320" className="mx-auto h-72 w-72" role="group" aria-label="模式拨盘">
+        <svg
+          viewBox="0 0 320 320"
+          className="mx-auto h-64 w-64 sm:h-72 sm:w-72"
+          role="group"
+          aria-label="模式拨盘"
+        >
           <circle cx="160" cy="160" r="132" fill="none" stroke="currentColor" strokeOpacity="0.15" strokeWidth="2" />
           <circle cx="160" cy="160" r="86" fill="none" stroke="currentColor" strokeOpacity="0.1" strokeWidth="2" />
 
@@ -169,7 +174,7 @@ export function ModeDialDemo() {
                   fontSize={item.key === "VIDEO" ? 20 : 17}
                   fontWeight={700}
                   fill={isActive ? "var(--primary-foreground)" : "currentColor"}
-                  fillOpacity={isActive ? 1 : 0.65}
+                  fillOpacity={isActive ? 1 : 0.82}
                 >
                   {item.label}
                 </text>

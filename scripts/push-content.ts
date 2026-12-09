@@ -29,7 +29,7 @@ function runSql(query: string, params: unknown[] = [], attempt = 1): { rows?: Re
       [
         "-sS",
         "--max-time",
-        "60",
+        "25",
         "-X",
         "POST",
         endpoint,
@@ -72,7 +72,18 @@ function main() {
   }
   const cameraId = cameraRows[0].id as number;
 
-  for (const tutorial of tutorialSeeds) {
+  // 可以只推指定 slug：npm run content:push -- z30-focus z30-color
+  const onlySlugs = process.argv.slice(2).filter((arg) => !arg.startsWith("-"));
+  const list =
+    onlySlugs.length > 0
+      ? tutorialSeeds.filter((tutorial) => onlySlugs.includes(tutorial.slug))
+      : tutorialSeeds;
+
+  if (list.length === 0) {
+    throw new Error(`没找到这些 slug：${onlySlugs.join(", ")}`);
+  }
+
+  for (const tutorial of list) {
     const result = runSql(UPSERT_SQL, [
       tutorial.slug,
       cameraId,
@@ -91,7 +102,7 @@ function main() {
     `SELECT category, count(*)::int AS n FROM "Tutorial"
      WHERE published = true GROUP BY category ORDER BY category`,
   ).rows;
-  console.log("教程推送完成，共", tutorialSeeds.length, "篇");
+  console.log("教程推送完成，共", list.length, "篇");
   console.log("库内统计:", JSON.stringify(stats));
 }
 
