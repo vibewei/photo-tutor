@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId } from "react";
+import { useId, useState } from "react";
 import type { ScenePreset } from "@/lib/scene-presets";
 import type { ExposureStatus } from "@/lib/exposure";
 
@@ -42,6 +42,7 @@ export function PhotoCanvas({
   caption: string;
 }) {
   const filterId = useId().replace(/:/g, "");
+  const [showDepthPreview, setShowDepthPreview] = useState(false);
   const { x, y } = scene.focus;
   const mask = `radial-gradient(ellipse ${sharpPercent}% ${sharpPercent}% at ${x}% ${y}%, #000 0%, #000 42%, transparent 88%)`;
 
@@ -98,15 +99,119 @@ export function PhotoCanvas({
         </defs>
       </svg>
 
-      <div className="absolute left-3 top-3 flex items-center gap-2 rounded-full bg-black/60 px-3 py-1 text-xs text-white">
+      <button
+        type="button"
+        aria-pressed={showDepthPreview}
+        onClick={() => setShowDepthPreview((visible) => !visible)}
+        className={`absolute right-3 top-3 z-20 rounded-full border px-3 py-1 text-xs transition-colors ${
+          showDepthPreview
+            ? "border-white bg-white text-black"
+            : "border-white/25 bg-black/65 text-white hover:bg-black/85"
+        }`}
+      >
+        {showDepthPreview ? "关闭预览" : "景深预览"}
+      </button>
+
+      {showDepthPreview && (
+        <DepthPreview
+          filterId={filterId}
+          focusX={x}
+          focusY={y}
+          sharpPercent={sharpPercent}
+        />
+      )}
+
+      <div className="absolute left-3 top-3 z-20 flex items-center gap-2 rounded-full bg-black/60 px-3 py-1 text-xs text-white">
         <span className={`h-2 w-2 rounded-full ${STATUS_DOT[status]}`} />
         {STATUS_TEXT[status]}
         <span className="text-white/50">·</span>
         {scene.name}
       </div>
 
-      <div className="absolute bottom-3 left-3 rounded bg-black/60 px-3 py-1 font-mono text-xs text-white">
+      <div className="absolute bottom-3 left-3 z-20 rounded bg-black/60 px-3 py-1 font-mono text-xs text-white">
         {caption}
+      </div>
+    </div>
+  );
+}
+
+/** 把当前径向遮罩画出来：内圈清晰，内外圈之间过渡，外圈以外明显虚化 */
+function DepthPreview({
+  filterId,
+  focusX,
+  focusY,
+  sharpPercent,
+}: {
+  filterId: string;
+  focusX: number;
+  focusY: number;
+  sharpPercent: number;
+}) {
+  const cx = focusX * 8;
+  const cy = focusY * 6;
+  const innerRx = sharpPercent * 8 * 0.42;
+  const innerRy = sharpPercent * 6 * 0.42;
+  const outerRx = sharpPercent * 8 * 0.88;
+  const outerRy = sharpPercent * 6 * 0.88;
+  const maskId = `${filterId}-depth`;
+
+  return (
+    <div className="pointer-events-none absolute inset-0 z-10">
+      <svg
+        viewBox="0 0 800 600"
+        preserveAspectRatio="none"
+        className="h-full w-full"
+        role="img"
+        aria-label="绿色内圈为基本清晰范围，内圈到虚线外圈为渐进虚化，外圈以外明显虚化"
+      >
+        <defs>
+          <mask id={maskId}>
+            <rect width="800" height="600" fill="white" />
+            <ellipse cx={cx} cy={cy} rx={outerRx} ry={outerRy} fill="black" />
+          </mask>
+        </defs>
+        <rect
+          width="800"
+          height="600"
+          fill="#0f172a"
+          opacity="0.52"
+          mask={`url(#${maskId})`}
+        />
+        <ellipse
+          cx={cx}
+          cy={cy}
+          rx={innerRx}
+          ry={innerRy}
+          fill="#34d399"
+          fillOpacity="0.12"
+          stroke="#34d399"
+          strokeWidth="3"
+        />
+        <ellipse
+          cx={cx}
+          cy={cy}
+          rx={outerRx}
+          ry={outerRy}
+          fill="none"
+          stroke="#fbbf24"
+          strokeWidth="3"
+          strokeDasharray="12 9"
+        />
+      </svg>
+
+      <div className="absolute bottom-3 right-3 space-y-1 rounded-lg bg-black/75 px-3 py-2 text-[11px] text-white">
+        <div className="flex items-center gap-2">
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+          内圈：基本清晰
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="h-2.5 w-2.5 rounded-full border border-dashed border-amber-400" />
+          内外圈之间：渐进虚化
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="h-2.5 w-2.5 rounded-full bg-slate-500" />
+          外圈以外：明显虚化
+        </div>
       </div>
     </div>
   );
