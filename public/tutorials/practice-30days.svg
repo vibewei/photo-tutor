@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="400" viewBox="0 0 820 400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect x="0" y="0" width="820" height="400" fill="#f8fafc"/>
+  <text x="410" y="32" font-size="17" font-weight="bold" fill="#1e293b" text-anchor="middle">30 天，每周只练一件事，每天 15 分钟</text>
+
+  <!-- 时间轴 -->
+  <line x1="60" y1="300" x2="760" y2="300" stroke="#cbd5e1" stroke-width="3"/>
+
+  <!-- 第1周 -->
+  <g>
+    <rect x="30" y="70" width="175" height="196" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+    <rect x="30" y="70" width="175" height="38" rx="8" fill="#dbeafe"/>
+    <rect x="30" y="98" width="175" height="10" fill="#dbeafe"/>
+    <text x="117" y="95" font-size="13.5" font-weight="bold" fill="#1e40af" text-anchor="middle">第 1 周 · 熟悉机身</text>
+    <text x="46" y="132" font-size="11.5" fill="#334155">· 背下三个拨盘的位置</text>
+    <text x="46" y="154" font-size="11.5" fill="#334155">· 学会半按对焦</text>
+    <text x="46" y="176" font-size="11.5" fill="#334155">· 拍 50 张「随便拍」</text>
+    <text x="46" y="200" font-size="11" fill="#64748b">目标：不用看说明书</text>
+    <text x="46" y="220" font-size="11" fill="#64748b">就能开机、对焦、按快门</text>
+    <text x="46" y="248" font-size="11" fill="#2563eb" font-weight="bold">练：家里的杯子、猫</text>
+    <circle cx="117" cy="300" r="9" fill="#2563eb"/>
+  </g>
+
+  <!-- 第2周 -->
+  <g>
+    <rect x="225" y="70" width="175" height="196" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2.5"/>
+    <rect x="225" y="70" width="175" height="38" rx="8" fill="#dcfce7"/>
+    <rect x="225" y="98" width="175" height="10" fill="#dcfce7"/>
+    <text x="312" y="95" font-size="13.5" font-weight="bold" fill="#166534" text-anchor="middle">第 2 周 · 曝光三要素</text>
+    <text x="241" y="132" font-size="11.5" fill="#334155">· 一天只玩一个要素</text>
+    <text x="241" y="154" font-size="11.5" fill="#334155">· 同一物体拍三张对比</text>
+    <text x="241" y="176" font-size="11.5" fill="#334155">· 看直方图判断</text>
+    <text x="241" y="200" font-size="11" fill="#64748b">目标：拿到新场景知道</text>
+    <text x="241" y="220" font-size="11" fill="#64748b">先调哪个参数</text>
+    <text x="241" y="248" font-size="11" fill="#16a34a" font-weight="bold">练：窗边的同一盆花</text>
+    <circle cx="312" cy="300" r="9" fill="#16a34a"/>
+  </g>
+
+  <!-- 第3周 -->
+  <g>
+    <rect x="420" y="70" width="175" height="196" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/>
+    <rect x="420" y="70" width="175" height="38" rx="8" fill="#fef3c7"/>
+    <rect x="420" y="98" width="175" height="10" fill="#fef3c7"/>
+    <text x="507" y="95" font-size="13.5" font-weight="bold" fill="#92400e" text-anchor="middle">第 3 周 · 光与构图</text>
+    <text x="436" y="132" font-size="11.5" fill="#334155">· 找侧光，别在顶光下拍</text>
+    <text x="436" y="154" font-size="11.5" fill="#334155">· 主体放三分线</text>
+    <text x="436" y="176" font-size="11.5" fill="#334155">· 走近一步再拍</text>
+    <text x="436" y="200" font-size="11" fill="#64748b">目标：照片开始「好看」，</text>
+    <text x="436" y="220" font-size="11" fill="#64748b">不再只是「拍清楚了」</text>
+    <text x="436" y="248" font-size="11" fill="#f59e0b" font-weight="bold">练：同一个景换三个角度</text>
+    <circle cx="507" cy="300" r="9" fill="#f59e0b"/>
+  </g>
+
+  <!-- 第4周 -->
+  <g>
+    <rect x="615" y="70" width="175" height="196" rx="8" fill="#ffffff" stroke="#9333ea" stroke-width="2.5"/>
+    <rect x="615" y="70" width="175" height="38" rx="8" fill="#f3e8ff"/>
+    <rect x="615" y="98" width="175" height="10" fill="#f3e8ff"/>
+    <text x="702" y="95" font-size="13.5" font-weight="bold" fill="#6b21a8" text-anchor="middle">第 4 周 · 题材实战</text>
+    <text x="631" y="132" font-size="11.5" fill="#334155">· 每天换一个题材</text>
+    <text x="631" y="154" font-size="11.5" fill="#334155">· 用「今日练习」抽题</text>
+    <text x="631" y="176" font-size="11.5" fill="#334155">· 挑 9 张做一个小集</text>
+    <text x="631" y="200" font-size="11" fill="#64748b">目标：知道自己喜欢</text>
+    <text x="631" y="220" font-size="11" fill="#64748b">拍什么、擅长拍什么</text>
+    <text x="631" y="248" font-size="11" fill="#9333ea" font-weight="bold">练：13 个题材全过一遍</text>
+    <circle cx="702" cy="300" r="9" fill="#9333ea"/>
+  </g>
+
+  <rect x="30" y="326" width="760" height="52" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+  <text x="46" y="348" font-size="12.5" font-weight="bold" fill="#166534">唯一的要求：每天都拍，哪怕只按三下快门。</text>
+  <text x="46" y="368" font-size="12.5" fill="#166534">摄影是手上的活，看一百篇教程不如出门拍十分钟。</text>
+</svg>

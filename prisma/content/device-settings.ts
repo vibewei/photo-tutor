@@ -27,6 +27,8 @@ export const deviceSettings: TutorialSeed[] = [
 
 **新手只需要关心前两个和「自定义设定」里的少数几项。** 下面这 12 项改完，相机就算调好了。
 
+![Z30 菜单结构与三个常用设置的位置](/tutorials/menu-path.svg)
+
 ## 第 1~4 项：画质相关
 
 ### 1. 影像品质 → JPEG 精细
