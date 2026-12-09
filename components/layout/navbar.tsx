@@ -2,10 +2,11 @@ import Link from "next/link";
 import { Camera as CameraIcon } from "lucide-react";
 
 const NAV = [
-  { href: "/guide", label: "拍照指南" },
-  { href: "/simulator", label: "参数模拟器" },
-  { href: "/tutorials", label: "摄影教程" },
-  { href: "/glossary", label: "术语表" },
+  { href: "/guide", label: "拍照指南", short: "指南" },
+  { href: "/practice", label: "今日练习", short: "练习" },
+  { href: "/simulator", label: "参数模拟器", short: "模拟器" },
+  { href: "/tutorials", label: "摄影教程", short: "教程" },
+  { href: "/glossary", label: "术语表", short: "术语" },
 ];
 
 export function Navbar() {
@@ -23,7 +24,8 @@ export function Navbar() {
               href={item.href}
               className="whitespace-nowrap rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:px-3"
             >
-              {item.label}
+              <span className="sm:hidden">{item.short}</span>
+              <span className="hidden sm:inline">{item.label}</span>
             </Link>
           ))}
         </nav>
