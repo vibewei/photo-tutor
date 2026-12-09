@@ -21,6 +21,19 @@ export function sceneCategoryLabel(value: string): string {
   return SCENE_CATEGORIES.find((item) => item.value === value)?.label ?? value;
 }
 
+/** 各场景的光位示意图（按分类固定，放在 public/scenes 下） */
+const SCENE_LIGHT_IMAGES: Record<string, string> = {
+  portrait: "/scenes/light-portrait.svg",
+  landscape: "/scenes/light-landscape.svg",
+  night: "/scenes/light-night.svg",
+  food: "/scenes/light-food.svg",
+  street: "/scenes/light-street.svg",
+};
+
+export function sceneLightImage(category: string): string | undefined {
+  return SCENE_LIGHT_IMAGES[category];
+}
+
 /** 从 "f/2.8"、"ISO 400"、"22" 这类文本里取出第一个数字 */
 function firstNumber(text: string | null | undefined): number | undefined {
   if (!text) return undefined;

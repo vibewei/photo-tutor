@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { PageHeader } from "@/components/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
-import { buildSimulatorHref } from "@/lib/scenes";
+import { buildSimulatorHref, sceneLightImage } from "@/lib/scenes";
 
 export default async function SceneDetailPage({
   params,
@@ -27,6 +27,7 @@ export default async function SceneDetailPage({
     { label: "推荐快门", value: scene.recShutter },
     { label: "推荐 ISO", value: scene.recIso },
   ].filter((item) => item.value);
+  const lightImage = sceneLightImage(scene.category);
 
   return (
     <div>
@@ -51,6 +52,20 @@ export default async function SceneDetailPage({
             </Card>
           ))}
         </div>
+      )}
+
+      {lightImage && (
+        <figure className="mb-8">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={lightImage}
+            alt={`${scene.title}的光位示意图`}
+            className="w-full rounded-lg border"
+          />
+          <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+            光位示意：谁站在哪、光从哪里来
+          </figcaption>
+        </figure>
       )}
 
       {steps.length > 0 && (

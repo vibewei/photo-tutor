@@ -2,7 +2,7 @@
 export type TutorialCategoryValue = "device" | "shooting";
 
 export const TUTORIAL_CATEGORIES: { value: TutorialCategoryValue; label: string }[] = [
-  { value: "device", label: "认识相机" },
+  { value: "device", label: "相机基础" },
   { value: "shooting", label: "怎么拍" },
 ];
 

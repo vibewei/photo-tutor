@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <!-- 侧视图 -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="55%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+  </defs>
+  <rect x="60" y="60" width="700" height="300" rx="8" fill="url(#sky)"/>
+
+  <!-- 地平线 -->
+  <rect x="60" y="290" width="700" height="70" fill="#78350f" opacity="0.85"/>
+  <line x1="60" y1="290" x2="760" y2="290" stroke="#451a03" stroke-width="3"/>
+
+  <!-- 太阳 -->
+  <circle cx="160" cy="268" r="34" fill="#fef08a"/>
+  <circle cx="160" cy="268" r="52" fill="#fde047" opacity="0.35"/>
+  <!-- 光线 -->
+  <g stroke="#fff7ed" stroke-width="3" stroke-linecap="round" opacity="0.8">
+    <line x1="200" y1="250" x2="300" y2="230"/>
+    <line x1="205" y1="275" x2="310" y2="272"/>
+    <line x1="200" y1="300" x2="300" y2="312"/>
+  </g>
+
+  <!-- 引导线：栈道 -->
+  <path d="M330 360 L470 300 L560 300 L760 360 Z" fill="#a16207" opacity="0.75"/>
+  <g stroke="#78350f" stroke-width="2" opacity="0.7">
+    <line x1="390" y1="345" x2="500" y2="302"/>
+    <line x1="450" y1="355" x2="540" y2="303"/>
+    <line x1="520" y1="360" x2="600" y2="305"/>
+  </g>
+
+  <!-- 山 -->
+  <polygon points="470,290 590,170 710,290" fill="#57534e" opacity="0.8"/>
+  <polygon points="540,290 620,210 700,290" fill="#44403c" opacity="0.75"/>
+
+  <!-- 相机 -->
+  <g>
+    <rect x="640" y="300" width="64" height="42" rx="7" fill="#1f2937"/>
+    <circle cx="672" cy="321" r="14" fill="#4b5563" stroke="#9ca3af" stroke-width="3"/>
+  </g>
+  <line x1="640" y1="321" x2="520" y2="290" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6 6"/>
+  <polygon points="520,290 534,284 533,296" fill="#3b82f6"/>
+
+  <!-- 说明框 -->
+  <rect x="80" y="80" width="300" height="96" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <text x="96" y="108" font-size="16" fill="#92400e" font-weight="bold">黄金时刻：日落后 20 分钟</text>
+  <text x="96" y="132" font-size="13" fill="#92400e">光在地平线附近，色温暖、影子长</text>
+  <text x="96" y="152" font-size="13" fill="#92400e">天空和地面亮度差最小，最好拍</text>
+
+  <!-- 侧光标注 -->
+  <path d="M250 350 Q400 396 620 350" stroke="#dc2626" stroke-width="2.5" fill="none" stroke-dasharray="7 6"/>
+  <text x="410" y="404" font-size="14" fill="#991b1b" text-anchor="middle" font-weight="bold">侧光拍，山的轮廓才有立体感</text>
+
+  <text x="410" y="424" font-size="13" fill="#3f4653" text-anchor="middle">侧视图：日落风光的光位</text>
+</svg>

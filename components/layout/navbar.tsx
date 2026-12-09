@@ -5,6 +5,7 @@ const NAV = [
   { href: "/guide", label: "拍照指南" },
   { href: "/simulator", label: "参数模拟器" },
   { href: "/tutorials", label: "摄影教程" },
+  { href: "/glossary", label: "术语表" },
 ];
 
 export function Navbar() {

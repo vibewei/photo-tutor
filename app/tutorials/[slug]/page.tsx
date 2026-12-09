@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { tutorialCategoryLabel } from "@/lib/tutorials";
+import { TutorialDemo } from "@/components/demo/TutorialDemo";
 
 export default async function TutorialDetailPage({
   params,
@@ -40,6 +41,8 @@ export default async function TutorialDetailPage({
           {tutorial.createdAt.toLocaleDateString("zh-CN")}
         </p>
       </div>
+
+      <TutorialDemo slug={tutorial.slug} />
 
       <div className="prose prose-neutral max-w-none dark:prose-invert">
         <ReactMarkdown
