@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { tutorialCategoryLabel } from "@/lib/tutorials";
 import { TutorialDemo } from "@/components/demo/TutorialDemo";
+import { tutorialHasDemo } from "@/lib/demos";
 
 export default async function TutorialDetailPage({
   params,
@@ -39,9 +40,12 @@ export default async function TutorialDetailPage({
           {tutorialCategoryLabel(tutorial.category)}
         </Badge>
         <h1 className="text-3xl font-bold tracking-tight">{tutorial.title}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {tutorial.createdAt.toLocaleDateString("zh-CN")}
-        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          <span>{tutorial.createdAt.toLocaleDateString("zh-CN")}</span>
+          {tutorialHasDemo(tutorial.slug) && (
+            <span className="rounded bg-muted px-2 py-0.5 text-xs">文末有互动演示</span>
+          )}
+        </div>
       </div>
 
       <MarkdownBlock content={lead} />
