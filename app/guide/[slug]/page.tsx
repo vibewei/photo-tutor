@@ -1,11 +1,12 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { AlertTriangle, ArrowLeft, Play } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { PageHeader } from "@/components/PageHeader";
 import { Card, CardContent } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
-import { buildSimulatorHref, sceneLightImage } from "@/lib/scenes";
+import { buildSimulatorHref, sceneLightImage, sceneSampleImage } from "@/lib/scenes";
 
 export default async function SceneDetailPage({
   params,
@@ -28,6 +29,7 @@ export default async function SceneDetailPage({
     { label: "推荐 ISO", value: scene.recIso },
   ].filter((item) => item.value);
   const lightImage = sceneLightImage(scene.category);
+  const sampleImage = sceneSampleImage(scene.slug);
 
   return (
     <div>
@@ -52,6 +54,23 @@ export default async function SceneDetailPage({
             </Card>
           ))}
         </div>
+      )}
+
+      {sampleImage && (
+        <figure className="mb-6">
+          <Image
+            src={sampleImage}
+            alt={`${scene.title}效果示意`}
+            width={1200}
+            height={900}
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="w-full rounded-xl border object-cover"
+            priority
+          />
+          <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+            效果示意（AI 生成，用于说明这套参数的观感，非 Z30 实拍）
+          </figcaption>
+        </figure>
       )}
 
       {lightImage && (

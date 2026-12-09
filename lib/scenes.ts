@@ -44,6 +44,30 @@ export function sceneLightImage(category: string): string | undefined {
   return SCENE_LIGHT_IMAGES[category];
 }
 
+/**
+ * 各场景的效果示意照片（AI 生成，用于说明这套参数大概会得到什么画面）。
+ * 不是 Z30 实拍，页面上会标注。
+ */
+const SCENE_SAMPLE_IMAGES: Record<string, string> = {
+  "portrait-window-light": "/scenes/samples/portrait-window-light.jpg",
+  "sunset-landscape": "/scenes/samples/sunset-landscape.jpg",
+  "city-night": "/scenes/samples/city-night.jpg",
+  "restaurant-food": "/scenes/samples/restaurant-food.jpg",
+  "street-candid": "/scenes/samples/street-candid.jpg",
+  "pets-window": "/scenes/samples/pets-window.jpg",
+  "kids-running": "/scenes/samples/kids-running.jpg",
+  "architecture-lines": "/scenes/samples/architecture-lines.jpg",
+  "backlight-silhouette": "/scenes/samples/backlight-silhouette.jpg",
+  "starry-sky": "/scenes/samples/starry-sky.jpg",
+  "group-photo": "/scenes/samples/group-photo.jpg",
+  "rainy-street": "/scenes/samples/rainy-street.jpg",
+  "museum-lowlight": "/scenes/samples/museum-lowlight.jpg",
+};
+
+export function sceneSampleImage(slug: string): string | undefined {
+  return SCENE_SAMPLE_IMAGES[slug];
+}
+
 /** 从 "f/2.8"、"ISO 400"、"22" 这类文本里取出第一个数字 */
 function firstNumber(text: string | null | undefined): number | undefined {
   if (!text) return undefined;

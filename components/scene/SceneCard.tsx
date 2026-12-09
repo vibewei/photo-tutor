@@ -1,7 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { sceneCategoryLabel } from "@/lib/scenes";
+import { sceneCategoryLabel, sceneSampleImage } from "@/lib/scenes";
 
 export function SceneCard({
   scene,
@@ -18,10 +19,21 @@ export function SceneCard({
   };
 }) {
   const params = [scene.recAperture, scene.recShutter, scene.recIso].filter(Boolean);
+  const cover = sceneSampleImage(scene.slug);
 
   return (
     <Link href={`/guide/${scene.slug}`} className="block h-full">
       <Card className="h-full transition-shadow hover:shadow-md">
+        {cover && (
+          <Image
+            src={cover}
+            alt={`${scene.title}效果示意`}
+            width={1120}
+            height={840}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="aspect-[4/3] w-full object-cover"
+          />
+        )}
         <CardHeader>
           <Badge variant="secondary" className="mb-1 w-fit">
             {sceneCategoryLabel(scene.category)}
