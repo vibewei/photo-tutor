@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- 模拟器：夜市街头，窗口格子和湿地面反射让噪点、虚化都很明显 -->
+  <defs>
+    <linearGradient id="nSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1026" />
+      <stop offset="100%" stop-color="#241a3d" />
+    </linearGradient>
+    <linearGradient id="nRoad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b2a3a" />
+      <stop offset="100%" stop-color="#101018" />
+    </linearGradient>
+    <radialGradient id="nLamp" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd9a0" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#ffd9a0" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#nSky)" />
+  <circle cx="690" cy="80" r="26" fill="#f4f1e0" opacity="0.85" />
+
+  <!-- 左侧楼群 -->
+  <g>
+    <rect x="0" y="120" width="200" height="420" fill="#141226" />
+    <rect x="150" y="200" width="90" height="340" fill="#1b1730" />
+    <g fill="#ffcf7a">
+      <rect x="24" y="150" width="22" height="16" />
+      <rect x="70" y="150" width="22" height="16" />
+      <rect x="116" y="150" width="22" height="16" />
+      <rect x="24" y="196" width="22" height="16" />
+      <rect x="116" y="196" width="22" height="16" />
+      <rect x="70" y="242" width="22" height="16" />
+      <rect x="24" y="288" width="22" height="16" />
+      <rect x="116" y="288" width="22" height="16" />
+      <rect x="70" y="334" width="22" height="16" />
+      <rect x="176" y="240" width="20" height="14" />
+      <rect x="212" y="240" width="20" height="14" />
+      <rect x="176" y="292" width="20" height="14" />
+    </g>
+  </g>
+
+  <!-- 右侧楼群 + 霓虹招牌 -->
+  <g>
+    <rect x="560" y="90" width="240" height="450" fill="#17142b" />
+    <g fill="#8ee6ff">
+      <rect x="590" y="130" width="24" height="16" />
+      <rect x="636" y="130" width="24" height="16" />
+      <rect x="682" y="130" width="24" height="16" />
+      <rect x="728" y="130" width="24" height="16" />
+      <rect x="590" y="180" width="24" height="16" />
+      <rect x="682" y="180" width="24" height="16" />
+      <rect x="728" y="180" width="24" height="16" />
+      <rect x="636" y="236" width="24" height="16" />
+      <rect x="728" y="236" width="24" height="16" />
+    </g>
+    <rect x="596" y="330" width="96" height="42" rx="6" fill="#ff5f7a" />
+    <rect x="612" y="342" width="64" height="8" rx="4" fill="#fff0f3" />
+    <rect x="612" y="356" width="40" height="6" rx="3" fill="#ffd7de" />
+  </g>
+
+  <!-- 路灯 -->
+  <g>
+    <circle cx="286" cy="200" r="90" fill="url(#nLamp)" />
+    <circle cx="286" cy="200" r="14" fill="#fff2cf" />
+    <rect x="282" y="200" width="8" height="230" fill="#3a3550" />
+    <circle cx="540" cy="250" r="70" fill="url(#nLamp)" opacity="0.8" />
+    <circle cx="540" cy="250" r="11" fill="#fff2cf" />
+    <rect x="536" y="250" width="7" height="180" fill="#3a3550" />
+  </g>
+
+  <!-- 路面与湿地反光 -->
+  <rect y="430" width="800" height="170" fill="url(#nRoad)" />
+  <g opacity="0.35">
+    <rect x="250" y="460" width="72" height="8" rx="4" fill="#ffd9a0" />
+    <rect x="268" y="486" width="46" height="6" rx="3" fill="#ffd9a0" />
+    <rect x="504" y="470" width="70" height="7" rx="3" fill="#ffd9a0" />
+    <rect x="592" y="500" width="86" height="8" rx="4" fill="#ff5f7a" />
+    <rect x="180" y="516" width="60" height="6" rx="3" fill="#8ee6ff" />
+  </g>
+
+  <!-- 行人：位于焦点，慢门下会拖出横向影子 -->
+  <g fill="#0a0a12">
+    <circle cx="400" cy="330" r="18" />
+    <path d="M382 600 L386 372 Q400 354 414 372 L418 600 Z" />
+    <path d="M390 384 Q372 410 366 448 L376 452 Q384 420 398 404 Z" />
+    <path d="M410 384 Q430 410 436 448 L426 452 Q418 420 404 404 Z" />
+  </g>
+</svg>

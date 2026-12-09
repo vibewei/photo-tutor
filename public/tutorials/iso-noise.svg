@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="450" viewBox="0 0 820 450" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect width="820" height="450" fill="#f8fafc"/>
+  <text x="410" y="34" font-size="17" font-weight="bold" fill="#1e293b" text-anchor="middle">ISO 每翻一倍，噪点多一层，亮度也多一档</text>
+
+  <!-- 噪点阶梯 -->
+  <g>
+    <text x="60" y="72" font-size="13" font-weight="bold" fill="#1e293b">同一块暗部，放大到 100% 看到的样子</text>
+    <g>
+      <rect x="60" y="88" width="100" height="70" fill="#334155"/>
+      <rect x="60" y="88" width="100" height="70" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="110" y="178" font-size="12.5" fill="#334155" text-anchor="middle">ISO 100</text>
+      <text x="110" y="196" font-size="11" fill="#64748b" text-anchor="middle">干净</text>
+    </g>
+    <g>
+      <rect x="180" y="88" width="100" height="70" fill="#334155"/>
+      <rect x="180" y="88" width="100" height="70" fill="#64748b" opacity="0.10"/>
+      <rect x="180" y="88" width="100" height="70" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="230" y="178" font-size="12.5" fill="#334155" text-anchor="middle">ISO 400</text>
+      <text x="230" y="196" font-size="11" fill="#64748b" text-anchor="middle">几乎看不出</text>
+    </g>
+    <g>
+      <rect x="300" y="88" width="100" height="70" fill="#334155"/>
+      <rect x="300" y="88" width="100" height="70" fill="#94a3b8" opacity="0.22"/>
+      <rect x="300" y="88" width="100" height="70" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="350" y="178" font-size="12.5" fill="#334155" text-anchor="middle">ISO 1600</text>
+      <text x="350" y="196" font-size="11" fill="#64748b" text-anchor="middle">暗部起颗粒</text>
+    </g>
+    <g>
+      <rect x="420" y="88" width="100" height="70" fill="#334155"/>
+      <rect x="420" y="88" width="100" height="70" fill="#cbd5e1" opacity="0.34"/>
+      <rect x="420" y="88" width="100" height="70" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="470" y="178" font-size="12.5" fill="#334155" text-anchor="middle">ISO 6400</text>
+      <text x="470" y="196" font-size="11" fill="#ef4444" text-anchor="middle">明显发脏</text>
+    </g>
+    <g>
+      <rect x="540" y="88" width="100" height="70" fill="#334155"/>
+      <rect x="540" y="88" width="100" height="70" fill="#e2e8f0" opacity="0.45"/>
+      <rect x="540" y="88" width="100" height="70" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="590" y="178" font-size="12.5" fill="#334155" text-anchor="middle">ISO 25600</text>
+      <text x="590" y="196" font-size="11" fill="#ef4444" text-anchor="middle">细节被吃掉</text>
+    </g>
+    <g>
+      <rect x="660" y="88" width="100" height="70" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="710" y="118" font-size="11.5" fill="#334155" text-anchor="middle">放大 100%</text>
+      <text x="710" y="138" font-size="11.5" fill="#334155" text-anchor="middle">才看得清</text>
+    </g>
+  </g>
+
+  <!-- 什么时候用多少 -->
+  <g font-size="12.5" fill="#334155">
+    <rect x="60" y="220" width="360" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="76" y="248" font-size="13.5" font-weight="bold" fill="#1e293b">Z30 常用 ISO 参考</text>
+    <rect x="76" y="262" width="328" height="30" fill="#f1f5f9"/>
+    <text x="88" y="282">晴天户外</text><text x="392" y="282" text-anchor="end" font-weight="bold">100~200</text>
+    <rect x="76" y="296" width="328" height="30" fill="#ffffff"/>
+    <text x="88" y="316">阴天 / 室内窗边</text><text x="392" y="316" text-anchor="end" font-weight="bold">400~800</text>
+    <rect x="76" y="330" width="328" height="30" fill="#f1f5f9"/>
+    <text x="88" y="350">室内灯光 / 傍晚</text><text x="392" y="350" text-anchor="end" font-weight="bold">1600~3200</text>
+    <rect x="76" y="364" width="328" height="30" fill="#ffffff"/>
+    <text x="88" y="384">夜景手持（应急）</text><text x="392" y="384" text-anchor="end" font-weight="bold">3200~6400</text>
+    <rect x="76" y="398" width="328" height="16" fill="#fef3c7"/>
+    <text x="88" y="411" font-size="11.5" fill="#92400e">超过 6400 只用于「拍到比拍好重要」的场合</text>
+  </g>
+
+  <!-- 降噪顺序 -->
+  <g>
+    <rect x="444" y="220" width="316" height="200" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="460" y="248" font-size="13.5" font-weight="bold" fill="#1e293b">先降噪，再降价</text>
+    <text x="460" y="276" font-size="12.5" fill="#334155">1. 开大光圈（进光翻倍）</text>
+    <text x="460" y="302" font-size="12.5" fill="#334155">2. 放慢快门（手持到 1/60 为止）</text>
+    <text x="460" y="328" font-size="12.5" fill="#334155">3. 补一盏灯或找窗户</text>
+    <text x="460" y="354" font-size="12.5" fill="#334155">4. 最后才拉 ISO</text>
+    <rect x="460" y="372" width="284" height="34" rx="6" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+    <text x="472" y="394" font-size="11.5" fill="#991b1b">别用「高 ISO 降噪」硬抹，抹完脸像塑料。</text>
+  </g>
+</svg>

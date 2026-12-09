@@ -1,25 +1,43 @@
 "use client";
 
 import type { ComponentType } from "react";
-import { tutorialHasDemo, type DemoSlug } from "@/lib/demos";
-import { ApertureDemo } from "./ApertureDemo";
-import { ShutterDemo } from "./ShutterDemo";
-import { WhiteBalanceDemo } from "./WhiteBalanceDemo";
-import { ModeDialDemo } from "./ModeDialDemo";
-import { FocusDemo } from "./FocusDemo";
+import { demoKeyForSlug, type DemoKey } from "@/lib/demos";
+import { COMPARE_SCRIPTS, STEP_SCRIPTS } from "@/lib/demo-scripts";
+import { ApertureDemo } from "@/components/demo/ApertureDemo";
+import { ShutterDemo } from "@/components/demo/ShutterDemo";
+import { WhiteBalanceDemo } from "@/components/demo/WhiteBalanceDemo";
+import { ModeDialDemo } from "@/components/demo/ModeDialDemo";
+import { FocusDemo } from "@/components/demo/FocusDemo";
+import { StepPlayer } from "@/components/tutorial/StepPlayer";
+import { CompareSlider } from "@/components/tutorial/CompareSlider";
+import { IsoNoiseDemo } from "@/components/tutorial/IsoNoiseDemo";
 
-/** 教程 slug → 演示组件（类型保证与 lib/demos.ts 的 slug 一一对应） */
-const DEMOS: Record<DemoSlug, ComponentType> = {
-  "z30-mode-dial": ModeDialDemo,
-  "z30-focus": FocusDemo,
-  "z30-color": WhiteBalanceDemo,
-  "aperture-depth": ApertureDemo,
-  "shutter-motion": ShutterDemo,
+/** 单独特制的演示 */
+const BESPOKE: Partial<Record<DemoKey, ComponentType>> = {
+  "mode-dial": ModeDialDemo,
+  focus: FocusDemo,
+  "white-balance": WhiteBalanceDemo,
+  aperture: ApertureDemo,
+  shutter: ShutterDemo,
+  "iso-noise": IsoNoiseDemo,
 };
 
-/** 教程页内嵌的互动演示；没有对应演示时什么都不渲染 */
-export function TutorialDemo({ slug }: { slug: string }) {
-  if (!tutorialHasDemo(slug)) return null;
-  const Demo = DEMOS[slug];
-  return <Demo />;
+/**
+ * 教程页内嵌的互动演示。
+ * 优先用正文里 <!--demo:key--> 指定的 key，没写就用 slug 的默认演示。
+ */
+export function TutorialDemo({ slug, demoKey }: { slug: string; demoKey?: string }) {
+  const key = (demoKey as DemoKey | undefined) ?? demoKeyForSlug(slug);
+  if (!key) return null;
+
+  const Bespoke = BESPOKE[key];
+  if (Bespoke) return <Bespoke />;
+
+  const stepScript = STEP_SCRIPTS[key];
+  if (stepScript) return <StepPlayer script={stepScript} />;
+
+  const compareScript = COMPARE_SCRIPTS[key];
+  if (compareScript) return <CompareSlider script={compareScript} />;
+
+  return null;
 }

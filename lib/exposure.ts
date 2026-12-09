@@ -104,3 +104,108 @@ export function readStopParam(
   const value = Number(raw);
   return Number.isFinite(value) && value > 0 ? nearestStop(stops, value) : fallback;
 }
+
+function clamp(value: number, min: number, max: number) {
+  return Math.max(min, Math.min(max, value));
+}
+
+/**
+ * 背景虚化半径（SVG 单位，画面宽 800）。
+ * f/2.8 时约 10，f 值越大虚化越弱，近似三段式衰减。
+ */
+export function apertureBlurRadius(aperture: number, maxBlur = 1): number {
+  const radius = 10 * maxBlur * (2.8 / aperture) ** 1.6;
+  return clamp(radius, 0, 18);
+}
+
+/** 保持清晰的区域半径（画面短边的百分比）：光圈越大，清晰范围越小 */
+export function sharpAreaPercent(aperture: number): number {
+  return clamp(28 + 3.2 * aperture, 30, 100);
+}
+
+/** 手持不出糊的快门线：焦距的倒数再保守一档 */
+export function safeShutterSeconds(focalLength: number): number {
+  return nearestStop(SHUTTER_STOPS, 1 / (focalLength * 1.2));
+}
+
+/**
+ * 运动模糊强度（SVG 单位）：主体运动 + 手持抖动叠加。
+ * 快门越慢，两项都越大。
+ */
+export function motionBlurPx(
+  shutter: number,
+  opts: { subjectSpeed: number; safeShutter: number }
+): number {
+  const subject = opts.subjectSpeed * shutter * 4;
+  const shake = Math.max(0, 1 - shutter / opts.safeShutter) * 14;
+  return clamp(subject + shake, 0, 26);
+}
+
+/** 噪点强度：基准 ISO 400 以下几乎无噪点，每翻一倍加一层 */
+export function noiseOpacity(iso: number): number {
+  return clamp(Math.log2(iso / 400) * 0.045, 0, 0.32);
+}
+
+/**
+ * 按曝光结果画一条近似直方图（0~255 的 48 个桶）。
+ * 不是真实像素统计，只保证形状随亮度、ISO 合理变化。
+ */
+export function buildHistogram(
+  current: ExposureParams,
+  ref: ExposureParams,
+  bins = 48
+): number[] {
+  const { brightness } = calcExposure(current, ref);
+  const mean = clamp(255 * 0.5 * brightness ** 0.9, 6, 249);
+  const sigma = 16 + Math.max(0, Math.log2(current.iso / 100)) * 5;
+
+  return Array.from({ length: bins }, (_, index) => {
+    const value = ((index + 0.5) / bins) * 255;
+    const main = Math.exp(-((value - mean) ** 2) / (2 * sigma ** 2));
+    // 加一点靠左的暗部小丘，避免直方图太像一根针
+    const shadow = 0.28 * Math.exp(-((value - mean * 0.35) ** 2) / (2 * (sigma * 0.8) ** 2));
+    return Math.min(1, main + shadow);
+  });
+}
+
+/** 在当前 EV 下换一组等价参数（亮度不变，画面效果不同） */
+export function equivalentExposures(
+  current: ExposureParams,
+  count = 3
+): ExposureParams[] {
+  const apertureIndex = nearestStopIndex(APERTURE_STOPS, current.aperture);
+  const shutterIndex = nearestStopIndex(SHUTTER_STOPS, current.shutter);
+  const isoIndex = nearestStopIndex(ISO_STOPS, current.iso);
+
+  // 档位表是 1/3 档一格，3 格才是 1 档
+  const aperture = (offset: number) => APERTURE_STOPS[apertureIndex + offset * 3];
+  const shutter = (offset: number) => SHUTTER_STOPS[shutterIndex + offset * 3];
+  const iso = (offset: number) => ISO_STOPS[isoIndex + offset * 3];
+
+  const candidates: ExposureParams[] = [
+    // 光圈收一档（进光 -1）+ 快门慢一档（进光 +1）
+    { ...current, aperture: aperture(1), shutter: shutter(1) },
+    // 反过来：光圈开一档 + 快门快一档
+    { ...current, aperture: aperture(-1), shutter: shutter(-1) },
+    // 光圈不动，ISO 降一档 + 快门慢一档
+    { ...current, shutter: shutter(1), iso: iso(-1) },
+    // 光圈不动，ISO 升一档 + 快门快一档
+    { ...current, shutter: shutter(-1), iso: iso(1) },
+  ];
+
+  const seen = new Set([paramsKey(current)]);
+  const result: ExposureParams[] = [];
+  for (const item of candidates) {
+    if (!item.aperture || !item.shutter || !item.iso) continue;
+    const key = paramsKey(item);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push(item);
+    if (result.length === count) break;
+  }
+  return result;
+}
+
+export function paramsKey(p: ExposureParams): string {
+  return `${p.aperture}|${p.shutter}|${p.iso}`;
+}

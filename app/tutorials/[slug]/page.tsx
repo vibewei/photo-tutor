@@ -23,7 +23,7 @@ export default async function TutorialDetailPage({
 
   if (!tutorial) notFound();
 
-  const [lead, tail] = splitContent(tutorial.content);
+  const segments = splitContent(tutorial.content);
 
   return (
     <article className="mx-auto max-w-3xl">
@@ -43,30 +43,45 @@ export default async function TutorialDetailPage({
         <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <span>{tutorial.createdAt.toLocaleDateString("zh-CN")}</span>
           {tutorialHasDemo(tutorial.slug) && (
-            <span className="rounded bg-muted px-2 py-0.5 text-xs">文末有互动演示</span>
+            <span className="rounded bg-muted px-2 py-0.5 text-xs">含可手操演示</span>
           )}
         </div>
       </div>
 
-      <MarkdownBlock content={lead} />
-      {tail !== null && <TutorialDemo slug={tutorial.slug} />}
-      {tail !== null && <MarkdownBlock content={tail} />}
-      {tail === null && <TutorialDemo slug={tutorial.slug} />}
+      {segments.map((segment, index) =>
+        segment.demo === undefined ? (
+          <MarkdownBlock key={index} content={segment.text} />
+        ) : (
+          <TutorialDemo
+            key={index}
+            slug={tutorial.slug}
+            demoKey={segment.demo ?? undefined}
+          />
+        )
+      )}
     </article>
   );
 }
 
-/** 正文里写这个标记，决定互动演示插在哪一段之后 */
-const DEMO_MARKER = "<!--demo-->";
+type Segment = { text: string; demo?: undefined } | { demo: string | null; text?: undefined };
 
-/** 按演示标记把正文切成前后两段；没有标记时返回 [全文, null] */
-function splitContent(content: string): [string, string | null] {
-  const index = content.indexOf(DEMO_MARKER);
-  if (index === -1) return [content, null];
-  return [
-    content.slice(0, index),
-    content.slice(index + DEMO_MARKER.length),
-  ];
+/** 正文里写 <!--demo--> 或 <!--demo:key-->，演示就插在那个位置 */
+const DEMO_PATTERN = /<!--demo(?::([a-z-]+))?-->/g;
+
+/** 把正文按演示标记切成若干段，没有标记时只有一整段文字 */
+function splitContent(content: string): Segment[] {
+  const segments: Segment[] = [];
+  let cursor = 0;
+
+  for (const match of content.matchAll(DEMO_PATTERN)) {
+    const index = match.index ?? 0;
+    if (index > cursor) segments.push({ text: content.slice(cursor, index) });
+    segments.push({ demo: match[1] ?? null });
+    cursor = index + match[0].length;
+  }
+
+  if (cursor < content.length) segments.push({ text: content.slice(cursor) });
+  return segments;
 }
 
 function MarkdownBlock({ content }: { content: string }) {

@@ -24,7 +24,10 @@ export default async function SimulatorPage({
 
   return (
     <div>
-      <PageHeader title="参数模拟器" description="拖动滑块，看画面和曝光如何变化" />
+      <PageHeader
+        title="参数模拟器"
+        description="换场景、拖滑块，直接看景深、拖影、噪点和直方图怎么变"
+      />
       <SimulatorClient initial={initial} />
     </div>
   );

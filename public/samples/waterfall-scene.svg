@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- 模拟器：山谷流水，水流的细白线在慢门下连成绸缎，是快门拖影的最佳演示 -->
+  <defs>
+    <linearGradient id="wSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9fc3c9" />
+      <stop offset="100%" stop-color="#dbe8d8" />
+    </linearGradient>
+    <linearGradient id="wCliff" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3c5a44" />
+      <stop offset="100%" stop-color="#1f3226" />
+    </linearGradient>
+    <linearGradient id="wWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2fbff" />
+      <stop offset="100%" stop-color="#8fc2cf" />
+    </linearGradient>
+    <linearGradient id="wPool" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7fb3b5" />
+      <stop offset="100%" stop-color="#37565a" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#wSky)" />
+
+  <!-- 两侧岩壁 -->
+  <path d="M0 0 L250 0 L210 180 L250 330 L190 470 L240 600 L0 600 Z" fill="url(#wCliff)" />
+  <path d="M800 0 L560 0 L596 170 L550 320 L620 470 L566 600 L800 600 Z" fill="url(#wCliff)" />
+  <g stroke="#16241b" stroke-width="3" opacity="0.5" fill="none">
+    <path d="M60 60 L88 210 L64 330" />
+    <path d="M150 30 L176 190 L160 300" />
+    <path d="M710 70 L688 220 L716 340" />
+    <path d="M640 40 L620 200 L642 320" />
+  </g>
+
+  <!-- 瀑布：一束束细水流 -->
+  <path d="M330 0 L470 0 L492 250 L470 420 L330 420 L308 250 Z" fill="url(#wWater)" opacity="0.95" />
+  <g stroke="#ffffff" stroke-width="3" opacity="0.8">
+    <line x1="352" y1="0" x2="340" y2="400" />
+    <line x1="376" y1="0" x2="368" y2="408" />
+    <line x1="400" y1="0" x2="400" y2="410" />
+    <line x1="424" y1="0" x2="432" y2="408" />
+    <line x1="448" y1="0" x2="460" y2="400" />
+    <line x1="388" y1="0" x2="382" y2="404" />
+    <line x1="412" y1="0" x2="420" y2="404" />
+  </g>
+
+  <!-- 水潭与飞溅 -->
+  <rect y="420" width="800" height="180" fill="url(#wPool)" />
+  <g fill="#eefaff" opacity="0.75">
+    <ellipse cx="400" cy="438" rx="96" ry="14" />
+    <ellipse cx="330" cy="456" rx="44" ry="8" />
+    <ellipse cx="474" cy="462" rx="52" ry="9" />
+    <ellipse cx="400" cy="486" rx="120" ry="10" opacity="0.4" />
+    <ellipse cx="400" cy="520" rx="160" ry="10" opacity="0.25" />
+  </g>
+
+  <!-- 近景石头与苔藓：清晰层的参照物 -->
+  <g>
+    <ellipse cx="150" cy="540" rx="110" ry="52" fill="#4a5a4a" />
+    <ellipse cx="150" cy="524" rx="100" ry="38" fill="#5f7359" />
+    <ellipse cx="660" cy="556" rx="130" ry="56" fill="#3f5044" />
+    <ellipse cx="660" cy="538" rx="118" ry="42" fill="#54684f" />
+    <circle cx="120" cy="514" r="8" fill="#7f9a5f" />
+    <circle cx="176" cy="508" r="6" fill="#7f9a5f" />
+    <circle cx="632" cy="524" r="7" fill="#7f9a5f" />
+  </g>
+</svg>

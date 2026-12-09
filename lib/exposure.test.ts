@@ -1,9 +1,16 @@
 import { describe, it, expect } from "vitest";
 import {
+  apertureBlurRadius,
+  buildHistogram,
   calcExposure,
+  equivalentExposures,
   fmtShutter,
+  motionBlurPx,
   nearestStop,
   nearestStopIndex,
+  noiseOpacity,
+  safeShutterSeconds,
+  sharpAreaPercent,
   APERTURE_STOPS,
   ISO_STOPS,
   SHUTTER_STOPS,
@@ -54,6 +61,60 @@ describe("fmtShutter", () => {
   it("1 秒及以上显示成 Ns", () => {
     expect(fmtShutter(1)).toBe("1s");
     expect(fmtShutter(2.5)).toBe("2.5s");
+  });
+});
+
+describe("画面模拟参数", () => {
+  it("f/2.8 的虚化半径约 10，f/8 明显更小", () => {
+    expect(apertureBlurRadius(2.8)).toBeCloseTo(10, 1);
+    expect(apertureBlurRadius(8)).toBeLessThan(apertureBlurRadius(2.8));
+    expect(apertureBlurRadius(22)).toBeGreaterThan(0);
+  });
+
+  it("光圈越小，清晰区域越大，且不超过 100%", () => {
+    expect(sharpAreaPercent(1.2)).toBeLessThan(35);
+    expect(sharpAreaPercent(22)).toBeLessThanOrEqual(100);
+    expect(sharpAreaPercent(22)).toBeGreaterThan(90);
+    expect(sharpAreaPercent(8)).toBeGreaterThan(sharpAreaPercent(2.8));
+  });
+
+  it("50mm 的手持安全快门吸附到 1/60", () => {
+    expect(fmtShutter(safeShutterSeconds(50))).toBe("1/60");
+    expect(fmtShutter(safeShutterSeconds(16))).toBe("1/20");
+  });
+
+  it("快门越慢，运动模糊越强；静止场景在安全快门下几乎不糊", () => {
+    const opts = { subjectSpeed: 60, safeShutter: 1 / 60 };
+    expect(motionBlurPx(1 / 1000, opts)).toBeLessThan(motionBlurPx(1 / 8, opts));
+    expect(motionBlurPx(1 / 60, { subjectSpeed: 0, safeShutter: 1 / 60 })).toBe(0);
+    expect(motionBlurPx(4, opts)).toBeLessThanOrEqual(26);
+  });
+
+  it("ISO 400 以下无噪点，高感逐步加重且有上限", () => {
+    expect(noiseOpacity(400)).toBe(0);
+    expect(noiseOpacity(6400)).toBeGreaterThan(noiseOpacity(1600));
+    expect(noiseOpacity(51200)).toBeLessThanOrEqual(0.32);
+  });
+
+  it("直方图有 48 个桶，过曝时重心整体右移", () => {
+    const REF = { aperture: 2.8, shutter: 1 / 125, iso: 400 };
+    const dark = buildHistogram({ ...REF, iso: 100 }, REF);
+    const bright = buildHistogram({ ...REF, iso: 6400 }, REF);
+    expect(dark).toHaveLength(48);
+    const mean = (bins: number[]) =>
+      bins.reduce((sum, value, index) => sum + value * index, 0) /
+      bins.reduce((sum, value) => sum + value, 0);
+    expect(mean(bright)).toBeGreaterThan(mean(dark));
+  });
+
+  it("等价曝光给出 3 组不同参数，亮度与当前一致", () => {
+    const REF = { aperture: 2.8, shutter: 1 / 125, iso: 400 };
+    const combos = equivalentExposures(REF);
+    expect(combos).toHaveLength(3);
+    for (const item of combos) {
+      expect(item).not.toEqual(REF);
+      expect(calcExposure(item, REF).ratio).toBeCloseTo(1, 1);
+    }
   });
 });
 
