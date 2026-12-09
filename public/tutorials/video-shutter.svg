@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="430" viewBox="0 0 820 430" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect x="0" y="0" width="820" height="430" fill="#f8fafc"/>
+  <text x="410" y="32" font-size="17" font-weight="bold" fill="#1e293b" text-anchor="middle">视频和拍照最大的差别：快门不能随便调</text>
+
+  <!-- 左：180 度法则 -->
+  <rect x="40" y="56" width="360" height="270" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="60" y="84" font-size="14" font-weight="bold" fill="#1e40af">180 度法则</text>
+  <rect x="60" y="96" width="320" height="46" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="220" y="126" font-size="16" font-weight="bold" fill="#1e40af" text-anchor="middle">快门 = 1 ÷（2 × 帧率）</text>
+
+  <g font-size="12.5" fill="#334155">
+    <rect x="60" y="158" width="320" height="34" rx="4" fill="#f1f5f9"/>
+    <text x="76" y="180">拍 4K 30fps</text><text x="360" y="180" text-anchor="end" font-weight="bold" fill="#1e40af">快门 1/60s</text>
+    <rect x="60" y="196" width="320" height="34" rx="4" fill="#ffffff"/>
+    <text x="76" y="218">拍 4K 24fps</text><text x="360" y="218" text-anchor="end" font-weight="bold" fill="#1e40af">快门 1/50s</text>
+    <rect x="60" y="234" width="320" height="34" rx="4" fill="#f1f5f9"/>
+    <text x="76" y="256">拍 1080 60fps（慢动作）</text><text x="360" y="256" text-anchor="end" font-weight="bold" fill="#1e40af">快门 1/125s</text>
+  </g>
+  <text x="60" y="292" font-size="12" fill="#334155">为什么要这样：快门太快 → 动作一格一格硌眼；</text>
+  <text x="60" y="312" font-size="12" fill="#334155">太慢 → 一动就糊成一片。1/2 帧率是人眼最舒服的模糊。</text>
+
+  <!-- 右：三种运镜 -->
+  <text x="440" y="84" font-size="14" font-weight="bold" fill="#166534">三种够用的运镜</text>
+
+  <g>
+    <rect x="440" y="98" width="340" height="62" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+    <text x="456" y="122" font-size="13" font-weight="bold" fill="#166534">① 推 / 拉</text>
+    <text x="456" y="144" font-size="11.5" fill="#334155">相机整体向前或向后移动，用膝盖走，别用变焦</text>
+    <line x1="700" y1="128" x2="758" y2="128" stroke="#16a34a" stroke-width="3"/>
+    <polygon points="756,121 772,128 756,135" fill="#16a34a"/>
+  </g>
+
+  <g>
+    <rect x="440" y="170" width="340" height="62" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="456" y="194" font-size="13" font-weight="bold" fill="#1e40af">② 摇</text>
+    <text x="456" y="216" font-size="11.5" fill="#334155">站在原地，身体带动相机慢慢转向，起停都要慢</text>
+    <path d="M712 214 Q744 188 772 214" stroke="#2563eb" stroke-width="3" fill="none"/>
+    <polygon points="770,206 780,216 766,220" fill="#2563eb"/>
+  </g>
+
+  <g>
+    <rect x="440" y="242" width="340" height="62" rx="6" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+    <text x="456" y="266" font-size="13" font-weight="bold" fill="#92400e">③ 跟</text>
+    <text x="456" y="288" font-size="11.5" fill="#334155">相机跟着走动的人走，保持画面里人与边框距离不变</text>
+    <circle cx="716" cy="280" r="9" fill="#f59e0b"/>
+    <circle cx="758" cy="280" r="9" fill="#16a34a"/>
+    <line x1="726" y1="280" x2="746" y2="280" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>
+
+  <rect x="440" y="314" width="340" height="74" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="456" y="336" font-size="12.5" font-weight="bold" fill="#1e293b">Z30 开拍前设这四项</text>
+  <text x="456" y="356" font-size="11.5" fill="#334155">① 模式 M　② 快门按帧率定　③ 对焦切 AF-F 连续</text>
+  <text x="456" y="376" font-size="11.5" fill="#334155">④ 帧率选 4K 30fps（够用且文件不太大）</text>
+
+  <rect x="40" y="342" width="360" height="46" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="58" y="364" font-size="12.5" font-weight="bold" fill="#92400e">一句话记住：</text>
+  <text x="58" y="382" font-size="12.5" fill="#92400e">视频调亮度靠 ISO 和光，不靠快门。</text>
+</svg>

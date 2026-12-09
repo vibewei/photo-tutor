@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="400" viewBox="0 0 820 400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect x="0" y="0" width="820" height="400" fill="#f8fafc"/>
+  <text x="410" y="32" font-size="17" font-weight="bold" fill="#1e293b" text-anchor="middle">站在同一个位置，只换焦距，画面差这么多</text>
+  <text x="410" y="52" font-size="12.5" fill="#64748b" text-anchor="middle">Z30 套头 16-50mm 覆盖前两格，加一支 35mm 定焦就能拍到第四格的效果</text>
+
+  <!-- 16mm -->
+  <g>
+    <rect x="40" y="70" width="180" height="200" rx="8" fill="#e0f2fe" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="40" y="196" width="180" height="74" fill="#bbf7d0"/>
+    <rect x="56" y="140" width="30" height="56" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="96" y="126" width="26" height="70" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="180" y="146" width="28" height="50" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+    <ellipse cx="130" cy="230" rx="16" ry="30" fill="#f59e0b"/>
+    <circle cx="130" cy="192" r="13" fill="#f59e0b"/>
+    <text x="130" y="292" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">16mm 广角</text>
+    <text x="130" y="312" font-size="11.5" fill="#334155" text-anchor="middle">人小、环境多</text>
+    <text x="130" y="330" font-size="11.5" fill="#64748b" text-anchor="middle">适合风光、室内</text>
+  </g>
+
+  <!-- 35mm -->
+  <g>
+    <rect x="235" y="70" width="180" height="200" rx="8" fill="#e0f2fe" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="235" y="196" width="180" height="74" fill="#bbf7d0"/>
+    <rect x="262" y="150" width="34" height="46" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="356" y="158" width="30" height="38" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <ellipse cx="325" cy="238" rx="22" ry="40" fill="#f59e0b"/>
+    <circle cx="325" cy="184" r="17" fill="#f59e0b"/>
+    <text x="325" y="292" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">35mm 小广角</text>
+    <text x="325" y="312" font-size="11.5" fill="#334155" text-anchor="middle">人景兼顾</text>
+    <text x="325" y="330" font-size="11.5" fill="#64748b" text-anchor="middle">街拍、旅行最顺手</text>
+  </g>
+
+  <!-- 50mm -->
+  <g>
+    <rect x="430" y="70" width="180" height="200" rx="8" fill="#e0f2fe" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="430" y="196" width="180" height="74" fill="#bbf7d0"/>
+    <rect x="452" y="146" width="38" height="50" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="556" y="154" width="34" height="42" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <ellipse cx="520" cy="242" rx="28" ry="46" fill="#f59e0b"/>
+    <circle cx="520" cy="176" r="21" fill="#f59e0b"/>
+    <text x="520" y="292" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">50mm 标准</text>
+    <text x="520" y="312" font-size="11.5" fill="#334155" text-anchor="middle">接近人眼所见</text>
+    <text x="520" y="330" font-size="11.5" fill="#64748b" text-anchor="middle">不变形、不失真</text>
+  </g>
+
+  <!-- 85mm -->
+  <g>
+    <rect x="625" y="70" width="180" height="200" rx="8" fill="#e0f2fe" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="625" y="196" width="180" height="74" fill="#bbf7d0"/>
+    <rect x="644" y="150" width="40" height="46" fill="#cbd5e1" opacity="0.55"/>
+    <rect x="746" y="158" width="36" height="38" fill="#e2e8f0" opacity="0.55"/>
+    <ellipse cx="715" cy="246" rx="36" ry="50" fill="#f59e0b"/>
+    <circle cx="715" cy="172" r="27" fill="#f59e0b"/>
+    <text x="715" y="292" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">85mm 中长焦</text>
+    <text x="715" y="312" font-size="11.5" fill="#334155" text-anchor="middle">人突出、背景压缩虚化</text>
+    <text x="715" y="330" font-size="11.5" fill="#64748b" text-anchor="middle">人像最好看</text>
+  </g>
+
+  <rect x="40" y="348" width="765" height="40" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="58" y="373" font-size="13" fill="#92400e">规律：焦距越长 → 主体越大、视角越窄、背景越容易被虚化。想拍人像优先用长的，想拍环境优先用短的。</text>
+</svg>
