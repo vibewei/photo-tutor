@@ -5,6 +5,11 @@ export const SCENE_CATEGORIES = [
   { value: "night", label: "夜景" },
   { value: "food", label: "美食" },
   { value: "street", label: "街拍" },
+  { value: "pets", label: "宠物" },
+  { value: "kids", label: "儿童" },
+  { value: "architecture", label: "建筑" },
+  { value: "backlight", label: "逆光" },
+  { value: "star", label: "星空" },
   { value: "other", label: "其他" },
 ] as const;
 
@@ -28,6 +33,11 @@ const SCENE_LIGHT_IMAGES: Record<string, string> = {
   night: "/scenes/light-night.svg",
   food: "/scenes/light-food.svg",
   street: "/scenes/light-street.svg",
+  pets: "/scenes/light-pets.svg",
+  kids: "/scenes/light-kids.svg",
+  architecture: "/scenes/light-architecture.svg",
+  backlight: "/scenes/light-backlight.svg",
+  star: "/scenes/light-star.svg",
 };
 
 export function sceneLightImage(category: string): string | undefined {

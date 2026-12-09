@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="60%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <rect x="60" y="40" width="700" height="360" rx="8" fill="url(#nightSky)"/>
+
+  <!-- 银河带 -->
+  <path d="M60 300 Q300 120 760 210" stroke="#e2e8f0" stroke-width="52" fill="none" opacity="0.12"/>
+  <path d="M60 300 Q300 120 760 210" stroke="#f8fafc" stroke-width="20" fill="none" opacity="0.1"/>
+
+  <!-- 星星 -->
+  <g fill="#f8fafc">
+    <circle cx="120" cy="90" r="2"/><circle cx="168" cy="132" r="1.6"/><circle cx="220" cy="78" r="2.4"/>
+    <circle cx="286" cy="118" r="1.8"/><circle cx="338" cy="72" r="2"/><circle cx="402" cy="110" r="2.6"/>
+    <circle cx="456" cy="68" r="1.7"/><circle cx="520" cy="122" r="2.2"/><circle cx="586" cy="86" r="1.9"/>
+    <circle cx="642" cy="130" r="2.3"/><circle cx="700" cy="80" r="1.8"/><circle cx="248" cy="164" r="1.5"/>
+    <circle cx="372" cy="158" r="1.9"/><circle cx="494" cy="170" r="1.6"/><circle cx="608" cy="160" r="2"/>
+  </g>
+
+  <!-- 前景山脊 -->
+  <path d="M60 360 L180 292 L280 330 L400 268 L520 320 L640 276 L760 340 L760 400 L60 400 Z" fill="#0b1220"/>
+  <path d="M60 360 L180 292 L280 330 L400 268 L520 320 L640 276 L760 340" stroke="#1e293b" stroke-width="2" fill="none"/>
+
+  <!-- 三脚架相机 -->
+  <g>
+    <rect x="316" y="316" width="54" height="34" rx="6" fill="#111827" stroke="#64748b" stroke-width="2"/>
+    <circle cx="343" cy="333" r="11" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="330" y1="350" x2="316" y2="392" stroke="#94a3b8" stroke-width="3"/>
+    <line x1="356" y1="350" x2="370" y2="392" stroke="#94a3b8" stroke-width="3"/>
+    <line x1="343" y1="350" x2="343" y2="392" stroke="#64748b" stroke-width="3"/>
+  </g>
+  <text x="343" y="414" font-size="12.5" fill="#cbd5e1" text-anchor="middle">三脚架 + 延时 2 秒</text>
+
+  <!-- 参数框 -->
+  <rect x="470" y="58" width="272" height="128" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="486" y="84" font-size="14" fill="#7dd3fc" font-weight="bold">星空固定配方</text>
+  <text x="486" y="108" font-size="12.5" fill="#bae6fd">光圈 f/2.8（开到最大）</text>
+  <text x="486" y="130" font-size="12.5" fill="#bae6fd">ISO 3200 起，不够就再提</text>
+  <text x="486" y="152" font-size="12.5" fill="#bae6fd">快门 500 ÷ 等效焦距 ≈ 20s</text>
+  <text x="486" y="174" font-size="12.5" fill="#bae6fd">对焦：MF 拧到无穷远再回一点</text>
+
+  <!-- 500 法则标注 -->
+  <rect x="88" y="300" width="176" height="34" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <text x="176" y="322" font-size="12.5" fill="#e2e8f0" text-anchor="middle">500 ÷ 24mm ≈ 20 秒</text>
+
+  <text x="410" y="428" font-size="13" fill="#94a3b8" text-anchor="middle">侧视图：星空拍摄的机位与参数</text>
+</svg>

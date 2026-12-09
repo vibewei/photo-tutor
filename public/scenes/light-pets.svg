@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect x="60" y="40" width="700" height="360" rx="8" fill="#f3f4f6" stroke="#d1d5db" stroke-width="2"/>
+
+  <!-- 地面 -->
+  <rect x="60" y="330" width="700" height="70" fill="#d6d3d1"/>
+  <line x1="60" y1="330" x2="760" y2="330" stroke="#78716c" stroke-width="2"/>
+  <text x="90" y="372" font-size="13" fill="#57534e">地面</text>
+
+  <!-- 窗户光（左上方斜射） -->
+  <rect x="70" y="60" width="14" height="120" fill="#bfdbfe" stroke="#3f4653" stroke-width="2.5"/>
+  <path d="M84 120 L360 250 L360 330 L84 180 Z" fill="#fbbf24" opacity="0.2"/>
+  <line x1="84" y1="120" x2="350" y2="250" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 6"/>
+  <line x1="84" y1="180" x2="350" y2="330" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 6"/>
+
+  <!-- 猫 -->
+  <g>
+    <ellipse cx="330" cy="332" rx="54" ry="9" fill="#000" opacity="0.12"/>
+    <ellipse cx="330" cy="300" rx="46" ry="30" fill="#a8a29e" stroke="#3f4653" stroke-width="2.5"/>
+    <circle cx="330" cy="252" r="30" fill="#a8a29e" stroke="#3f4653" stroke-width="2.5"/>
+    <polygon points="312,228 306,206 322,220" fill="#a8a29e" stroke="#3f4653" stroke-width="2"/>
+    <polygon points="348,228 354,206 338,220" fill="#a8a29e" stroke="#3f4653" stroke-width="2"/>
+    <circle cx="319" cy="250" r="3.5" fill="#111827"/>
+    <circle cx="341" cy="250" r="3.5" fill="#111827"/>
+    <path d="M326 262 q4 4 8 0" stroke="#57534e" stroke-width="2" fill="none"/>
+    <path d="M376 300 q40 -18 30 -50" stroke="#a8a29e" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="330" y="356" font-size="14" fill="#3f4653" text-anchor="middle" font-weight="bold">宠物</text>
+
+  <!-- 相机（低位） -->
+  <g>
+    <rect x="560" y="256" width="72" height="44" rx="8" fill="#1f2937"/>
+    <circle cx="596" cy="278" r="15" fill="#4b5563" stroke="#9ca3af" stroke-width="3"/>
+  </g>
+  <text x="596" y="322" font-size="14" fill="#3f4653" text-anchor="middle" font-weight="bold">相机蹲到同样高度</text>
+  <line x1="560" y1="278" x2="366" y2="258" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6 6"/>
+  <polygon points="366,258 380,252 379,264" fill="#3b82f6"/>
+
+  <!-- 说明框 -->
+  <rect x="440" y="62" width="300" height="96" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="456" y="88" font-size="15" fill="#92400e" font-weight="bold">三个关键动作</text>
+  <text x="456" y="112" font-size="13" fill="#92400e">1 蹲下，和它眼睛平齐</text>
+  <text x="456" y="134" font-size="13" fill="#92400e">2 快门 1/500s + AF-C</text>
+
+  <text x="410" y="424" font-size="14" fill="#3f4653" text-anchor="middle">侧视图：宠物抓拍的机位与光位</text>
+</svg>

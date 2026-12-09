@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="blSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="60%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+  </defs>
+  <rect x="60" y="40" width="700" height="360" rx="8" fill="url(#blSky)"/>
+
+  <!-- 地平线 -->
+  <rect x="60" y="330" width="700" height="70" fill="#78350f" opacity="0.9"/>
+
+  <!-- 太阳在主体背后 -->
+  <circle cx="400" cy="214" r="46" fill="#fef08a"/>
+  <circle cx="400" cy="214" r="70" fill="#fef9c3" opacity="0.45"/>
+
+  <!-- 主体剪影 -->
+  <g fill="#1c1917">
+    <circle cx="400" cy="250" r="26"/>
+    <path d="M400 276 Q368 300 360 360 L440 360 Q432 300 400 276 Z"/>
+    <path d="M372 296 Q336 280 322 252" stroke="#1c1917" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path d="M428 296 Q464 278 478 250" stroke="#1c1917" stroke-width="11" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="392" font-size="14" fill="#fef3c7" text-anchor="middle" font-weight="bold">主体完全黑，只剩轮廓</text>
+
+  <!-- 相机 -->
+  <g>
+    <rect x="636" y="286" width="72" height="46" rx="8" fill="#1f2937"/>
+    <circle cx="672" cy="309" r="16" fill="#4b5563" stroke="#9ca3af" stroke-width="3"/>
+  </g>
+  <line x1="636" y1="292" x2="470" y2="240" stroke="#3b82f6" stroke-width="3" stroke-dasharray="7 6"/>
+  <polygon points="470,240 484,236 482,248" fill="#3b82f6"/>
+
+  <!-- 测光点 -->
+  <circle cx="452" cy="150" r="20" fill="none" stroke="#dc2626" stroke-width="3"/>
+  <circle cx="452" cy="150" r="4" fill="#dc2626"/>
+  <text x="500" y="120" font-size="13" fill="#991b1b" font-weight="bold">点测光对准最亮处</text>
+
+  <!-- 提示 -->
+  <rect x="90" y="70" width="270" height="96" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="106" y="96" font-size="14" fill="#7c2d12" font-weight="bold">剪影的关键是「认得出」</text>
+  <text x="106" y="120" font-size="12.5" fill="#7c2d12">让主体做有辨识度的动作：</text>
+  <text x="106" y="142" font-size="12.5" fill="#7c2d12">侧脸、抬手、跳跃、走路</text>
+
+  <text x="410" y="424" font-size="14" fill="#3f4653" text-anchor="middle">侧视图：逆光剪影的光位与测光点</text>
+</svg>

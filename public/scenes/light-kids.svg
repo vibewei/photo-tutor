@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <rect x="60" y="40" width="700" height="360" rx="8" fill="#eff6ff" stroke="#d1d5db" stroke-width="2"/>
+
+  <!-- 地面 -->
+  <rect x="60" y="320" width="700" height="80" fill="#bbf7d0"/>
+  <line x1="60" y1="320" x2="760" y2="320" stroke="#15803d" stroke-width="2"/>
+
+  <!-- 侧光（左） -->
+  <circle cx="100" cy="110" r="26" fill="#fde047"/>
+  <g stroke="#f59e0b" stroke-width="3" stroke-linecap="round">
+    <line x1="100" y1="68" x2="100" y2="52"/>
+    <line x1="140" y1="84" x2="154" y2="72"/>
+    <line x1="60" y1="84" x2="46" y2="72"/>
+  </g>
+
+  <!-- 跑动的小孩 -->
+  <g>
+    <circle cx="300" cy="238" r="26" fill="#f5d0a9" stroke="#3f4653" stroke-width="2.5"/>
+    <path d="M300 264 Q286 288 284 316 L316 316 Q314 288 300 264 Z" fill="#f59e0b" stroke="#3f4653" stroke-width="2.5"/>
+    <path d="M288 288 L262 302" stroke="#3f4653" stroke-width="6" stroke-linecap="round"/>
+    <path d="M312 288 L338 274" stroke="#3f4653" stroke-width="6" stroke-linecap="round"/>
+    <path d="M290 316 L274 340" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/>
+    <path d="M310 316 L330 336" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <!-- 运动线 -->
+  <g stroke="#94a3b8" stroke-width="3" stroke-linecap="round" opacity="0.8">
+    <line x1="352" y1="230" x2="392" y2="222"/>
+    <line x1="352" y1="252" x2="400" y2="250"/>
+    <line x1="352" y1="290" x2="392" y2="298"/>
+  </g>
+  <text x="300" y="372" font-size="14" fill="#166534" text-anchor="middle" font-weight="bold">孩子在跑</text>
+
+  <!-- 蹲着的相机 -->
+  <g>
+    <rect x="588" y="252" width="70" height="44" rx="8" fill="#1f2937"/>
+    <circle cx="623" cy="274" r="15" fill="#4b5563" stroke="#9ca3af" stroke-width="3"/>
+    <path d="M612 300 q11 18 22 0" stroke="#1f2937" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+  <text x="623" y="330" font-size="14" fill="#166534" text-anchor="middle" font-weight="bold">家长蹲下拍</text>
+  <line x1="588" y1="274" x2="336" y2="248" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6 6"/>
+  <polygon points="336,248 350,242 349,254" fill="#3b82f6"/>
+
+  <!-- 参数框 -->
+  <rect x="430" y="66" width="300" height="118" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <text x="446" y="92" font-size="15" fill="#92400e" font-weight="bold">拍孩子只需要三个设置</text>
+  <text x="446" y="116" font-size="13" fill="#92400e">快门 1/1000s（冻住奔跑）</text>
+  <text x="446" y="138" font-size="13" fill="#92400e">AF-C + 眼部侦测（锁住眼睛）</text>
+  <text x="446" y="160" font-size="13" fill="#92400e">连拍开启（挑表情）</text>
+
+  <text x="410" y="424" font-size="14" fill="#3f4653" text-anchor="middle">侧视图：拍孩子的机位与光线</text>
+</svg>
