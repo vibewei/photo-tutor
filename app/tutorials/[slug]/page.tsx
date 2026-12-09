@@ -75,14 +75,29 @@ function MarkdownBlock({ content }: { content: string }) {
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
+          // 手机屏放不下 820px 宽的图解，缩到底文字只有 5px。
+          // 保持一个可读的最小宽度，让用户横向滑动看完整图。
           img: ({ src, alt }) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={typeof src === "string" ? src : undefined}
-              alt={alt ?? ""}
-              loading="lazy"
-              className="rounded-xl border bg-white"
-            />
+            <span className="my-4 block">
+              <span className="block overflow-x-auto rounded-xl border bg-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={typeof src === "string" ? src : undefined}
+                  alt={alt ?? ""}
+                  loading="lazy"
+                  className="block min-w-[48rem] sm:min-w-0 sm:w-full"
+                />
+              </span>
+              <span className="mt-2 block text-center text-xs text-muted-foreground sm:hidden">
+                左右滑动查看完整图解
+              </span>
+            </span>
+          ),
+          // 12 列的档位表在手机上会把页面撑宽，收进自己的滚动区。
+          table: ({ children }) => (
+            <div className="overflow-x-auto">
+              <table className="[&_th]:whitespace-nowrap">{children}</table>
+            </div>
           ),
         }}
       >

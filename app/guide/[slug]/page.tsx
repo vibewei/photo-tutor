@@ -75,14 +75,16 @@ export default async function SceneDetailPage({
 
       {lightImage && (
         <figure className="mb-8">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={lightImage}
-            alt={`${scene.title}的光位示意图`}
-            className="w-full rounded-lg border"
-          />
+          <div className="overflow-x-auto rounded-lg border">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={lightImage}
+              alt={`${scene.title}的光位示意图`}
+              className="block min-w-[48rem] sm:min-w-0 sm:w-full"
+            />
+          </div>
           <figcaption className="mt-2 text-center text-xs text-muted-foreground">
-            光位示意：谁站在哪、光从哪里来
+            光位示意：谁站在哪、光从哪里来（手机上可左右滑动）
           </figcaption>
         </figure>
       )}
