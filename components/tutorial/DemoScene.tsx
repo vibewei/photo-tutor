@@ -349,6 +349,47 @@ function MenuScene({ highlight }: { highlight?: number }) {
   );
 }
 
+/** 可手操目标的命中区域，坐标均为画面百分比 */
+export interface DemoHotspot {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  shape: "circle" | "row";
+  label: string;
+}
+
+/** 相机和菜单步骤要求点中真实目标，而不是点画面任意位置就翻页 */
+export function getDemoHotspot(visual: DemoVisual): DemoHotspot | null {
+  if (visual.highlight === undefined) return null;
+
+  if (visual.kind === "camera") {
+    const button = CAMERA_BUTTONS.find((item) => item.n === visual.highlight);
+    if (!button) return null;
+    return {
+      x: (button.x / 800) * 100,
+      y: (button.y / 450) * 100,
+      width: 0,
+      height: 0,
+      shape: "circle",
+      label: `点击${button.label}`,
+    };
+  }
+
+  if (visual.kind === "menu" && visual.highlight >= 1 && visual.highlight <= MENU_ROWS.length) {
+    return {
+      x: (190 / 800) * 100,
+      y: ((100 + (visual.highlight - 1) * 50) / 450) * 100,
+      width: (420 / 800) * 100,
+      height: (38 / 450) * 100,
+      shape: "row",
+      label: `点击${MENU_ROWS[visual.highlight - 1]}`,
+    };
+  }
+
+  return null;
+}
+
 /** 相机图上的高亮圈，其余画面类型不显示 */
 function renderHighlight(visual: DemoVisual) {
   const button = CAMERA_BUTTONS.find((item) => item.n === visual.highlight);

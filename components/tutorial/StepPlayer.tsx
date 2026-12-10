@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { Pause, Play } from "lucide-react";
+import { Check, MousePointer2, Pause, Play } from "lucide-react";
 import { DemoShell } from "@/components/demo/DemoShell";
-import { DemoScene } from "./DemoScene";
+import { DemoScene, getDemoHotspot } from "./DemoScene";
 import type { StepScript } from "@/lib/demo-scripts";
 
 const AUTO_PLAY_MS = 4000;
@@ -15,8 +15,13 @@ export function StepPlayer({ script }: { script: StepScript }) {
   const [playing, setPlaying] = useState(true);
   const [dragX, setDragX] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [feedback, setFeedback] = useState<"idle" | "success" | "miss">("idle");
+  const [tap, setTap] = useState<{ x: number; y: number; id: number } | null>(null);
   const pointerStart = useRef<number | null>(null);
+  const successTimer = useRef<number | null>(null);
   const step = script.steps[index];
+  const hotspot = getDemoHotspot(step.visual);
+  const requiresAction = hotspot !== null;
   const isLast = index === script.steps.length - 1;
 
   useEffect(() => {
@@ -27,18 +32,54 @@ export function StepPlayer({ script }: { script: StepScript }) {
     return () => window.clearTimeout(timer);
   }, [index, playing, script.steps.length]);
 
+  useEffect(() => {
+    setFeedback("idle");
+    if (requiresAction) setPlaying(false);
+  }, [index, requiresAction]);
+
+  useEffect(() => {
+    if (feedback !== "miss") return;
+    const timer = window.setTimeout(() => setFeedback("idle"), 900);
+    return () => window.clearTimeout(timer);
+  }, [feedback]);
+
+  useEffect(() => () => {
+    if (successTimer.current !== null) window.clearTimeout(successTimer.current);
+  }, []);
+
+  function clearPendingSuccess() {
+    if (successTimer.current !== null) window.clearTimeout(successTimer.current);
+    successTimer.current = null;
+    setFeedback("idle");
+  }
+
   function goTo(nextIndex: number) {
+    clearPendingSuccess();
     setPlaying(false);
     setIndex(Math.max(0, Math.min(script.steps.length - 1, nextIndex)));
   }
 
   function next() {
+    clearPendingSuccess();
     setPlaying(false);
     setIndex((value) => (value === script.steps.length - 1 ? 0 : value + 1));
   }
 
   function previous() {
     goTo(index - 1);
+  }
+
+  function completeHotspot() {
+    clearPendingSuccess();
+    setPlaying(false);
+    setFeedback("success");
+    successTimer.current = window.setTimeout(() => {
+      const nextIndex = isLast ? 0 : index + 1;
+      setIndex(nextIndex);
+      setFeedback("idle");
+      setPlaying(getDemoHotspot(script.steps[nextIndex].visual) === null);
+      successTimer.current = null;
+    }, 700);
   }
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
@@ -60,9 +101,25 @@ export function StepPlayer({ script }: { script: StepScript }) {
     setDragging(false);
     setDragX(0);
 
-    if (distance <= -DRAG_THRESHOLD) next();
-    else if (distance >= DRAG_THRESHOLD) previous();
-    else if (Math.abs(distance) < 8) next();
+    if (distance <= -DRAG_THRESHOLD) {
+      next();
+      return;
+    }
+    if (distance >= DRAG_THRESHOLD) {
+      previous();
+      return;
+    }
+    if (Math.abs(distance) >= 8) return;
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    setTap({
+      x: event.clientX - bounds.left,
+      y: event.clientY - bounds.top,
+      id: performance.now(),
+    });
+
+    if (requiresAction) setFeedback("miss");
+    else next();
   }
 
   function cancelDrag() {
@@ -89,11 +146,13 @@ export function StepPlayer({ script }: { script: StepScript }) {
             <button
               type="button"
               onClick={() => setPlaying((value) => !value)}
-              className="flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm"
+              disabled={requiresAction}
+              title={requiresAction ? "先完成画面里的操作，也可以用下一步跳过" : undefined}
+              className="flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm disabled:opacity-40"
               aria-label={playing ? "暂停动画" : "播放动画"}
             >
               {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-              {playing ? "暂停" : "播放"}
+              {requiresAction ? "先点图" : playing ? "暂停" : "播放"}
             </button>
             <button
               type="button"
@@ -121,18 +180,26 @@ export function StepPlayer({ script }: { script: StepScript }) {
           </div>
         </div>
       }
-      footer="点一下画面继续，或在画面上左右拖动切换；拖动画面的操作会暂停自动播放。"
+      footer={
+        requiresAction
+          ? "轮到你了：点击画面里橙色高亮的按键或菜单项；点错会有提示，也可以直接点下一步跳过。"
+          : "点一下画面继续，或在画面上左右拖动切换；拖动画面的操作会暂停自动播放。"
+      }
     >
       <style>{`
         @keyframes tutorial-progress { from { width: 0 } to { width: 100% } }
         @keyframes tutorial-caption-in { from { opacity: 0; transform: translateY(5px) } to { opacity: 1; transform: translateY(0) } }
+        @keyframes tutorial-ripple { from { opacity: .8; transform: translate(-50%, -50%) scale(.3) } to { opacity: 0; transform: translate(-50%, -50%) scale(2.2) } }
+        @keyframes tutorial-shake { 0%, 100% { transform: translateX(0) } 30% { transform: translateX(-5px) } 70% { transform: translateX(5px) } }
+        @keyframes tutorial-hotspot { 0%, 100% { box-shadow: 0 0 0 0 rgb(251 146 60 / .55) } 50% { box-shadow: 0 0 0 8px rgb(251 146 60 / 0) } }
+        @keyframes tutorial-success { from { opacity: 0; transform: translate(-50%, -50%) scale(.7) } to { opacity: 1; transform: translate(-50%, -50%) scale(1) } }
       `}</style>
 
       <div>
         <div
           role="group"
           tabIndex={0}
-          aria-label="互动动画：点击继续，左右方向键或左右拖动切换步骤"
+          aria-label={requiresAction ? `互动操作：${hotspot.label}` : "互动动画：点击继续，左右方向键或左右拖动切换步骤"}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -142,6 +209,7 @@ export function StepPlayer({ script }: { script: StepScript }) {
             if (event.key === "ArrowLeft") previous();
           }}
           className="relative cursor-grab touch-pan-y select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-primary active:cursor-grabbing"
+          style={{ animation: feedback === "miss" ? "tutorial-shake 280ms ease-out" : undefined }}
         >
           <div
             style={{
@@ -152,8 +220,63 @@ export function StepPlayer({ script }: { script: StepScript }) {
             <DemoScene key={step.visual.kind} visual={step.visual} />
           </div>
 
-          <div className="pointer-events-none absolute left-2 top-2 rounded-full bg-black/65 px-2.5 py-1 text-[11px] text-white">
-            {playing ? "正在播放" : "手动体验"} · 点画面 / 左右拖动
+          {hotspot && feedback !== "success" && (
+            <button
+              type="button"
+              aria-label={hotspot.label}
+              onPointerDown={(event) => event.stopPropagation()}
+              onPointerUp={(event) => event.stopPropagation()}
+              onClick={completeHotspot}
+              className={`absolute z-10 cursor-pointer border-2 border-orange-300 bg-orange-400/10 ${
+                hotspot.shape === "circle" ? "-translate-x-1/2 -translate-y-1/2 rounded-full" : "rounded-md"
+              }`}
+              style={{
+                left: `${hotspot.x}%`,
+                top: `${hotspot.y}%`,
+                width: hotspot.shape === "circle" ? "48px" : `${hotspot.width}%`,
+                height: hotspot.shape === "circle" ? "48px" : `${hotspot.height}%`,
+                animation: "tutorial-hotspot 1.5s ease-in-out infinite",
+              }}
+            >
+              <span className="absolute -top-7 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full bg-orange-500 px-2 py-1 text-[10px] font-medium text-white shadow-lg">
+                <MousePointer2 className="h-3 w-3" />
+                点这里
+              </span>
+            </button>
+          )}
+
+          {tap && (
+            <span
+              key={tap.id}
+              className="pointer-events-none absolute z-20 h-12 w-12 rounded-full border-2 border-white/90"
+              style={{
+                left: tap.x,
+                top: tap.y,
+                animation: "tutorial-ripple 450ms ease-out forwards",
+              }}
+            />
+          )}
+
+          {feedback === "success" && (
+            <div
+              role="status"
+              className="absolute left-1/2 top-1/2 z-30 flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-2 text-sm font-medium text-white shadow-xl"
+              style={{ animation: "tutorial-success 180ms ease-out" }}
+            >
+              <Check className="h-5 w-5" />
+              操作正确！
+            </div>
+          )}
+
+          {feedback === "miss" && (
+            <div role="status" className="pointer-events-none absolute bottom-4 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/85 px-3 py-1.5 text-xs text-white">
+              还差一点点，请点橙色高亮位置
+            </div>
+          )}
+
+          <div className="pointer-events-none absolute left-2 top-2 z-20 rounded-full bg-black/65 px-2.5 py-1 text-[11px] text-white">
+            {requiresAction ? "轮到你了 · 点橙色位置" : playing ? "正在播放" : "手动体验"}
+            {!requiresAction && " · 点画面 / 左右拖动"}
           </div>
 
           {playing && (
