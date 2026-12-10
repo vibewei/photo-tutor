@@ -17,10 +17,16 @@ const STATUS_DOT: Record<ExposureStatus, string> = {
   overexposed: "bg-red-500",
 };
 
+/** 亮度下限：极端欠曝仍保留可见轮廓，不至于纯黑得像坏了 */
+const MIN_BRIGHTNESS = 0.12;
+
 /**
- * 分层渲染一张「假照片」：
- * 底层整图模糊（背景），上层用径向遮罩只露出主体附近（清晰）。
- * 运动模糊作用在两层之上，噪点单独叠在最外层，避免被一起糊掉。
+ * 分层渲染，但只用纯 CSS filter（不依赖跨元素的 SVG url(#...) 引用），
+ * 避免滤镜解析失败导致整图全黑。
+ * - 背景层整图模糊：光圈越大越虚
+ * - 主体层径向遮罩：对焦附近保持清晰
+ * - 整体亮度 + 轻微柔化：曝光决定明暗，快门决定柔化程度
+ * - 噪点层：自包含 SVG，ISO 越高越明显
  */
 export function PhotoCanvas({
   scene,
@@ -41,28 +47,32 @@ export function PhotoCanvas({
   status: ExposureStatus;
   caption: string;
 }) {
-  const filterId = useId().replace(/:/g, "");
+  const svgId = useId().replace(/:/g, "");
   const [showDepthPreview, setShowDepthPreview] = useState(false);
   const { x, y } = scene.focus;
+
+  const visibleBrightness = Math.max(MIN_BRIGHTNESS, Math.min(2, brightness));
+  const motionSoft = motionPx * 0.3;
+  const baseFilter = `brightness(${visibleBrightness}) blur(${motionSoft.toFixed(2)}px)`;
   const mask = `radial-gradient(ellipse ${sharpPercent}% ${sharpPercent}% at ${x}% ${y}%, #000 0%, #000 42%, transparent 88%)`;
 
   return (
     <div className="relative aspect-[4/3] overflow-hidden rounded-lg border bg-black">
-      {/* 横向运动模糊 + 整体亮度 */}
+      {/* 整体亮度 + 轻微柔化（快门） */}
       <div
         className="absolute inset-0"
-        style={{ filter: `url(#${filterId}) brightness(${brightness})` }}
+        style={{ filter: baseFilter, transition: "filter 120ms ease-out" }}
       >
-        {/* 背景层：整图模糊 */}
+        {/* 背景层：整图按光圈虚化 */}
         <Image
           src={scene.image}
           alt=""
           fill
           sizes="(max-width: 1024px) 100vw, 60vw"
           className="object-cover"
-          style={{ filter: `blur(${blurRadius}px)`, transition: "filter 180ms ease-out" }}
+          style={{ filter: `blur(${blurRadius}px)`, transition: "filter 120ms ease-out" }}
         />
-        {/* 主体层：只在中景附近清晰 */}
+        {/* 主体层：只在对焦附近清晰 */}
         {sharpPercent < 96 && (
           <div
             className="absolute inset-0"
@@ -79,25 +89,16 @@ export function PhotoCanvas({
         )}
       </div>
 
-      {/* 噪点层：feTurbulence 生成的颗粒感 */}
+      {/* 噪点层：滤镜定义在同一个 SVG 内，自包含不会失效 */}
       {noise > 0.005 && (
         <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
-          <filter id={`${filterId}-noise`}>
+          <filter id={`${svgId}-noise`}>
             <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
             <feColorMatrix type="saturate" values="0" />
           </filter>
-          <rect width="100%" height="100%" filter={`url(#${filterId}-noise)`} opacity={noise} />
+          <rect width="100%" height="100%" filter={`url(#${svgId}-noise)`} opacity={noise} />
         </svg>
       )}
-
-      {/* 隐藏的模糊滤镜定义 */}
-      <svg className="absolute h-0 w-0" aria-hidden>
-        <defs>
-          <filter id={filterId} x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation={`${motionPx} 0`} />
-          </filter>
-        </defs>
-      </svg>
 
       <button
         type="button"
@@ -114,7 +115,7 @@ export function PhotoCanvas({
 
       {showDepthPreview && (
         <DepthPreview
-          filterId={filterId}
+          maskId={`${svgId}-depth`}
           focusX={x}
           focusY={y}
           sharpPercent={sharpPercent}
@@ -137,12 +138,12 @@ export function PhotoCanvas({
 
 /** 把当前径向遮罩画出来：内圈清晰，内外圈之间过渡，外圈以外明显虚化 */
 function DepthPreview({
-  filterId,
+  maskId,
   focusX,
   focusY,
   sharpPercent,
 }: {
-  filterId: string;
+  maskId: string;
   focusX: number;
   focusY: number;
   sharpPercent: number;
@@ -153,7 +154,6 @@ function DepthPreview({
   const innerRy = sharpPercent * 6 * 0.42;
   const outerRx = sharpPercent * 8 * 0.88;
   const outerRy = sharpPercent * 6 * 0.88;
-  const maskId = `${filterId}-depth`;
 
   return (
     <div className="pointer-events-none absolute inset-0 z-10">
@@ -170,13 +170,7 @@ function DepthPreview({
             <ellipse cx={cx} cy={cy} rx={outerRx} ry={outerRy} fill="black" />
           </mask>
         </defs>
-        <rect
-          width="800"
-          height="600"
-          fill="#0f172a"
-          opacity="0.52"
-          mask={`url(#${maskId})`}
-        />
+        <rect width="800" height="600" fill="#0f172a" opacity="0.52" mask={`url(#${maskId})`} />
         <ellipse
           cx={cx}
           cy={cy}

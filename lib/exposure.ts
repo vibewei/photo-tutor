@@ -110,12 +110,12 @@ function clamp(value: number, min: number, max: number) {
 }
 
 /**
- * 背景虚化半径（SVG 单位，画面宽 800）。
- * f/2.8 时约 10，f 值越大虚化越弱，近似三段式衰减。
+ * 背景虚化半径（画面宽 800 的像素单位）。
+ * f/2.8 时约 6，f 值越大虚化越弱，近似三段式衰减。
  */
 export function apertureBlurRadius(aperture: number, maxBlur = 1): number {
-  const radius = 10 * maxBlur * (2.8 / aperture) ** 1.6;
-  return clamp(radius, 0, 18);
+  const radius = 6 * maxBlur * (2.8 / aperture) ** 1.6;
+  return clamp(radius, 0, 10);
 }
 
 /** 保持清晰的区域半径（画面短边的百分比）：光圈越大，清晰范围越小 */
@@ -137,13 +137,13 @@ export function motionBlurPx(
   opts: { subjectSpeed: number; safeShutter: number }
 ): number {
   const subject = opts.subjectSpeed * shutter * 4;
-  const shake = Math.max(0, 1 - shutter / opts.safeShutter) * 14;
-  return clamp(subject + shake, 0, 26);
+  const shake = Math.max(0, 1 - shutter / opts.safeShutter) * 8;
+  return clamp(subject + shake, 0, 14);
 }
 
 /** 噪点强度：基准 ISO 400 以下几乎无噪点，每翻一倍加一层 */
 export function noiseOpacity(iso: number): number {
-  return clamp(Math.log2(iso / 400) * 0.045, 0, 0.32);
+  return clamp(Math.log2(iso / 400) * 0.035, 0, 0.22);
 }
 
 /**

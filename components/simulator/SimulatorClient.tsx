@@ -67,7 +67,7 @@ export function SimulatorClient({ initial }: { initial: ExposureParams }) {
           />
           <Histogram bins={histogram} />
           <p className="text-xs text-muted-foreground">
-            画面是分层模拟的：背景按光圈虚化，整体按快门产生横向拖影，暗部按 ISO 起噪点。
+            画面分层模拟：亮度随曝光变化，背景按光圈虚化，快门变慢时画面整体柔化，ISO 升高时暗部起噪点。
             真实拍摄还有镜头差异，这里只保证「方向对」。
           </p>
         </div>

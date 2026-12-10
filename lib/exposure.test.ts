@@ -65,8 +65,8 @@ describe("fmtShutter", () => {
 });
 
 describe("画面模拟参数", () => {
-  it("f/2.8 的虚化半径约 10，f/8 明显更小", () => {
-    expect(apertureBlurRadius(2.8)).toBeCloseTo(10, 1);
+  it("f/2.8 的虚化半径约 6，f/8 明显更小", () => {
+    expect(apertureBlurRadius(2.8)).toBeCloseTo(6, 1);
     expect(apertureBlurRadius(8)).toBeLessThan(apertureBlurRadius(2.8));
     expect(apertureBlurRadius(22)).toBeGreaterThan(0);
   });
