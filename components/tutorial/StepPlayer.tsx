@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { Check, MousePointer2, Pause, Play } from "lucide-react";
+import { ArrowLeft, Check, MousePointer2, Pause, Play } from "lucide-react";
 import { DemoShell } from "@/components/demo/DemoShell";
 import { DemoScene, getDemoHotspot } from "./DemoScene";
 import type { StepScript } from "@/lib/demo-scripts";
@@ -19,6 +19,7 @@ export function StepPlayer({ script }: { script: StepScript }) {
   const [tap, setTap] = useState<{ x: number; y: number; id: number } | null>(null);
   const pointerStart = useRef<number | null>(null);
   const successTimer = useRef<number | null>(null);
+  const navigationVersion = useRef(0);
   const step = script.steps[index];
   const hotspot = getDemoHotspot(step.visual);
   const requiresAction = hotspot !== null;
@@ -26,7 +27,9 @@ export function StepPlayer({ script }: { script: StepScript }) {
 
   useEffect(() => {
     if (!playing) return;
+    const version = navigationVersion.current;
     const timer = window.setTimeout(() => {
+      if (navigationVersion.current !== version) return;
       setIndex((value) => (value === script.steps.length - 1 ? 0 : value + 1));
     }, AUTO_PLAY_MS);
     return () => window.clearTimeout(timer);
@@ -47,33 +50,36 @@ export function StepPlayer({ script }: { script: StepScript }) {
     if (successTimer.current !== null) window.clearTimeout(successTimer.current);
   }, []);
 
-  function clearPendingSuccess() {
+  /** 手动导航后，旧的定时回调即使已进入队列也不能再改步骤 */
+  function cancelTransitions() {
+    navigationVersion.current += 1;
     if (successTimer.current !== null) window.clearTimeout(successTimer.current);
     successTimer.current = null;
     setFeedback("idle");
+    setPlaying(false);
   }
 
   function goTo(nextIndex: number) {
-    clearPendingSuccess();
-    setPlaying(false);
+    cancelTransitions();
     setIndex(Math.max(0, Math.min(script.steps.length - 1, nextIndex)));
   }
 
   function next() {
-    clearPendingSuccess();
-    setPlaying(false);
+    cancelTransitions();
     setIndex((value) => (value === script.steps.length - 1 ? 0 : value + 1));
   }
 
   function previous() {
-    goTo(index - 1);
+    cancelTransitions();
+    setIndex((value) => Math.max(0, value - 1));
   }
 
   function completeHotspot() {
-    clearPendingSuccess();
-    setPlaying(false);
+    cancelTransitions();
+    const version = navigationVersion.current;
     setFeedback("success");
     successTimer.current = window.setTimeout(() => {
+      if (navigationVersion.current !== version) return;
       const nextIndex = isLast ? 0 : index + 1;
       setIndex(nextIndex);
       setFeedback("idle");
@@ -139,9 +145,11 @@ export function StepPlayer({ script }: { script: StepScript }) {
               type="button"
               onClick={previous}
               disabled={index === 0}
-              className="rounded-md border px-3 py-1.5 text-sm disabled:opacity-40"
+              aria-label="返回上一步"
+              className="flex items-center gap-1 rounded-md border px-3 py-1.5 text-sm disabled:opacity-40"
             >
-              上一步
+              <ArrowLeft className="h-4 w-4" />
+              返回上一步
             </button>
             <button
               type="button"
