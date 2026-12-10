@@ -361,7 +361,7 @@ export interface DemoHotspot {
 
 /** 相机和菜单步骤要求点中真实目标，而不是点画面任意位置就翻页 */
 export function getDemoHotspot(visual: DemoVisual): DemoHotspot | null {
-  if (visual.highlight === undefined) return null;
+  if (!visual.hotspot || visual.highlight === undefined) return null;
 
   if (visual.kind === "camera") {
     const button = CAMERA_BUTTONS.find((item) => item.n === visual.highlight);

@@ -23,6 +23,8 @@ export interface DemoVisual {
   arrow?: boolean;
   /** 相机图上高亮的编号 */
   highlight?: number;
+  /** 高亮是否同时是可点击的操作目标，避免装饰性高亮变成误导 */
+  hotspot?: boolean;
   /** 偏振镜效果：天空更蓝、反光更少 */
   polarizer?: boolean;
   contrast?: number;
@@ -76,17 +78,17 @@ export const STEP_SCRIPTS: Partial<Record<DemoKey, StepScript>> = {
       {
         title: "装电池和卡",
         body: "机身底部推开仓盖，电池触点朝里推进去听到「咔」，存储卡芯片面朝下插到底，合上盖子。",
-        visual: { kind: "camera", highlight: 1 },
+        visual: { kind: "camera", highlight: 1, hotspot: true },
       },
       {
         title: "装镜头",
         body: "机身与镜头的白点对齐，顺时针拧 60 度到锁死。换镜头时把机身朝下，减少落灰。",
-        visual: { kind: "camera", highlight: 2 },
+        visual: { kind: "camera", highlight: 2, hotspot: true },
       },
       {
         title: "开机并格式化卡",
         body: "电源拨到 ON，首次开机设置语言和时间，然后进菜单格式化存储卡。新卡必须先格式化。",
-        visual: { kind: "menu", highlight: 2 },
+        visual: { kind: "menu", highlight: 4, hotspot: true },
       },
       {
         title: "转到 AUTO，半按对焦再按到底",
@@ -102,22 +104,22 @@ export const STEP_SCRIPTS: Partial<Record<DemoKey, StepScript>> = {
       {
         title: "快门按钮",
         body: "半按对焦、全按拍摄，中间别松手。它是你按得最多的键。",
-        visual: { kind: "camera", highlight: 1 },
+        visual: { kind: "camera", highlight: 8, hotspot: true },
       },
       {
         title: "i 键",
         body: "按一下弹出快捷菜单，光圈、快门、ISO、对焦模式都在里面，比翻主菜单快得多。",
-        visual: { kind: "camera", highlight: 3 },
+        visual: { kind: "camera", highlight: 3, hotspot: true },
       },
       {
         title: "多重选择器（含 OK）",
         body: "拍摄时上下左右移动对焦点，菜单里当方向键用，中间按下去确认。",
-        visual: { kind: "camera", highlight: 5 },
+        visual: { kind: "camera", highlight: 5, hotspot: true },
       },
       {
         title: "播放与放大",
         body: "回放看照片，按放大键放大检查对焦实不实。检查完半按快门回到拍摄。",
-        visual: { kind: "camera", highlight: 6 },
+        visual: { kind: "camera", highlight: 6, hotspot: true },
       },
     ],
   },
@@ -154,22 +156,22 @@ export const STEP_SCRIPTS: Partial<Record<DemoKey, StepScript>> = {
       {
         title: "图像品质",
         body: "菜单 → 拍摄菜单 → 图像品质：先用 JPEG 精细，熟悉后再切 RAW。",
-        visual: { kind: "menu", highlight: 1 },
+        visual: { kind: "menu", highlight: 1, hotspot: true },
       },
       {
         title: "自动对焦区域",
         body: "设成单点 AF，自己选对焦点，比全自动区域可靠得多。",
-        visual: { kind: "menu", highlight: 2 },
+        visual: { kind: "menu", highlight: 2, hotspot: true },
       },
       {
         title: "测光模式",
         body: "默认矩阵测光就够用。逆光人像再切点测光，对准脸部测。",
-        visual: { kind: "menu", highlight: 3 },
+        visual: { kind: "menu", highlight: 3, hotspot: true },
       },
       {
         title: "格式化存储卡",
         body: "换新卡或卡满了先备份再格式化，别用电脑直接删照片。",
-        visual: { kind: "menu", highlight: 4 },
+        visual: { kind: "menu", highlight: 4, hotspot: true },
       },
     ],
   },
@@ -300,7 +302,7 @@ export const STEP_SCRIPTS: Partial<Record<DemoKey, StepScript>> = {
       {
         title: "拍之前：格式设成 RAW",
         body: "菜单里把图像品质切到 RAW。文件大 2~3 倍，但高光暗部都能拉回来。",
-        visual: { kind: "menu", highlight: 1 },
+        visual: { kind: "menu", highlight: 1, hotspot: true },
       },
       {
         title: "第一步：拉回曝光",
