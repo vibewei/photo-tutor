@@ -28,11 +28,24 @@
   <rect x="376" y="106" width="86" height="22" rx="4" fill="#000" opacity="0.55"/>
   <text x="384" y="122" font-size="13" fill="#ffffff">RAW+JPEG</text>
 
-  <!-- 屏幕标注 ⑩ -->
+  <!-- 屏幕标注 12（翻转屏） -->
   <circle cx="78" cy="80" r="15" fill="#dc2626"/>
-  <text x="78" y="86" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">10</text>
+  <text x="78" y="86" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">12</text>
 
-  <!-- 主指令拨盘（齿轮感） -->
+  <!-- 10 DISP 按钮（左上角） -->
+  <circle cx="150" cy="62" r="18" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
+  <text x="150" y="68" font-size="13" fill="#111827" text-anchor="middle" font-weight="bold">DISP</text>
+  <circle cx="120" cy="46" r="15" fill="#dc2626"/>
+  <text x="120" y="52" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">10</text>
+
+  <!-- 11 照片/视频选择器（左侧拨动开关） -->
+  <rect x="50" y="150" width="40" height="26" rx="6" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
+  <rect x="56" y="156" width="12" height="14" rx="3" fill="#3f4653"/>
+  <text x="70" y="196" font-size="12" fill="#111827" text-anchor="middle" font-weight="bold">照片/视频</text>
+  <circle cx="102" cy="158" r="15" fill="#dc2626"/>
+  <text x="102" y="164" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">11</text>
+
+  <!-- 1 主指令拨盘（齿轮感） -->
   <circle cx="676" cy="132" r="52" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
   <g stroke="#9ca3af" stroke-width="3">
     <line x1="676" y1="82" x2="676" y2="92"/>
@@ -48,24 +61,26 @@
   <circle cx="676" cy="84" r="15" fill="#dc2626"/>
   <text x="676" y="90" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
 
-  <!-- 放大 + -->
+  <!-- 5 放大 + -->
   <circle cx="628" cy="216" r="19" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
   <text x="628" y="223" font-size="20" fill="#111827" text-anchor="middle" font-weight="bold">+</text>
   <circle cx="612" cy="197" r="15" fill="#dc2626"/>
-  <text x="612" y="203" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+  <text x="612" y="203" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
 
-  <!-- 缩小 - -->
+  <!-- 6 缩小 - -->
   <circle cx="724" cy="216" r="19" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
   <text x="724" y="223" font-size="22" fill="#111827" text-anchor="middle" font-weight="bold">−</text>
+  <circle cx="748" cy="197" r="15" fill="#dc2626"/>
+  <text x="748" y="203" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">6</text>
 
-  <!-- AE-L / AF-L -->
+  <!-- 7 A（g）按钮 -->
   <circle cx="676" cy="286" r="21" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
-  <text x="676" y="281" font-size="11" fill="#111827" text-anchor="middle" font-weight="bold">AE-L</text>
-  <text x="676" y="296" font-size="11" fill="#111827" text-anchor="middle" font-weight="bold">AF-L</text>
+  <text x="676" y="282" font-size="12" fill="#111827" text-anchor="middle" font-weight="bold">A</text>
+  <text x="676" y="297" font-size="12" fill="#111827" text-anchor="middle" font-weight="bold">(g)</text>
   <circle cx="649" cy="267" r="15" fill="#dc2626"/>
-  <text x="649" y="273" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+  <text x="649" y="273" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">7</text>
 
-  <!-- 多重选择器 -->
+  <!-- 2 多重选择器 -->
   <circle cx="676" cy="386" r="56" fill="#dcdfe4" stroke="#3f4653" stroke-width="3"/>
   <circle cx="676" cy="386" r="26" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
   <text x="676" y="393" font-size="15" fill="#111827" text-anchor="middle" font-weight="bold">OK</text>
@@ -74,27 +89,27 @@
   <polygon points="630,386 642,378 642,394" fill="#3f4653"/>
   <polygon points="722,386 710,378 710,394" fill="#3f4653"/>
   <circle cx="628" cy="338" r="15" fill="#dc2626"/>
-  <text x="628" y="344" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+  <text x="628" y="344" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
 
-  <!-- i 按钮 -->
+  <!-- 3 i 按钮 -->
   <circle cx="572" cy="470" r="18" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
   <text x="572" y="477" font-size="17" fill="#111827" text-anchor="middle" font-weight="bold" font-style="italic">i</text>
   <circle cx="548" cy="452" r="15" fill="#dc2626"/>
-  <text x="548" y="458" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+  <text x="548" y="458" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
 
-  <!-- MENU 按钮 -->
+  <!-- 9 MENU 按钮 -->
   <circle cx="676" cy="470" r="18" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
   <text x="676" y="476" font-size="11" fill="#111827" text-anchor="middle" font-weight="bold">MENU</text>
   <circle cx="700" cy="452" r="15" fill="#dc2626"/>
-  <text x="700" y="458" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">6</text>
+  <text x="700" y="458" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">9</text>
 
-  <!-- 播放按钮 -->
+  <!-- 4 播放按钮 -->
   <circle cx="624" cy="524" r="18" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
   <polygon points="619,516 619,532 632,524" fill="#111827"/>
   <circle cx="602" cy="506" r="15" fill="#dc2626"/>
-  <text x="602" y="512" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">7</text>
+  <text x="602" y="512" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
 
-  <!-- 删除按钮 -->
+  <!-- 8 删除按钮 -->
   <circle cx="730" cy="524" r="18" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
   <path d="M722 520 h16 M728 516 v16 M736 516 v16" stroke="#111827" stroke-width="2.4" fill="none"/>
   <circle cx="754" cy="506" r="15" fill="#dc2626"/>

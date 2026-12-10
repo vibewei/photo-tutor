@@ -4,7 +4,7 @@
   <!-- 手柄隆起 -->
   <path d="M50 200 Q40 300 90 320 L170 320 Q150 220 150 200 Z" fill="#dcdfe4" stroke="#3f4653" stroke-width="2.5"/>
 
-  <!-- 热靴 -->
+  <!-- 1 热靴 -->
   <rect x="186" y="118" width="150" height="92" rx="8" fill="#dcdfe4" stroke="#3f4653" stroke-width="3"/>
   <rect x="212" y="140" width="98" height="48" rx="4" fill="#9ca3af" stroke="#3f4653" stroke-width="2"/>
   <line x1="238" y1="140" x2="238" y2="188" stroke="#3f4653" stroke-width="3"/>
@@ -12,7 +12,7 @@
   <circle cx="186" cy="118" r="15" fill="#dc2626"/>
   <text x="186" y="124" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
 
-  <!-- 麦克风孔 -->
+  <!-- 2 麦克风孔 -->
   <g fill="#6b7280">
     <circle cx="200" cy="248" r="5"/><circle cx="224" cy="248" r="5"/><circle cx="248" cy="248" r="5"/>
     <circle cx="272" cy="248" r="5"/><circle cx="296" cy="248" r="5"/><circle cx="320" cy="248" r="5"/>
@@ -20,7 +20,7 @@
   <circle cx="176" cy="248" r="15" fill="#dc2626"/>
   <text x="176" y="254" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
 
-  <!-- 模式拨盘 -->
+  <!-- 7 模式拨盘（AUTO / P / S / A / M / U1 / U2 / U3） -->
   <circle cx="560" cy="210" r="96" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
   <circle cx="560" cy="210" r="74" fill="#e8eaed" stroke="#3f4653" stroke-width="2"/>
   <g font-size="15" fill="#111827" font-weight="bold" text-anchor="middle">
@@ -29,31 +29,51 @@
     <text x="648" y="216">S</text>
     <text x="628" y="268">A</text>
     <text x="560" y="290">M</text>
-    <text x="492" y="268">SCN</text>
-    <text x="470" y="216">FX</text>
-    <text x="492" y="162">🎬</text>
+    <text x="492" y="268">U1</text>
+    <text x="470" y="216">U2</text>
+    <text x="492" y="162">U3</text>
   </g>
   <circle cx="560" cy="196" r="13" fill="#111827"/>
   <circle cx="656" cy="140" r="15" fill="#dc2626"/>
-  <text x="656" y="146" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+  <text x="656" y="146" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">7</text>
 
-  <!-- 快门按钮 -->
+  <!-- 3 S 按钮（ISO） -->
+  <circle cx="660" cy="160" r="17" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
+  <text x="660" y="166" font-size="15" fill="#111827" text-anchor="middle" font-weight="bold">S</text>
+  <circle cx="636" cy="142" r="15" fill="#dc2626"/>
+  <text x="636" y="148" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+
+  <!-- 4 E 按钮（曝光补偿） -->
+  <circle cx="660" cy="230" r="17" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
+  <text x="660" y="236" font-size="15" fill="#111827" text-anchor="middle" font-weight="bold">E</text>
+  <circle cx="636" cy="248" r="15" fill="#dc2626"/>
+  <text x="636" y="254" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+
+  <!-- 6 快门按钮 -->
   <circle cx="748" cy="152" r="34" fill="#dcdfe4" stroke="#3f4653" stroke-width="3"/>
   <circle cx="748" cy="152" r="22" fill="#9ca3af" stroke="#3f4653" stroke-width="2"/>
   <circle cx="716" cy="120" r="15" fill="#dc2626"/>
-  <text x="716" y="126" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+  <text x="716" y="126" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">6</text>
 
-  <!-- 电源开关（环绕快门的拨杆） -->
+  <!-- 5 电源开关（环绕快门的拨杆） -->
   <path d="M782 168 A 44 44 0 0 1 790 196" stroke="#f9fafb" stroke-width="14" fill="none" stroke-linecap="round"/>
   <path d="M782 168 A 44 44 0 0 0 776 140" stroke="#3f4653" stroke-width="2" fill="none"/>
   <text x="812" y="196" font-size="13" fill="#111827" font-weight="bold">OFF</text>
   <text x="812" y="160" font-size="13" fill="#111827" font-weight="bold">ON</text>
+  <circle cx="832" cy="178" r="15" fill="#dc2626"/>
+  <text x="832" y="184" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
 
-  <!-- 录像按钮 -->
+  <!-- 9 录像按钮（红点） -->
   <circle cx="748" cy="248" r="22" fill="#e8eaed" stroke="#3f4653" stroke-width="3"/>
   <circle cx="748" cy="248" r="11" fill="#dc2626"/>
   <circle cx="716" cy="270" r="15" fill="#dc2626"/>
-  <text x="716" y="276" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+  <text x="716" y="276" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">9</text>
+
+  <!-- 8 主指令拨盘（背面右上，顶视可见其后缘） -->
+  <circle cx="808" cy="210" r="24" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
+  <circle cx="808" cy="210" r="12" fill="#e8eaed" stroke="#3f4653" stroke-width="2"/>
+  <circle cx="832" cy="210" r="15" fill="#dc2626"/>
+  <text x="832" y="216" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">8</text>
 
   <!-- 肩带环 -->
   <circle cx="76" cy="120" r="14" fill="none" stroke="#3f4653" stroke-width="4"/>
@@ -61,5 +81,5 @@
 
   <text x="440" y="386" font-size="15" fill="#111827" text-anchor="middle">顶部视图（示意图，位置以实物为准）</text>
   <circle cx="330" cy="412" r="11" fill="#dc2626"/>
-  <text x="348" y="417" font-size="13" fill="#111827">模式拨盘转不动时按下中央锁定键再转</text>
+  <text x="348" y="417" font-size="13" fill="#111827">模式拨盘直接转动即可：AUTO / P / S / A / M / U1 / U2 / U3</text>
 </svg>

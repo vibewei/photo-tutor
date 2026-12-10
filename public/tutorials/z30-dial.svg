@@ -10,9 +10,9 @@
     <text x="376" y="286">S</text>
     <text x="337" y="400">A</text>
     <text x="230" y="446">M</text>
-    <text x="123" y="400">SCN</text>
-    <text x="84" y="286">FX</text>
-    <text x="123" y="172">🎬</text>
+    <text x="123" y="400">U1</text>
+    <text x="84" y="286">U2</text>
+    <text x="123" y="172">U3</text>
   </g>
 
   <!-- 档位刻度 -->
@@ -31,10 +31,8 @@
   <circle cx="230" cy="252" r="15" fill="#111827"/>
   <text x="230" y="258" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">▲</text>
 
-  <!-- 中央锁定键 -->
-  <circle cx="230" cy="280" r="52" fill="#dcdfe4" stroke="#3f4653" stroke-width="2"/>
-  <text x="230" y="275" font-size="13" fill="#111827" text-anchor="middle">中央</text>
-  <text x="230" y="294" font-size="13" fill="#111827" text-anchor="middle">按下解锁</text>
+  <!-- 拨盘中心（Z30 无中央锁定键，直接转动即可） -->
+  <circle cx="230" cy="280" r="40" fill="#dcdfe4" stroke="#3f4653" stroke-width="2"/>
 
   <!-- 右侧说明 -->
   <g font-size="17" fill="#111827">
@@ -56,14 +54,14 @@
     <text x="470" y="348" font-weight="bold">M</text>
     <text x="600" y="348">三个参数全自己定</text>
 
-    <text x="470" y="400" font-weight="bold">SCN</text>
-    <text x="600" y="400">选场景，相机全包</text>
+    <text x="470" y="400" font-weight="bold">U1</text>
+    <text x="600" y="400">存你常用的第一套设置</text>
 
-    <text x="470" y="452" font-weight="bold">FX</text>
-    <text x="600" y="452">加滤镜直出，不后期</text>
+    <text x="470" y="452" font-weight="bold">U2</text>
+    <text x="600" y="452">存第二套设置</text>
 
-    <text x="470" y="504" font-weight="bold">🎬</text>
-    <text x="600" y="504">拍视频</text>
+    <text x="470" y="504" font-weight="bold">U3</text>
+    <text x="600" y="504">存第三套设置</text>
   </g>
 
   <line x1="440" y1="70" x2="440" y2="530" stroke="#d1d5db" stroke-width="2"/>

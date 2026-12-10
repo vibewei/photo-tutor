@@ -62,31 +62,31 @@ const MODES: ModeInfo[] = [
     tip: "三个参数全自己定。长曝光、棚拍、光线不变时用。",
   },
   {
-    key: "SCN",
-    label: "SCN",
-    desc: "场景模式",
-    aperture: "camera",
-    shutter: "camera",
-    iso: "camera",
-    tip: "先选场景（人像/食物/夜景），相机再配参数。学不到东西，但省事。",
-  },
-  {
-    key: "FX",
-    label: "FX",
-    desc: "创意滤镜",
-    aperture: "camera",
-    shutter: "camera",
-    iso: "camera",
-    tip: "玩具相机、模型效果等滤镜直出，拍完就是 JPEG，不能反悔。",
-  },
-  {
-    key: "VIDEO",
-    label: "🎬",
-    desc: "视频",
+    key: "U1",
+    label: "U1",
+    desc: "用户预设 1",
     aperture: "you",
     shutter: "you",
     iso: "you",
-    tip: "按红色录像键开始。拍视频建议用 M 档把快门锁在帧率的两倍。",
+    tip: "把你常用的一套设置（比如 A 档 f/4 + ISO 自动）存进 U1，一拨过来直接用，不用每次翻菜单。",
+  },
+  {
+    key: "U2",
+    label: "U2",
+    desc: "用户预设 2",
+    aperture: "you",
+    shutter: "you",
+    iso: "you",
+    tip: "存第二套，比如拍视频常用的 M 档参数（1/50 + 自动 ISO）。",
+  },
+  {
+    key: "U3",
+    label: "U3",
+    desc: "用户预设 3",
+    aperture: "you",
+    shutter: "you",
+    iso: "you",
+    tip: "存第三套，比如风光用的 A 档 f/8 + 矩阵测光 + 单点对焦。",
   },
 ];
 
@@ -171,7 +171,7 @@ export function ModeDialDemo() {
                   y={position.y}
                   textAnchor="middle"
                   dominantBaseline="central"
-                  fontSize={item.key === "VIDEO" ? 20 : 17}
+                  fontSize={17}
                   fontWeight={700}
                   fill={isActive ? "var(--primary-foreground)" : "currentColor"}
                   fillOpacity={isActive ? 1 : 0.82}
