@@ -10,7 +10,6 @@ import type { DemoVisual } from "@/lib/demo-scripts";
 export function DemoScene({ visual }: { visual: DemoVisual }) {
   const uid = useId().replace(/:/g, "");
   const zoom = visual.zoom ?? 1;
-  const viewBox = `${400 - 400 / zoom} ${225 - 225 / zoom} ${800 / zoom} ${450 / zoom}`;
 
   const filter = [
     visual.brightness && visual.brightness !== 1 ? `brightness(${visual.brightness})` : "",
@@ -22,7 +21,28 @@ export function DemoScene({ visual }: { visual: DemoVisual }) {
 
   return (
     <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
-      <svg viewBox={viewBox} className="h-full w-full" style={{ filter: filter || undefined }} aria-hidden>
+      <style>{`
+        @keyframes tutorial-grid-in { from { opacity: 0 } to { opacity: 1 } }
+        @keyframes tutorial-dash { to { stroke-dashoffset: -52 } }
+        @keyframes tutorial-draw { to { stroke-dashoffset: 0 } }
+        @keyframes tutorial-pulse { 0%, 100% { opacity: .65; transform: scale(.94) } 50% { opacity: 1; transform: scale(1.06) } }
+        @keyframes tutorial-walk { from { transform: translateX(-18px) } to { transform: translateX(18px) } }
+        .demo-thirds { animation: tutorial-grid-in .55s ease-out }
+        .demo-frame { animation: tutorial-dash 1.2s linear infinite }
+        .demo-arrow { stroke-dasharray: 700; stroke-dashoffset: 700; animation: tutorial-draw 1.1s ease-out forwards }
+        .demo-highlight { transform-box: fill-box; transform-origin: center; animation: tutorial-pulse 1.6s ease-in-out infinite }
+        .demo-walker { animation: tutorial-walk 3.2s ease-in-out infinite alternate }
+        @media (prefers-reduced-motion: reduce) {
+          .demo-thirds, .demo-frame, .demo-arrow, .demo-highlight, .demo-walker { animation: none }
+          .demo-arrow { stroke-dashoffset: 0 }
+        }
+      `}</style>
+      <svg
+        viewBox="0 0 800 450"
+        className="h-full w-full"
+        style={{ filter: filter || undefined, transition: "filter 240ms ease-out" }}
+        aria-hidden
+      >
         <defs>
           <filter id={`${uid}-bgblur`} x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation={visual.blur ?? 0} />
@@ -42,6 +62,13 @@ export function DemoScene({ visual }: { visual: DemoVisual }) {
           </linearGradient>
         </defs>
 
+        <g
+          style={{
+            transform: `scale(${zoom})`,
+            transformOrigin: "400px 225px",
+            transition: "transform 500ms ease-out",
+          }}
+        >
         {renderScene(visual.kind, uid, visual.highlight)}
         {visual.polarizer && (
           <>
@@ -59,7 +86,7 @@ export function DemoScene({ visual }: { visual: DemoVisual }) {
         )}
 
         {visual.thirds && (
-          <g>
+          <g className="demo-thirds">
             <g stroke="#0f172a" strokeWidth="5" opacity="0.35">
               <line x1="266.7" y1="0" x2="266.7" y2="450" />
               <line x1="533.3" y1="0" x2="533.3" y2="450" />
@@ -76,6 +103,7 @@ export function DemoScene({ visual }: { visual: DemoVisual }) {
         )}
         {visual.frame && (
           <rect
+            className="demo-frame"
             x="60"
             y="45"
             width="680"
@@ -89,11 +117,12 @@ export function DemoScene({ visual }: { visual: DemoVisual }) {
         )}
         {visual.arrow && (
           <g stroke="#fbbf24" strokeWidth="6" fill="none" opacity="0.9">
-            <path d="M40 430 Q 220 400 330 300 T 430 220" />
+            <path className="demo-arrow" d="M40 430 Q 220 400 330 300 T 430 220" />
             <path d="M400 210 L 445 200 L 425 240 Z" fill="#fbbf24" stroke="none" />
           </g>
         )}
         {visual.kind === "camera" && visual.highlight !== undefined && renderHighlight(visual)}
+        </g>
       </svg>
 
       {visual.noise !== undefined && visual.noise > 0 && (
@@ -239,7 +268,7 @@ function StreetScene({ uid }: { uid: string }) {
         <rect x="288" y="404" width="44" height="6" rx="3" fill="#fde68a" />
         <rect x="620" y="398" width="80" height="7" rx="3" fill="#67e8f9" />
       </g>
-      <g fill="#0b1120">
+      <g fill="#0b1120" className="demo-walker">
         <circle cx="420" cy="270" r="17" />
         <path d="M402 450 L406 306 Q420 288 434 306 L438 450 Z" />
         <path d="M410 314 Q392 338 386 376 L396 380 Q404 348 418 332 Z" />
@@ -325,7 +354,7 @@ function renderHighlight(visual: DemoVisual) {
   const button = CAMERA_BUTTONS.find((item) => item.n === visual.highlight);
   if (!button) return null;
   return (
-    <g>
+    <g className="demo-highlight">
       <circle cx={button.x} cy={button.y} r="26" fill="none" stroke="#f97316" strokeWidth="4" />
       <circle cx={button.x} cy={button.y} r="34" fill="none" stroke="#f97316" strokeWidth="1.5" opacity="0.5" />
       <rect x={button.x - 40} y={button.y + 38} width="80" height="22" rx="6" fill="#f97316" />
