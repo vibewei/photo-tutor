@@ -1,15 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="520" viewBox="0 0 820 520" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
-  <rect x="0" y="0" width="820" height="520" fill="#f8fafc"/>
+  <defs>
+    <linearGradient id="bgCR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef2f7"/>
+    </linearGradient>
+    <linearGradient id="skyCR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bae6fd"/>
+      <stop offset="1" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="mtnCR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#94a3b8"/>
+      <stop offset="1" stop-color="#64748b"/>
+    </linearGradient>
+    <radialGradient id="dotCR" cx="0.4" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#fcd34d"/>
+      <stop offset="1" stop-color="#ea580c"/>
+    </radialGradient>
+    <filter id="shCR" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="520" fill="url(#bgCR)"/>
   <text x="410" y="34" font-size="17" font-weight="bold" fill="#1e293b" text-anchor="middle">六个最常用的构图方法，每个都只需要挪一步</text>
 
   <!-- 1 三分法 -->
   <g>
-    <rect x="40" y="56" width="230" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="40" y="56" width="230" height="170" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shCR)"/>
     <line x1="117" y1="56" x2="117" y2="226" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="5 4"/>
     <line x1="193" y1="56" x2="193" y2="226" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="5 4"/>
     <line x1="40" y1="113" x2="270" y2="113" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="5 4"/>
     <line x1="40" y1="170" x2="270" y2="170" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="5 4"/>
-    <circle cx="193" cy="113" r="16" fill="#f59e0b"/>
+    <circle cx="193" cy="113" r="16" fill="url(#dotCR)"/>
     <circle cx="193" cy="113" r="26" fill="none" stroke="#f59e0b" stroke-width="2"/>
     <text x="155" y="248" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">① 三分法 / 九宫格</text>
     <text x="155" y="268" font-size="11.5" fill="#64748b" text-anchor="middle">主体放交点上，别放正中间</text>
@@ -17,29 +39,28 @@
 
   <!-- 2 引导线 -->
   <g>
-    <rect x="295" y="56" width="230" height="170" rx="8" fill="#e0f2fe" stroke="#cbd5e1" stroke-width="2"/>
-    <rect x="295" y="56" width="230" height="86" fill="#bae6fd"/>
-    <polygon points="360,226 460,226 440,142 380,142" fill="#94a3b8"/>
+    <rect x="295" y="56" width="230" height="170" rx="10" fill="url(#skyCR)" stroke="#cbd5e1" stroke-width="2" filter="url(#shCR)"/>
+    <polygon points="360,226 460,226 440,142 380,142" fill="url(#mtnCR)"/>
     <line x1="360" y1="226" x2="380" y2="142" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 5"/>
     <line x1="460" y1="226" x2="440" y2="142" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 5"/>
-    <circle cx="410" cy="136" r="8" fill="#f59e0b"/>
+    <circle cx="410" cy="136" r="8" fill="url(#dotCR)"/>
     <text x="410" y="248" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">② 引导线</text>
     <text x="410" y="268" font-size="11.5" fill="#64748b" text-anchor="middle">路、栏杆、海岸线，把眼睛带向远处</text>
   </g>
 
   <!-- 3 框架 -->
   <g>
-    <rect x="550" y="56" width="230" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="550" y="56" width="230" height="170" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shCR)"/>
     <rect x="566" y="72" width="198" height="138" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="3"/>
     <rect x="628" y="100" width="74" height="92" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
-    <circle cx="665" cy="136" r="14" fill="#f59e0b"/>
+    <circle cx="665" cy="136" r="14" fill="url(#dotCR)"/>
     <text x="665" y="248" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">③ 框架构图</text>
     <text x="665" y="268" font-size="11.5" fill="#64748b" text-anchor="middle">门窗、树枝框住主体，视线更集中</text>
   </g>
 
   <!-- 4 对称 -->
   <g>
-    <rect x="40" y="292" width="230" height="170" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="40" y="292" width="230" height="170" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" filter="url(#shCR)"/>
     <line x1="155" y1="292" x2="155" y2="462" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/>
     <rect x="70" y="330" width="72" height="110" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
     <rect x="168" y="330" width="72" height="110" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
@@ -50,19 +71,18 @@
 
   <!-- 5 留白 -->
   <g>
-    <rect x="295" y="292" width="230" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-    <circle cx="350" cy="410" r="14" fill="#f59e0b"/>
-    <circle cx="350" cy="382" r="20" fill="#f59e0b"/>
+    <rect x="295" y="292" width="230" height="170" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shCR)"/>
+    <circle cx="350" cy="410" r="14" fill="url(#dotCR)"/>
+    <circle cx="350" cy="382" r="20" fill="url(#dotCR)"/>
     <text x="410" y="484" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">⑤ 留白</text>
     <text x="410" y="504" font-size="11.5" fill="#64748b" text-anchor="middle">主体小一点，空出来的地方也是内容</text>
   </g>
 
   <!-- 6 前景层次 -->
   <g>
-    <rect x="550" y="292" width="230" height="170" rx="8" fill="#e0f2fe" stroke="#cbd5e1" stroke-width="2"/>
-    <rect x="550" y="292" width="230" height="76" fill="#bae6fd"/>
-    <path d="M550 368 L610 336 L670 368 L730 330 L780 368 L780 400 L550 400 Z" fill="#94a3b8"/>
-    <circle cx="650" cy="392" r="16" fill="#f59e0b"/>
+    <rect x="550" y="292" width="230" height="170" rx="10" fill="url(#skyCR)" stroke="#cbd5e1" stroke-width="2" filter="url(#shCR)"/>
+    <path d="M550 368 L610 336 L670 368 L730 330 L780 368 L780 400 L550 400 Z" fill="url(#mtnCR)"/>
+    <circle cx="650" cy="392" r="16" fill="url(#dotCR)"/>
     <rect x="550" y="400" width="230" height="62" fill="#475569" opacity="0.85"/>
     <text x="665" y="440" font-size="11" fill="#e2e8f0" text-anchor="middle">模糊的前景</text>
     <text x="665" y="484" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">⑥ 前景层次</text>

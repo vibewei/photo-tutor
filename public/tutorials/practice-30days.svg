@@ -1,5 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="400" viewBox="0 0 820 400" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
-  <rect x="0" y="0" width="820" height="400" fill="#f8fafc"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef2f7"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="headBlue" x1="0" y1="70" x2="0" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#bfdbfe"/>
+    </linearGradient>
+    <linearGradient id="headGreen" x1="0" y1="70" x2="0" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f0fdf4"/>
+      <stop offset="1" stop-color="#bbf7d0"/>
+    </linearGradient>
+    <linearGradient id="headAmber" x1="0" y1="70" x2="0" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffbeb"/>
+      <stop offset="1" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="headPurple" x1="0" y1="70" x2="0" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#faf5ff"/>
+      <stop offset="1" stop-color="#e9d5ff"/>
+    </linearGradient>
+    <radialGradient id="dotBlue" cx="0.4" cy="0.35" r="0.85">
+      <stop offset="0" stop-color="#93c5fd"/>
+      <stop offset="0.6" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </radialGradient>
+    <radialGradient id="dotGreen" cx="0.4" cy="0.35" r="0.85">
+      <stop offset="0" stop-color="#86efac"/>
+      <stop offset="0.6" stop-color="#22c55e"/>
+      <stop offset="1" stop-color="#15803d"/>
+    </radialGradient>
+    <radialGradient id="dotAmber" cx="0.4" cy="0.35" r="0.85">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.6" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#b45309"/>
+    </radialGradient>
+    <radialGradient id="dotPurple" cx="0.4" cy="0.35" r="0.85">
+      <stop offset="0" stop-color="#d8b4fe"/>
+      <stop offset="0.6" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#7e22ce"/>
+    </radialGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="400" fill="url(#bg)"/>
   <text x="410" y="32" font-size="17" font-weight="bold" fill="#1e293b" text-anchor="middle">30 天，每周只练一件事，每天 15 分钟</text>
 
   <!-- 时间轴 -->
@@ -7,9 +57,9 @@
 
   <!-- 第1周 -->
   <g>
-    <rect x="30" y="70" width="175" height="196" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
-    <rect x="30" y="70" width="175" height="38" rx="8" fill="#dbeafe"/>
-    <rect x="30" y="98" width="175" height="10" fill="#dbeafe"/>
+    <rect x="30" y="70" width="175" height="196" rx="8" fill="url(#card)" stroke="#2563eb" stroke-width="2.5" filter="url(#sh)"/>
+    <rect x="30" y="70" width="175" height="38" rx="8" fill="url(#headBlue)"/>
+    <rect x="30" y="98" width="175" height="10" fill="url(#headBlue)"/>
     <text x="117" y="95" font-size="13.5" font-weight="bold" fill="#1e40af" text-anchor="middle">第 1 周 · 熟悉机身</text>
     <text x="46" y="132" font-size="11.5" fill="#334155">· 背下三个拨盘的位置</text>
     <text x="46" y="154" font-size="11.5" fill="#334155">· 学会半按对焦</text>
@@ -17,14 +67,14 @@
     <text x="46" y="200" font-size="11" fill="#64748b">目标：不用看说明书</text>
     <text x="46" y="220" font-size="11" fill="#64748b">就能开机、对焦、按快门</text>
     <text x="46" y="248" font-size="11" fill="#2563eb" font-weight="bold">练：家里的杯子、猫</text>
-    <circle cx="117" cy="300" r="9" fill="#2563eb"/>
+    <circle cx="117" cy="300" r="9" fill="url(#dotBlue)"/>
   </g>
 
   <!-- 第2周 -->
   <g>
-    <rect x="225" y="70" width="175" height="196" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2.5"/>
-    <rect x="225" y="70" width="175" height="38" rx="8" fill="#dcfce7"/>
-    <rect x="225" y="98" width="175" height="10" fill="#dcfce7"/>
+    <rect x="225" y="70" width="175" height="196" rx="8" fill="url(#card)" stroke="#16a34a" stroke-width="2.5" filter="url(#sh)"/>
+    <rect x="225" y="70" width="175" height="38" rx="8" fill="url(#headGreen)"/>
+    <rect x="225" y="98" width="175" height="10" fill="url(#headGreen)"/>
     <text x="312" y="95" font-size="13.5" font-weight="bold" fill="#166534" text-anchor="middle">第 2 周 · 曝光三要素</text>
     <text x="241" y="132" font-size="11.5" fill="#334155">· 一天只玩一个要素</text>
     <text x="241" y="154" font-size="11.5" fill="#334155">· 同一物体拍三张对比</text>
@@ -32,14 +82,14 @@
     <text x="241" y="200" font-size="11" fill="#64748b">目标：拿到新场景知道</text>
     <text x="241" y="220" font-size="11" fill="#64748b">先调哪个参数</text>
     <text x="241" y="248" font-size="11" fill="#16a34a" font-weight="bold">练：窗边的同一盆花</text>
-    <circle cx="312" cy="300" r="9" fill="#16a34a"/>
+    <circle cx="312" cy="300" r="9" fill="url(#dotGreen)"/>
   </g>
 
   <!-- 第3周 -->
   <g>
-    <rect x="420" y="70" width="175" height="196" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/>
-    <rect x="420" y="70" width="175" height="38" rx="8" fill="#fef3c7"/>
-    <rect x="420" y="98" width="175" height="10" fill="#fef3c7"/>
+    <rect x="420" y="70" width="175" height="196" rx="8" fill="url(#card)" stroke="#f59e0b" stroke-width="2.5" filter="url(#sh)"/>
+    <rect x="420" y="70" width="175" height="38" rx="8" fill="url(#headAmber)"/>
+    <rect x="420" y="98" width="175" height="10" fill="url(#headAmber)"/>
     <text x="507" y="95" font-size="13.5" font-weight="bold" fill="#92400e" text-anchor="middle">第 3 周 · 光与构图</text>
     <text x="436" y="132" font-size="11.5" fill="#334155">· 找侧光，别在顶光下拍</text>
     <text x="436" y="154" font-size="11.5" fill="#334155">· 主体放三分线</text>
@@ -47,14 +97,14 @@
     <text x="436" y="200" font-size="11" fill="#64748b">目标：照片开始「好看」，</text>
     <text x="436" y="220" font-size="11" fill="#64748b">不再只是「拍清楚了」</text>
     <text x="436" y="248" font-size="11" fill="#f59e0b" font-weight="bold">练：同一个景换三个角度</text>
-    <circle cx="507" cy="300" r="9" fill="#f59e0b"/>
+    <circle cx="507" cy="300" r="9" fill="url(#dotAmber)"/>
   </g>
 
   <!-- 第4周 -->
   <g>
-    <rect x="615" y="70" width="175" height="196" rx="8" fill="#ffffff" stroke="#9333ea" stroke-width="2.5"/>
-    <rect x="615" y="70" width="175" height="38" rx="8" fill="#f3e8ff"/>
-    <rect x="615" y="98" width="175" height="10" fill="#f3e8ff"/>
+    <rect x="615" y="70" width="175" height="196" rx="8" fill="url(#card)" stroke="#9333ea" stroke-width="2.5" filter="url(#sh)"/>
+    <rect x="615" y="70" width="175" height="38" rx="8" fill="url(#headPurple)"/>
+    <rect x="615" y="98" width="175" height="10" fill="url(#headPurple)"/>
     <text x="702" y="95" font-size="13.5" font-weight="bold" fill="#6b21a8" text-anchor="middle">第 4 周 · 题材实战</text>
     <text x="631" y="132" font-size="11.5" fill="#334155">· 每天换一个题材</text>
     <text x="631" y="154" font-size="11.5" fill="#334155">· 用「今日练习」抽题</text>
@@ -62,10 +112,10 @@
     <text x="631" y="200" font-size="11" fill="#64748b">目标：知道自己喜欢</text>
     <text x="631" y="220" font-size="11" fill="#64748b">拍什么、擅长拍什么</text>
     <text x="631" y="248" font-size="11" fill="#9333ea" font-weight="bold">练：13 个题材全过一遍</text>
-    <circle cx="702" cy="300" r="9" fill="#9333ea"/>
+    <circle cx="702" cy="300" r="9" fill="url(#dotPurple)"/>
   </g>
 
-  <rect x="30" y="326" width="760" height="52" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+  <rect x="30" y="326" width="760" height="52" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" filter="url(#sh)"/>
   <text x="46" y="348" font-size="12.5" font-weight="bold" fill="#166534">唯一的要求：每天都拍，哪怕只按三下快门。</text>
   <text x="46" y="368" font-size="12.5" fill="#166534">摄影是手上的活，看一百篇教程不如出门拍十分钟。</text>
 </svg>

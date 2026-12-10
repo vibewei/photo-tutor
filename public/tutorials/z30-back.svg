@@ -1,124 +1,163 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="620" viewBox="0 0 880 620" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
-  <rect width="880" height="620" fill="none"/>
-
-  <!-- 机身轮廓 -->
-  <rect x="40" y="40" width="800" height="520" rx="28" fill="#e8eaed" stroke="#3f4653" stroke-width="3"/>
-  <!-- 顶部隆起（热靴区域） -->
-  <rect x="300" y="40" width="200" height="18" rx="6" fill="#dcdfe4" stroke="#3f4653" stroke-width="2"/>
-
-  <!-- 屏幕 -->
-  <rect x="78" y="80" width="410" height="430" rx="10" fill="#1f2937" stroke="#3f4653" stroke-width="3"/>
-  <rect x="92" y="94" width="382" height="402" rx="4" fill="#111827"/>
-  <!-- 屏幕内的模拟画面 -->
   <defs>
-    <linearGradient id="screenSky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f59e0b"/>
-      <stop offset="55%" stop-color="#f97316"/>
-      <stop offset="100%" stop-color="#7c2d12"/>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3f4f6"/>
+      <stop offset="1" stop-color="#c2c7cf"/>
     </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9aa1ab"/>
+      <stop offset="1" stop-color="#666c76"/>
+    </linearGradient>
+    <radialGradient id="btn" cx="0.35" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#e4e7ec"/>
+      <stop offset="1" stop-color="#9aa1ab"/>
+    </radialGradient>
+    <radialGradient id="dialG" cx="0.5" cy="0.38" r="0.75">
+      <stop offset="0" stop-color="#fafafa"/>
+      <stop offset="1" stop-color="#b0b5bd"/>
+    </radialGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2027"/>
+      <stop offset="1" stop-color="#04050a"/>
+    </linearGradient>
+    <linearGradient id="scrGlare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="sh" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
   </defs>
-  <rect x="92" y="94" width="382" height="402" rx="4" fill="url(#screenSky)"/>
-  <circle cx="200" cy="210" r="26" fill="#fde68a" opacity="0.95"/>
-  <path d="M92 380 L200 300 L300 370 L420 280 L474 330 L474 496 L92 496 Z" fill="#1f2937" opacity="0.85"/>
-  <!-- 屏幕上叠加的图标示意 -->
-  <rect x="104" y="106" width="86" height="22" rx="4" fill="#000" opacity="0.55"/>
-  <text x="112" y="122" font-size="13" fill="#ffffff">M  1/125  F2.8</text>
-  <rect x="104" y="452" width="60" height="22" rx="4" fill="#000" opacity="0.55"/>
-  <text x="112" y="468" font-size="13" fill="#ffffff">ISO 400</text>
-  <rect x="376" y="106" width="86" height="22" rx="4" fill="#000" opacity="0.55"/>
-  <text x="384" y="122" font-size="13" fill="#ffffff">RAW+JPEG</text>
 
-  <!-- 屏幕标注 12（翻转屏） -->
-  <circle cx="78" cy="80" r="15" fill="#dc2626"/>
-  <text x="78" y="86" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">12</text>
+  <!-- 机身底部厚度 -->
+  <rect x="108" y="526" width="664" height="22" rx="11" fill="url(#edge)" stroke="#3f4653" stroke-width="1.5"/>
+  <!-- 机身主体面板 -->
+  <rect x="96" y="86" width="688" height="446" rx="36" fill="url(#body)" stroke="#3f4653" stroke-width="2.6"/>
+  <!-- 顶部热靴凸起 -->
+  <rect x="372" y="66" width="120" height="28" rx="5" fill="#d1d5db" stroke="#3f4653" stroke-width="2"/>
+  <line x1="400" y1="66" x2="400" y2="94" stroke="#6b7280" stroke-width="2"/>
+  <line x1="464" y1="66" x2="464" y2="94" stroke="#6b7280" stroke-width="2"/>
+  <!-- 机身左侧厚度（照片/视频选择器一侧） -->
+  <rect x="96" y="200" width="10" height="120" rx="4" fill="url(#edge)" stroke="#3f4653" stroke-width="1.2"/>
 
-  <!-- 10 DISP 按钮（左上角） -->
-  <circle cx="150" cy="62" r="18" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
-  <text x="150" y="68" font-size="13" fill="#111827" text-anchor="middle" font-weight="bold">DISP</text>
-  <circle cx="120" cy="46" r="15" fill="#dc2626"/>
-  <text x="120" y="52" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">10</text>
+  <!-- 显示屏（17） -->
+  <rect x="122" y="118" width="396" height="380" rx="8" fill="#0a0b0f" stroke="#202329" stroke-width="3.5"/>
+  <rect x="134" y="130" width="372" height="356" rx="2" fill="url(#scr)"/>
+  <rect x="134" y="130" width="372" height="356" rx="2" fill="url(#scrGlare)"/>
 
-  <!-- 11 照片/视频选择器（左侧拨动开关） -->
-  <rect x="50" y="150" width="40" height="26" rx="6" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
-  <rect x="56" y="156" width="12" height="14" rx="3" fill="#3f4653"/>
-  <text x="70" y="196" font-size="12" fill="#111827" text-anchor="middle" font-weight="bold">照片/视频</text>
-  <circle cx="102" cy="158" r="15" fill="#dc2626"/>
-  <text x="102" y="164" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">11</text>
+  <!-- 顶部：DISP 按钮（1） -->
+  <circle cx="160" cy="112" r="20" fill="url(#btn)" stroke="#3f4653" stroke-width="2" filter="url(#sh)"/>
+  <text x="160" y="118" font-size="12" fill="#111827" text-anchor="middle" font-weight="bold">DISP</text>
+  <!-- 照片/视频选择器（2）：左边缘竖拨杆 -->
+  <rect x="90" y="248" width="14" height="38" rx="4" fill="#cbd0d7" stroke="#3f4653" stroke-width="1.8"/>
+  <rect x="94" y="252" width="6" height="30" rx="2" fill="#9aa1ab"/>
 
-  <!-- 1 主指令拨盘（齿轮感） -->
-  <circle cx="676" cy="132" r="52" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
-  <g stroke="#9ca3af" stroke-width="3">
-    <line x1="676" y1="82" x2="676" y2="92"/>
-    <line x1="676" y1="172" x2="676" y2="182"/>
-    <line x1="626" y1="132" x2="636" y2="132"/>
-    <line x1="716" y1="132" x2="726" y2="132"/>
-    <line x1="641" y1="97" x2="648" y2="104"/>
-    <line x1="704" y1="160" x2="711" y2="167"/>
-    <line x1="711" y1="97" x2="704" y2="104"/>
-    <line x1="648" y1="160" x2="641" y2="167"/>
+  <!-- 右上：A（g）按钮（3） -->
+  <circle cx="726" cy="150" r="24" fill="url(#btn)" stroke="#3f4653" stroke-width="2" filter="url(#sh)"/>
+  <text x="726" y="146" font-size="13" fill="#111827" text-anchor="middle" font-weight="bold">A</text>
+  <text x="726" y="161" font-size="11" fill="#374151" text-anchor="middle" font-weight="bold">(g)</text>
+  <!-- i 按钮（4） + ⊕ 按钮（5） -->
+  <circle cx="596" cy="206" r="19" fill="url(#btn)" stroke="#3f4653" stroke-width="2" filter="url(#sh)"/>
+  <text x="596" y="213" font-size="18" fill="#111827" text-anchor="middle" font-weight="bold" font-style="italic">i</text>
+  <circle cx="660" cy="206" r="19" fill="url(#btn)" stroke="#3f4653" stroke-width="2" filter="url(#sh)"/>
+  <text x="660" y="212" font-size="15" fill="#111827" text-anchor="middle" font-weight="bold">⊕</text>
+
+  <!-- MENU 按钮（7） -->
+  <circle cx="566" cy="300" r="17" fill="url(#btn)" stroke="#3f4653" stroke-width="2" filter="url(#sh)"/>
+  <text x="566" y="306" font-size="10.5" fill="#111827" text-anchor="middle" font-weight="bold">MENU</text>
+
+  <!-- 多重选择器（6） -->
+  <circle cx="660" cy="304" r="50" fill="url(#dialG)" stroke="#3f4653" stroke-width="2.4" filter="url(#sh)"/>
+  <!-- 拨盘齿纹 -->
+  <g stroke="#6b7280" stroke-width="2.4" stroke-linecap="round">
+    <line x1="660" y1="256" x2="660" y2="264"/><line x1="660" y1="344" x2="660" y2="352"/>
+    <line x1="612" y1="304" x2="620" y2="304"/><line x1="700" y1="304" x2="708" y2="304"/>
+    <line x1="626" y1="270" x2="632" y2="276"/><line x1="688" y1="332" x2="694" y2="338"/>
+    <line x1="694" y1="270" x2="688" y2="276"/><line x1="632" y1="332" x2="626" y2="338"/>
   </g>
-  <circle cx="676" cy="132" r="30" fill="#e8eaed" stroke="#3f4653" stroke-width="2"/>
-  <circle cx="676" cy="84" r="15" fill="#dc2626"/>
-  <text x="676" y="90" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+  <circle cx="660" cy="304" r="26" fill="#eef0f3" stroke="#3f4653" stroke-width="2"/>
+  <text x="660" y="310" font-size="14" fill="#111827" text-anchor="middle" font-weight="bold">OK</text>
+  <g fill="#3f4653">
+    <polygon points="660,262 652,274 668,274"/>
+    <polygon points="660,346 652,334 668,334"/>
+    <polygon points="618,304 630,296 630,312"/>
+    <polygon points="702,304 690,296 690,312"/>
+  </g>
 
-  <!-- 5 放大 + -->
-  <circle cx="628" cy="216" r="19" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
-  <text x="628" y="223" font-size="20" fill="#111827" text-anchor="middle" font-weight="bold">+</text>
-  <circle cx="612" cy="197" r="15" fill="#dc2626"/>
-  <text x="612" y="203" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+  <!-- 下排：播放 K（8）、放大 X（10）、缩小 W/Q（9） -->
+  <circle cx="600" cy="402" r="19" fill="url(#btn)" stroke="#3f4653" stroke-width="2" filter="url(#sh)"/>
+  <polygon points="595,392 595,412 610,402" fill="#111827"/>
+  <circle cx="660" cy="402" r="19" fill="url(#btn)" stroke="#3f4653" stroke-width="2" filter="url(#sh)"/>
+  <path d="M652 394 l16 16 M668 394 l-16 16" stroke="#111827" stroke-width="2.4" fill="none"/>
+  <circle cx="720" cy="402" r="19" fill="url(#btn)" stroke="#3f4653" stroke-width="2" filter="url(#sh)"/>
+  <path d="M712 402 h16" stroke="#111827" stroke-width="2.6" fill="none"/>
 
-  <!-- 6 缩小 - -->
-  <circle cx="724" cy="216" r="19" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
-  <text x="724" y="223" font-size="22" fill="#111827" text-anchor="middle" font-weight="bold">−</text>
-  <circle cx="748" cy="197" r="15" fill="#dc2626"/>
-  <text x="748" y="203" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">6</text>
+  <!-- 最下排：删除 O（19）、释放模式 c/E（18） -->
+  <circle cx="660" cy="462" r="18" fill="url(#btn)" stroke="#3f4653" stroke-width="2" filter="url(#sh)"/>
+  <path d="M652 458 h16 M657 454 v16 M667 454 v16" stroke="#111827" stroke-width="2.2" fill="none"/>
+  <circle cx="726" cy="462" r="18" fill="url(#btn)" stroke="#3f4653" stroke-width="2" filter="url(#sh)"/>
+  <text x="726" y="458" font-size="11" fill="#111827" text-anchor="middle" font-weight="bold">c</text>
+  <text x="726" y="471" font-size="9" fill="#374151" text-anchor="middle">(E)</text>
 
-  <!-- 7 A（g）按钮 -->
-  <circle cx="676" cy="286" r="21" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
-  <text x="676" y="282" font-size="12" fill="#111827" text-anchor="middle" font-weight="bold">A</text>
-  <text x="676" y="297" font-size="12" fill="#111827" text-anchor="middle" font-weight="bold">(g)</text>
-  <circle cx="649" cy="267" r="15" fill="#dc2626"/>
-  <text x="649" y="273" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">7</text>
+  <!-- 存储卡存取指示灯（11）：底部小灯 -->
+  <circle cx="300" cy="512" r="6" fill="#fbbf24" stroke="#3f4653" stroke-width="1.5"/>
+  <circle cx="300" cy="512" r="2.5" fill="#f59e0b"/>
+  <!-- 三脚架连接孔（16）：底部中心 -->
+  <circle cx="460" cy="516" r="12" fill="#3f4653" stroke="#1f2937" stroke-width="1.5"/>
+  <circle cx="460" cy="516" r="5" fill="#9ca3af"/>
+  <!-- 电池舱盖（12-15）区域线 -->
+  <rect x="320" y="500" width="120" height="14" rx="3" fill="none" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="3 3"/>
 
-  <!-- 2 多重选择器 -->
-  <circle cx="676" cy="386" r="56" fill="#dcdfe4" stroke="#3f4653" stroke-width="3"/>
-  <circle cx="676" cy="386" r="26" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
-  <text x="676" y="393" font-size="15" fill="#111827" text-anchor="middle" font-weight="bold">OK</text>
-  <polygon points="676,340 668,352 684,352" fill="#3f4653"/>
-  <polygon points="676,432 668,420 684,420" fill="#3f4653"/>
-  <polygon points="630,386 642,378 642,394" fill="#3f4653"/>
-  <polygon points="722,386 710,378 710,394" fill="#3f4653"/>
-  <circle cx="628" cy="338" r="15" fill="#dc2626"/>
-  <text x="628" y="344" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+  <!-- ====== 编号标注（官方 1-19） ====== -->
+  <g font-size="14" fill="#ffffff" font-weight="bold" text-anchor="middle">
+    <!-- 左侧引线组 -->
+    <circle cx="56" cy="112" r="15" fill="#dc2626"/><text x="56" y="117">1</text>
+    <line x1="71" y1="112" x2="140" y2="112" stroke="#dc2626" stroke-width="1.6"/>
 
-  <!-- 3 i 按钮 -->
-  <circle cx="572" cy="470" r="18" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
-  <text x="572" y="477" font-size="17" fill="#111827" text-anchor="middle" font-weight="bold" font-style="italic">i</text>
-  <circle cx="548" cy="452" r="15" fill="#dc2626"/>
-  <text x="548" y="458" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+    <circle cx="56" cy="267" r="15" fill="#dc2626"/><text x="56" y="272">2</text>
+    <line x1="71" y1="267" x2="90" y2="267" stroke="#dc2626" stroke-width="1.6"/>
 
-  <!-- 9 MENU 按钮 -->
-  <circle cx="676" cy="470" r="18" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
-  <text x="676" y="476" font-size="11" fill="#111827" text-anchor="middle" font-weight="bold">MENU</text>
-  <circle cx="700" cy="452" r="15" fill="#dc2626"/>
-  <text x="700" y="458" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">9</text>
+    <circle cx="56" cy="310" r="15" fill="#dc2626"/><text x="56" y="315">17</text>
+    <line x1="71" y1="310" x2="122" y2="310" stroke="#dc2626" stroke-width="1.6"/>
 
-  <!-- 4 播放按钮 -->
-  <circle cx="624" cy="524" r="18" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
-  <polygon points="619,516 619,532 632,524" fill="#111827"/>
-  <circle cx="602" cy="506" r="15" fill="#dc2626"/>
-  <text x="602" y="512" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+    <circle cx="56" cy="512" r="15" fill="#dc2626"/><text x="56" y="517">11</text>
+    <line x1="71" y1="512" x2="284" y2="512" stroke="#dc2626" stroke-width="1.6"/>
 
-  <!-- 8 删除按钮 -->
-  <circle cx="730" cy="524" r="18" fill="#f9fafb" stroke="#3f4653" stroke-width="3"/>
-  <path d="M722 520 h16 M728 516 v16 M736 516 v16" stroke="#111827" stroke-width="2.4" fill="none"/>
-  <circle cx="754" cy="506" r="15" fill="#dc2626"/>
-  <text x="754" y="512" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">8</text>
+    <circle cx="420" cy="580" r="15" fill="#dc2626"/><text x="420" y="585">16</text>
+    <line x1="435" y1="565" x2="452" y2="528" stroke="#dc2626" stroke-width="1.6"/>
 
-  <!-- 触控提示 -->
-  <text x="283" y="590" font-size="15" fill="#111827" text-anchor="middle">背面视图（示意图，位置以实物为准）</text>
+    <!-- 右侧引线组 -->
+    <circle cx="830" cy="150" r="15" fill="#dc2626"/><text x="830" y="155">3</text>
+    <line x1="815" y1="150" x2="750" y2="150" stroke="#dc2626" stroke-width="1.6"/>
 
-  <!-- 图例 -->
-  <circle cx="640" cy="592" r="11" fill="#dc2626"/>
-  <text x="656" y="597" font-size="13" fill="#111827">数字对应下方按键表</text>
+    <circle cx="830" cy="206" r="15" fill="#dc2626"/><text x="830" y="211">4</text>
+    <line x1="815" y1="206" x2="615" y2="206" stroke="#dc2626" stroke-width="1.6"/>
+
+    <circle cx="830" cy="230" r="15" fill="#dc2626"/><text x="830" y="235">5</text>
+    <line x1="815" y1="230" x2="679" y2="212" stroke="#dc2626" stroke-width="1.6"/>
+
+    <circle cx="830" cy="284" r="15" fill="#dc2626"/><text x="830" y="289">6</text>
+    <line x1="815" y1="284" x2="710" y2="300" stroke="#dc2626" stroke-width="1.6"/>
+
+    <circle cx="830" cy="306" r="15" fill="#dc2626"/><text x="830" y="311">7</text>
+    <line x1="815" y1="306" x2="583" y2="302" stroke="#dc2626" stroke-width="1.6"/>
+
+    <circle cx="830" cy="388" r="15" fill="#dc2626"/><text x="830" y="393">8</text>
+    <line x1="815" y1="388" x2="619" y2="398" stroke="#dc2626" stroke-width="1.6"/>
+
+    <circle cx="830" cy="412" r="15" fill="#dc2626"/><text x="830" y="417">9</text>
+    <line x1="815" y1="412" x2="739" y2="404" stroke="#dc2626" stroke-width="1.6"/>
+
+    <circle cx="830" cy="434" r="15" fill="#dc2626"/><text x="830" y="439">10</text>
+    <line x1="815" y1="434" x2="679" y2="406" stroke="#dc2626" stroke-width="1.6"/>
+
+    <circle cx="830" cy="462" r="15" fill="#dc2626"/><text x="830" y="467">18</text>
+    <line x1="815" y1="462" x2="744" y2="462" stroke="#dc2626" stroke-width="1.6"/>
+
+    <circle cx="830" cy="486" r="15" fill="#dc2626"/><text x="830" y="491">19</text>
+    <line x1="815" y1="486" x2="678" y2="466" stroke="#dc2626" stroke-width="1.6"/>
+  </g>
+
+  <text x="440" y="600" font-size="14" fill="#374151" text-anchor="middle">Z30 背面视图（编号对照官方说明书）</text>
 </svg>

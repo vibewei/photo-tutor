@@ -1,24 +1,116 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
-  <rect x="60" y="40" width="700" height="360" rx="8" fill="#f3f4f6" stroke="#d1d5db" stroke-width="2"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2f7"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="cardWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbeb"/><stop offset="1" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="darkCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="0.4" cy="0.32" r="0.85">
+      <stop offset="0" stop-color="#ffe0c2"/><stop offset="0.6" stop-color="#f0c9a4"/><stop offset="1" stop-color="#c99b74"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#fff7cc"/><stop offset="0.6" stop-color="#fde047"/><stop offset="1" stop-color="#f59e0b"/>
+    </radialGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fef9c3" stop-opacity="0.9"/><stop offset="1" stop-color="#fde047" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fde047" stop-opacity="0.85"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0.1"/>
+    </linearGradient>
+    <radialGradient id="metal" cx="0.35" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#64748b"/><stop offset="1" stop-color="#1f2937"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#bfdbfe"/>
+    </linearGradient>
+    <radialGradient id="cloth" cx="0.4" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#9f1239"/>
+    </radialGradient>
+    <radialGradient id="clothBlue" cx="0.4" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1e3a8a"/>
+    </radialGradient>
+    <radialGradient id="clothOrange" cx="0.4" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/>
+    </radialGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#92400e"/><stop offset="1" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="groundGray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7e5e4"/><stop offset="1" stop-color="#a8a29e"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bbf7d0"/><stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+    <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b7280"/><stop offset="1" stop-color="#4b5563"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b5563"/><stop offset="1" stop-color="#6b7280"/>
+    </linearGradient>
+    <linearGradient id="nightBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1f2937"/>
+    </linearGradient>
+    <linearGradient id="nightRoad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f2937"/><stop offset="1" stop-color="#374151"/>
+    </linearGradient>
+    <linearGradient id="nightBldg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fef3c7"/><stop offset="1" stop-color="#fde68a"/>
+    </linearGradient>
+    <radialGradient id="fur" cx="0.4" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#d6d3d1"/><stop offset="1" stop-color="#78716c"/>
+    </radialGradient>
+    <linearGradient id="skyBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="archBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#bae6fd"/>
+    </linearGradient>
+    <linearGradient id="facade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect x="60" y="40" width="700" height="360" rx="8" fill="url(#floor)" stroke="#d1d5db" stroke-width="2" filter="url(#sh)"/>
 
   <!-- 地面 -->
-  <rect x="60" y="330" width="700" height="70" fill="#d6d3d1"/>
+  <rect x="60" y="330" width="700" height="70" fill="url(#groundGray)"/>
   <line x1="60" y1="330" x2="760" y2="330" stroke="#78716c" stroke-width="2"/>
   <text x="90" y="372" font-size="13" fill="#57534e">地面</text>
 
   <!-- 窗户光（左上方斜射） -->
-  <rect x="70" y="60" width="14" height="120" fill="#bfdbfe" stroke="#3f4653" stroke-width="2.5"/>
-  <path d="M84 120 L360 250 L360 330 L84 180 Z" fill="#fbbf24" opacity="0.2"/>
+  <rect x="70" y="60" width="14" height="120" fill="url(#glass)" stroke="#3f4653" stroke-width="2.5"/>
+  <path d="M84 120 L360 250 L360 330 L84 180 Z" fill="url(#ray)"/>
   <line x1="84" y1="120" x2="350" y2="250" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 6"/>
   <line x1="84" y1="180" x2="350" y2="330" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 6"/>
 
   <!-- 猫 -->
   <g>
     <ellipse cx="330" cy="332" rx="54" ry="9" fill="#000" opacity="0.12"/>
-    <ellipse cx="330" cy="300" rx="46" ry="30" fill="#a8a29e" stroke="#3f4653" stroke-width="2.5"/>
-    <circle cx="330" cy="252" r="30" fill="#a8a29e" stroke="#3f4653" stroke-width="2.5"/>
-    <polygon points="312,228 306,206 322,220" fill="#a8a29e" stroke="#3f4653" stroke-width="2"/>
-    <polygon points="348,228 354,206 338,220" fill="#a8a29e" stroke="#3f4653" stroke-width="2"/>
+    <ellipse cx="330" cy="300" rx="46" ry="30" fill="url(#fur)" stroke="#3f4653" stroke-width="2.5"/>
+    <circle cx="330" cy="252" r="30" fill="url(#fur)" stroke="#3f4653" stroke-width="2.5"/>
+    <polygon points="312,228 306,206 322,220" fill="url(#fur)" stroke="#3f4653" stroke-width="2"/>
+    <polygon points="348,228 354,206 338,220" fill="url(#fur)" stroke="#3f4653" stroke-width="2"/>
     <circle cx="319" cy="250" r="3.5" fill="#111827"/>
     <circle cx="341" cy="250" r="3.5" fill="#111827"/>
     <path d="M326 262 q4 4 8 0" stroke="#57534e" stroke-width="2" fill="none"/>
@@ -27,16 +119,16 @@
   <text x="330" y="356" font-size="14" fill="#3f4653" text-anchor="middle" font-weight="bold">宠物</text>
 
   <!-- 相机（低位） -->
-  <g>
+  <g filter="url(#sh)">
     <rect x="560" y="256" width="72" height="44" rx="8" fill="#1f2937"/>
-    <circle cx="596" cy="278" r="15" fill="#4b5563" stroke="#9ca3af" stroke-width="3"/>
+    <circle cx="596" cy="278" r="15" fill="url(#metal)" stroke="#9ca3af" stroke-width="3"/>
   </g>
   <text x="596" y="322" font-size="14" fill="#3f4653" text-anchor="middle" font-weight="bold">相机蹲到同样高度</text>
   <line x1="560" y1="278" x2="366" y2="258" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6 6"/>
   <polygon points="366,258 380,252 379,264" fill="#3b82f6"/>
 
   <!-- 说明框 -->
-  <rect x="440" y="62" width="300" height="96" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="440" y="62" width="300" height="96" rx="8" fill="url(#cardWarm)" stroke="#f59e0b" stroke-width="2" filter="url(#sh)"/>
   <text x="456" y="88" font-size="15" fill="#92400e" font-weight="bold">三个关键动作</text>
   <text x="456" y="112" font-size="13" fill="#92400e">1 蹲下，和它眼睛平齐</text>
   <text x="456" y="134" font-size="13" fill="#92400e">2 快门 1/500s + AF-C</text>

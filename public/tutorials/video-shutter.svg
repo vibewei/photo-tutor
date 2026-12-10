@@ -1,11 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="430" viewBox="0 0 820 430" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
-  <rect x="0" y="0" width="820" height="430" fill="#f8fafc"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef2f7"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="cardGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0fdf4"/>
+      <stop offset="1" stop-color="#dcfce7"/>
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eff6ff"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="cardOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbeb"/>
+      <stop offset="1" stop-color="#ffedd5"/>
+    </linearGradient>
+    <linearGradient id="bannerYellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbeb"/>
+      <stop offset="1" stop-color="#fef3c7"/>
+    </linearGradient>
+    <radialGradient id="dotOrange" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#fcd34d"/>
+      <stop offset="0.6" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#ea580c"/>
+    </radialGradient>
+    <radialGradient id="dotGreen" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#86efac"/>
+      <stop offset="0.6" stop-color="#22c55e"/>
+      <stop offset="1" stop-color="#15803d"/>
+    </radialGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="820" height="430" fill="url(#bg)"/>
   <text x="410" y="32" font-size="17" font-weight="bold" fill="#1e293b" text-anchor="middle">视频和拍照最大的差别：快门不能随便调</text>
 
   <!-- 左：180 度法则 -->
-  <rect x="40" y="56" width="360" height="270" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="40" y="56" width="360" height="270" rx="8" fill="url(#card)" stroke="#cbd5e1" stroke-width="2" filter="url(#sh)"/>
   <text x="60" y="84" font-size="14" font-weight="bold" fill="#1e40af">180 度法则</text>
-  <rect x="60" y="96" width="320" height="46" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="60" y="96" width="320" height="46" rx="6" fill="url(#cardBlue)" stroke="#2563eb" stroke-width="2" filter="url(#sh)"/>
   <text x="220" y="126" font-size="16" font-weight="bold" fill="#1e40af" text-anchor="middle">快门 = 1 ÷（2 × 帧率）</text>
 
   <g font-size="12.5" fill="#334155">
@@ -23,7 +62,7 @@
   <text x="440" y="84" font-size="14" font-weight="bold" fill="#166534">三种够用的运镜</text>
 
   <g>
-    <rect x="440" y="98" width="340" height="62" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+    <rect x="440" y="98" width="340" height="62" rx="6" fill="url(#cardGreen)" stroke="#16a34a" stroke-width="2" filter="url(#sh)"/>
     <text x="456" y="122" font-size="13" font-weight="bold" fill="#166534">① 推 / 拉</text>
     <text x="456" y="144" font-size="11.5" fill="#334155">相机整体向前或向后移动，用膝盖走，别用变焦</text>
     <line x1="700" y1="128" x2="758" y2="128" stroke="#16a34a" stroke-width="3"/>
@@ -31,7 +70,7 @@
   </g>
 
   <g>
-    <rect x="440" y="170" width="340" height="62" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="440" y="170" width="340" height="62" rx="6" fill="url(#cardBlue)" stroke="#2563eb" stroke-width="2" filter="url(#sh)"/>
     <text x="456" y="194" font-size="13" font-weight="bold" fill="#1e40af">② 摇</text>
     <text x="456" y="216" font-size="11.5" fill="#334155">站在原地，身体带动相机慢慢转向，起停都要慢</text>
     <path d="M712 214 Q744 188 772 214" stroke="#2563eb" stroke-width="3" fill="none"/>
@@ -39,20 +78,20 @@
   </g>
 
   <g>
-    <rect x="440" y="242" width="340" height="62" rx="6" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+    <rect x="440" y="242" width="340" height="62" rx="6" fill="url(#cardOrange)" stroke="#f59e0b" stroke-width="2" filter="url(#sh)"/>
     <text x="456" y="266" font-size="13" font-weight="bold" fill="#92400e">③ 跟</text>
     <text x="456" y="288" font-size="11.5" fill="#334155">相机跟着走动的人走，保持画面里人与边框距离不变</text>
-    <circle cx="716" cy="280" r="9" fill="#f59e0b"/>
-    <circle cx="758" cy="280" r="9" fill="#16a34a"/>
+    <circle cx="716" cy="280" r="9" fill="url(#dotOrange)"/>
+    <circle cx="758" cy="280" r="9" fill="url(#dotGreen)"/>
     <line x1="726" y1="280" x2="746" y2="280" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
   </g>
 
-  <rect x="440" y="314" width="340" height="74" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="440" y="314" width="340" height="74" rx="6" fill="url(#card)" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
   <text x="456" y="336" font-size="12.5" font-weight="bold" fill="#1e293b">Z30 开拍前设这四项</text>
   <text x="456" y="356" font-size="11.5" fill="#334155">① 模式 M　② 快门按帧率定　③ 对焦切 AF-F 连续</text>
   <text x="456" y="376" font-size="11.5" fill="#334155">④ 帧率选 4K 30fps（够用且文件不太大）</text>
 
-  <rect x="40" y="342" width="360" height="46" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="40" y="342" width="360" height="46" rx="8" fill="url(#bannerYellow)" stroke="#f59e0b" stroke-width="2" filter="url(#sh)"/>
   <text x="58" y="364" font-size="12.5" font-weight="bold" fill="#92400e">一句话记住：</text>
   <text x="58" y="382" font-size="12.5" fill="#92400e">视频调亮度靠 ISO 和光，不靠快门。</text>
 </svg>

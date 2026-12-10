@@ -1,18 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="430" viewBox="0 0 820 430" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
-  <rect x="0" y="0" width="820" height="430" fill="#f8fafc"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef2f7"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="0.4" cy="0.32" r="0.85">
+      <stop offset="0" stop-color="#ffe0c2"/>
+      <stop offset="0.6" stop-color="#f0c9a4"/>
+      <stop offset="1" stop-color="#c99b74"/>
+    </radialGradient>
+    <radialGradient id="skinDark" cx="0.5" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#b07a4f"/>
+      <stop offset="1" stop-color="#6e4a2f"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#fff7cc"/>
+      <stop offset="0.6" stop-color="#fde047"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </radialGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fde047" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0.15"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="820" height="430" fill="url(#bg)"/>
   <text x="410" y="32" font-size="17" font-weight="bold" fill="#1e293b" text-anchor="middle">光从哪个方向来，脸的表情就完全不一样</text>
   <text x="410" y="52" font-size="12.5" fill="#64748b" text-anchor="middle">同一个人的脸，四张图只换了灯的位置</text>
 
   <!-- 顺光 -->
   <g>
     <text x="130" y="82" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">① 顺光（光在相机后面）</text>
-    <rect x="40" y="94" width="180" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-    <circle cx="52" cy="178" r="14" fill="#fde047"/>
-    <line x1="66" y1="178" x2="120" y2="178" stroke="#f59e0b" stroke-width="3"/>
-    <polygon points="122,172 136,178 122,184" fill="#f59e0b"/>
-    <circle cx="140" cy="178" r="36" fill="#fbdcbe" stroke="#a16207" stroke-width="2"/>
-    <circle cx="128" cy="170" r="3.5" fill="#3f4653"/><circle cx="152" cy="170" r="3.5" fill="#3f4653"/>
-    <path d="M130 198 q10 6 20 0" stroke="#a16207" stroke-width="2" fill="none"/>
+    <rect x="40" y="94" width="180" height="170" rx="10" fill="url(#card)" stroke="#cbd5e1" stroke-width="2" filter="url(#sh)"/>
+    <circle cx="52" cy="178" r="13" fill="url(#sun)"/>
+    <line x1="65" y1="178" x2="116" y2="178" stroke="url(#ray)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="140" cy="178" r="36" fill="url(#skin)" stroke="#a16207" stroke-width="1.5"/>
+    <ellipse cx="128" cy="170" rx="3" ry="4" fill="#3f2a1d"/><ellipse cx="152" cy="170" rx="3" ry="4" fill="#3f2a1d"/>
+    <path d="M130 198 q10 6 20 0" stroke="#8b5a3c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M132 188 q8 4 16 0" fill="none" stroke="#c99b74" stroke-width="1.4" opacity="0.7"/>
     <text x="130" y="284" font-size="11.5" fill="#334155" text-anchor="middle">全脸均匀发亮</text>
     <text x="130" y="302" font-size="11.5" fill="#64748b" text-anchor="middle">优点：不出错</text>
     <text x="130" y="320" font-size="11.5" fill="#b91c1c" text-anchor="middle">缺点：平，没立体感</text>
@@ -21,13 +53,16 @@
   <!-- 侧光 -->
   <g>
     <text x="325" y="82" font-size="14" font-weight="bold" fill="#1e40af" text-anchor="middle">② 侧光（光在 90° 侧面）</text>
-    <rect x="235" y="94" width="180" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-    <circle cx="247" cy="140" r="14" fill="#fde047"/>
-    <line x1="261" y1="146" x2="320" y2="172" stroke="#f59e0b" stroke-width="3"/>
-    <polygon points="322,168 336,174 324,182" fill="#f59e0b"/>
-    <circle cx="335" cy="178" r="36" fill="#fbdcbe" stroke="#a16207" stroke-width="2"/>
-    <path d="M335 142 a36 36 0 0 1 0 72 z" fill="#8b5e3c" opacity="0.55"/>
-    <circle cx="323" cy="170" r="3.5" fill="#3f4653"/><circle cx="347" cy="170" r="3.5" fill="#3f4653"/>
+    <rect x="235" y="94" width="180" height="170" rx="10" fill="url(#card)" stroke="#cbd5e1" stroke-width="2" filter="url(#sh)"/>
+    <circle cx="247" cy="140" r="13" fill="url(#sun)"/>
+    <line x1="260" y1="146" x2="326" y2="174" stroke="url(#ray)" stroke-width="5" stroke-linecap="round" transform="rotate(14 290 160)"/>
+    <defs>
+      <clipPath id="clipSide"><circle cx="335" cy="178" r="36"/></clipPath>
+    </defs>
+    <circle cx="335" cy="178" r="36" fill="url(#skin)" stroke="#a16207" stroke-width="1.5"/>
+    <path d="M335 142 a36 36 0 0 1 0 72 z" fill="url(#skinDark)" clip-path="url(#clipSide)" opacity="0.7"/>
+    <ellipse cx="323" cy="170" rx="3" ry="4" fill="#3f2a1d"/><ellipse cx="347" cy="170" rx="3" ry="4" fill="#f3e6d8" opacity="0.6"/>
+    <path d="M322 200 q8 5 16 0" stroke="#8b5a3c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
     <text x="325" y="284" font-size="11.5" fill="#334155" text-anchor="middle">一半亮一半暗</text>
     <text x="325" y="302" font-size="11.5" fill="#166534" text-anchor="middle">优点：立体、有质感</text>
     <text x="325" y="320" font-size="11.5" fill="#64748b" text-anchor="middle">人像最常用</text>
@@ -36,12 +71,13 @@
   <!-- 逆光 -->
   <g>
     <text x="520" y="82" font-size="14" font-weight="bold" fill="#92400e" text-anchor="middle">③ 逆光（光在主体背后）</text>
-    <rect x="430" y="94" width="180" height="170" rx="8" fill="#fef3c7" stroke="#cbd5e1" stroke-width="2"/>
-    <circle cx="612" cy="130" r="15" fill="#fde047"/>
-    <line x1="598" y1="136" x2="546" y2="164" stroke="#f59e0b" stroke-width="3"/>
-    <polygon points="544,160 530,168 542,176" fill="#f59e0b"/>
-    <circle cx="530" cy="178" r="36" fill="#7c5c3f" stroke="#fbbf24" stroke-width="3"/>
-    <circle cx="518" cy="170" r="3.5" fill="#f8fafc"/><circle cx="542" cy="170" r="3.5" fill="#f8fafc"/>
+    <rect x="430" y="94" width="180" height="170" rx="10" fill="#fef3c7" stroke="#fbbf24" stroke-width="2" filter="url(#sh)"/>
+    <circle cx="612" cy="130" r="14" fill="url(#sun)"/>
+    <line x1="598" y1="136" x2="544" y2="166" stroke="url(#ray)" stroke-width="5" stroke-linecap="round" transform="rotate(-16 570 150)"/>
+    <circle cx="530" cy="178" r="36" fill="url(#skinDark)" stroke="#fbbf24" stroke-width="3"/>
+    <circle cx="530" cy="178" r="36" fill="none" stroke="#fff7cc" stroke-width="2" opacity="0.7"/>
+    <ellipse cx="518" cy="170" rx="3" ry="4" fill="#f8fafc"/><ellipse cx="542" cy="170" rx="3" ry="4" fill="#f8fafc"/>
+    <path d="M518 200 q12 6 24 0" stroke="#e0c9a8" stroke-width="2" fill="none" stroke-linecap="round"/>
     <text x="520" y="284" font-size="11.5" fill="#334155" text-anchor="middle">脸变暗，边缘发光</text>
     <text x="520" y="302" font-size="11.5" fill="#166534" text-anchor="middle">优点：氛围、电影感</text>
     <text x="520" y="320" font-size="11.5" fill="#b91c1c" text-anchor="middle">要补光或拍剪影</text>
@@ -50,19 +86,22 @@
   <!-- 顶光 -->
   <g>
     <text x="715" y="82" font-size="14" font-weight="bold" fill="#6b21a8" text-anchor="middle">④ 顶光（光在正上方）</text>
-    <rect x="625" y="94" width="180" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-    <circle cx="715" cy="110" r="13" fill="#fde047"/>
-    <line x1="715" y1="126" x2="715" y2="146" stroke="#f59e0b" stroke-width="3"/>
-    <polygon points="708,144 715,158 722,144" fill="#f59e0b"/>
-    <circle cx="715" cy="186" r="36" fill="#fbdcbe" stroke="#a16207" stroke-width="2"/>
-    <path d="M679 186 a36 36 0 0 0 72 0 z" fill="#8b5e3c" opacity="0.45"/>
-    <circle cx="703" cy="180" r="3.5" fill="#3f4653"/><circle cx="727" cy="180" r="3.5" fill="#3f4653"/>
+    <rect x="625" y="94" width="180" height="170" rx="10" fill="url(#card)" stroke="#cbd5e1" stroke-width="2" filter="url(#sh)"/>
+    <circle cx="715" cy="110" r="12" fill="url(#sun)"/>
+    <line x1="715" y1="122" x2="715" y2="148" stroke="url(#ray)" stroke-width="5" stroke-linecap="round"/>
+    <defs>
+      <clipPath id="clipTop"><circle cx="715" cy="186" r="36"/></clipPath>
+    </defs>
+    <circle cx="715" cy="186" r="36" fill="url(#skin)" stroke="#a16207" stroke-width="1.5"/>
+    <path d="M679 186 a36 36 0 0 0 72 0 z" fill="url(#skinDark)" clip-path="url(#clipTop)" opacity="0.55"/>
+    <ellipse cx="703" cy="180" rx="3" ry="4" fill="#3f2a1d"/><ellipse cx="727" cy="180" rx="3" ry="4" fill="#3f2a1d"/>
+    <path d="M705 206 q10 6 20 0" stroke="#8b5a3c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
     <text x="715" y="284" font-size="11.5" fill="#334155" text-anchor="middle">额头亮、眼窝和下巴暗</text>
     <text x="715" y="302" font-size="11.5" fill="#b91c1c" text-anchor="middle">正午户外就是这种光</text>
     <text x="715" y="320" font-size="11.5" fill="#64748b" text-anchor="middle">人像尽量避开</text>
   </g>
 
-  <rect x="40" y="344" width="765" height="66" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+  <rect x="40" y="344" width="765" height="66" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" filter="url(#sh)"/>
   <text x="58" y="368" font-size="13" font-weight="bold" fill="#166534">一句口诀：光在哪里，脸就往哪里转。</text>
   <text x="58" y="390" font-size="13" fill="#166534">想柔和就找窗边（侧光），想有氛围就背对太阳（逆光），实在没光就把脸正对唯一的光源（顺光）。</text>
 </svg>

@@ -1,4 +1,96 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2f7"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="cardWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbeb"/><stop offset="1" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="darkCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="0.4" cy="0.32" r="0.85">
+      <stop offset="0" stop-color="#ffe0c2"/><stop offset="0.6" stop-color="#f0c9a4"/><stop offset="1" stop-color="#c99b74"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="0.4" cy="0.35" r="0.8">
+      <stop offset="0" stop-color="#fff7cc"/><stop offset="0.6" stop-color="#fde047"/><stop offset="1" stop-color="#f59e0b"/>
+    </radialGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fef9c3" stop-opacity="0.9"/><stop offset="1" stop-color="#fde047" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fde047" stop-opacity="0.85"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0.1"/>
+    </linearGradient>
+    <radialGradient id="metal" cx="0.35" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#64748b"/><stop offset="1" stop-color="#1f2937"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#bfdbfe"/>
+    </linearGradient>
+    <radialGradient id="cloth" cx="0.4" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#9f1239"/>
+    </radialGradient>
+    <radialGradient id="clothBlue" cx="0.4" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1e3a8a"/>
+    </radialGradient>
+    <radialGradient id="clothOrange" cx="0.4" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#b45309"/>
+    </radialGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#92400e"/><stop offset="1" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="groundGray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7e5e4"/><stop offset="1" stop-color="#a8a29e"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bbf7d0"/><stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+    <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b7280"/><stop offset="1" stop-color="#4b5563"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b5563"/><stop offset="1" stop-color="#6b7280"/>
+    </linearGradient>
+    <linearGradient id="nightBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1f2937"/>
+    </linearGradient>
+    <linearGradient id="nightRoad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f2937"/><stop offset="1" stop-color="#374151"/>
+    </linearGradient>
+    <linearGradient id="nightBldg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fef3c7"/><stop offset="1" stop-color="#fde68a"/>
+    </linearGradient>
+    <radialGradient id="fur" cx="0.4" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#d6d3d1"/><stop offset="1" stop-color="#78716c"/>
+    </radialGradient>
+    <linearGradient id="skyBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="archBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#bae6fd"/>
+    </linearGradient>
+    <linearGradient id="facade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
   <!-- 侧视图 -->
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -7,15 +99,15 @@
       <stop offset="100%" stop-color="#fde68a"/>
     </linearGradient>
   </defs>
-  <rect x="60" y="60" width="700" height="300" rx="8" fill="url(#sky)"/>
+  <rect x="60" y="60" width="700" height="300" rx="8" fill="url(#sky)" filter="url(#sh)"/>
 
   <!-- 地平线 -->
-  <rect x="60" y="290" width="700" height="70" fill="#78350f" opacity="0.85"/>
+  <rect x="60" y="290" width="700" height="70" fill="url(#ground)" opacity="0.85"/>
   <line x1="60" y1="290" x2="760" y2="290" stroke="#451a03" stroke-width="3"/>
 
   <!-- 太阳 -->
-  <circle cx="160" cy="268" r="34" fill="#fef08a"/>
-  <circle cx="160" cy="268" r="52" fill="#fde047" opacity="0.35"/>
+  <circle cx="160" cy="268" r="34" fill="url(#sun)"/>
+  <circle cx="160" cy="268" r="52" fill="url(#sunGlow)"/>
   <!-- 光线 -->
   <g stroke="#fff7ed" stroke-width="3" stroke-linecap="round" opacity="0.8">
     <line x1="200" y1="250" x2="300" y2="230"/>
@@ -36,15 +128,15 @@
   <polygon points="540,290 620,210 700,290" fill="#44403c" opacity="0.75"/>
 
   <!-- 相机 -->
-  <g>
+  <g filter="url(#sh)">
     <rect x="640" y="300" width="64" height="42" rx="7" fill="#1f2937"/>
-    <circle cx="672" cy="321" r="14" fill="#4b5563" stroke="#9ca3af" stroke-width="3"/>
+    <circle cx="672" cy="321" r="14" fill="url(#metal)" stroke="#9ca3af" stroke-width="3"/>
   </g>
   <line x1="640" y1="321" x2="520" y2="290" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6 6"/>
   <polygon points="520,290 534,284 533,296" fill="#3b82f6"/>
 
   <!-- 说明框 -->
-  <rect x="80" y="80" width="300" height="96" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="80" y="80" width="300" height="96" rx="8" fill="url(#cardWarm)" stroke="#f59e0b" stroke-width="2" filter="url(#sh)"/>
   <text x="96" y="108" font-size="16" fill="#92400e" font-weight="bold">黄金时刻：日落后 20 分钟</text>
   <text x="96" y="132" font-size="13" fill="#92400e">光在地平线附近，色温暖、影子长</text>
   <text x="96" y="152" font-size="13" fill="#92400e">天空和地面亮度差最小，最好拍</text>

@@ -1,52 +1,82 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
-  <rect width="820" height="440" fill="#f8fafc"/>
+  <defs>
+    <linearGradient id="bgPA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef2f7"/>
+    </linearGradient>
+    <linearGradient id="cardPA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <radialGradient id="skinPA" cx="0.38" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#ffe0c2"/>
+      <stop offset="0.6" stop-color="#f0c9a4"/>
+      <stop offset="1" stop-color="#c99b74"/>
+    </radialGradient>
+    <linearGradient id="hairPA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3528"/>
+      <stop offset="1" stop-color="#24160d"/>
+    </linearGradient>
+    <filter id="shPA" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="820" height="440" fill="url(#bgPA)"/>
   <text x="410" y="34" font-size="17" font-weight="bold" fill="#1e293b" text-anchor="middle">三个角度 + 三个手部动作，够用一整年</text>
 
   <!-- 正面 -->
   <g>
-    <rect x="40" y="58" width="230" height="240" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="40" y="58" width="230" height="240" rx="10" fill="url(#cardPA)" stroke="#cbd5e1" stroke-width="2" filter="url(#shPA)"/>
     <text x="155" y="84" font-size="13.5" font-weight="bold" fill="#334155" text-anchor="middle">① 正面：只适合证件照</text>
-    <circle cx="155" cy="146" r="34" fill="#f0c9a4"/>
     <path d="M155 180 Q112 200 104 250 L206 250 Q198 200 155 180 Z" fill="#64748b"/>
-    <path d="M121 140 Q 155 108 189 140 Q 155 124 121 140 Z" fill="#2f241d"/>
+    <circle cx="155" cy="146" r="34" fill="url(#skinPA)" stroke="#a16207" stroke-width="1.2"/>
+    <path d="M121 140 Q 155 108 189 140 Q 155 124 121 140 Z" fill="url(#hairPA)"/>
+    <ellipse cx="142" cy="146" rx="3" ry="4" fill="#3f2a1d"/><ellipse cx="168" cy="146" rx="3" ry="4" fill="#3f2a1d"/>
+    <path d="M142 164 q13 7 26 0" stroke="#8b5a3c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
     <text x="155" y="276" font-size="11.5" fill="#334155" text-anchor="middle">肩膀最宽、脸最平</text>
   </g>
 
   <!-- 45 度 -->
   <g>
-    <rect x="295" y="58" width="230" height="240" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+    <rect x="295" y="58" width="230" height="240" rx="10" fill="url(#cardPA)" stroke="#16a34a" stroke-width="2" filter="url(#shPA)"/>
     <text x="410" y="84" font-size="13.5" font-weight="bold" fill="#166534" text-anchor="middle">② 侧身 45°：最稳的选择</text>
-    <ellipse cx="410" cy="146" rx="28" ry="34" fill="#f0c9a4"/>
     <path d="M410 180 Q374 200 368 250 L452 250 Q446 200 410 180 Z" fill="#16a34a"/>
-    <path d="M384 142 Q 410 112 436 142 Q 410 128 384 142 Z" fill="#2f241d"/>
+    <ellipse cx="410" cy="146" rx="28" ry="34" fill="url(#skinPA)" stroke="#a16207" stroke-width="1.2"/>
+    <path d="M436 120 a30 34 0 0 1 0 54 z" fill="#c99b74" opacity="0.5"/>
+    <path d="M384 142 Q 410 112 436 142 Q 410 128 384 142 Z" fill="url(#hairPA)"/>
+    <ellipse cx="398" cy="146" rx="3" ry="4" fill="#3f2a1d"/><ellipse cx="422" cy="146" rx="3" ry="4" fill="#3f2a1d"/>
+    <path d="M398 164 q12 6 24 0" stroke="#8b5a3c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
     <line x1="410" y1="286" x2="410" y2="270" stroke="#94a3b8" stroke-width="2"/>
     <text x="410" y="276" font-size="11.5" fill="#334155" text-anchor="middle">肩线变窄，下巴微前伸，显瘦</text>
   </g>
 
   <!-- 侧脸 -->
   <g>
-    <rect x="550" y="58" width="230" height="240" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="550" y="58" width="230" height="240" rx="10" fill="url(#cardPA)" stroke="#2563eb" stroke-width="2" filter="url(#shPA)"/>
     <text x="665" y="84" font-size="13.5" font-weight="bold" fill="#1e40af" text-anchor="middle">③ 侧脸：留一点轮廓光</text>
-    <path d="M665 112 Q 700 122 700 152 Q 700 180 676 188 L668 206 L652 192 Q 630 176 632 148 Q 634 120 665 112 Z" fill="#f0c9a4"/>
-    <path d="M665 112 Q 700 122 700 152 L 690 150 Q 688 126 665 120 Z" fill="#2f241d"/>
+    <path d="M665 112 Q 700 122 700 152 Q 700 180 676 188 L668 206 L652 192 Q 630 176 632 148 Q 634 120 665 112 Z" fill="url(#skinPA)" stroke="#a16207" stroke-width="1.2"/>
+    <path d="M665 112 Q 700 122 700 152 L 690 150 Q 688 126 665 120 Z" fill="url(#hairPA)"/>
     <path d="M665 206 Q 614 224 606 276 L 724 276 Q 716 224 665 206 Z" fill="#2563eb"/>
+    <ellipse cx="684" cy="150" rx="3" ry="4" fill="#3f2a1d"/>
+    <path d="M630 150 Q 638 130 660 124" stroke="#fff7cc" stroke-width="2" fill="none" opacity="0.8"/>
     <text x="665" y="292" font-size="11.5" fill="#334155" text-anchor="middle">背后打一点光，脸不会糊成一片</text>
   </g>
 
   <!-- 手部动作 -->
   <g>
-    <rect x="40" y="318" width="740" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="40" y="318" width="740" height="96" rx="10" fill="url(#cardPA)" stroke="#cbd5e1" stroke-width="2" filter="url(#shPA)"/>
     <text x="58" y="342" font-size="13" font-weight="bold" fill="#1e293b">不会摆就发指令，别说「你随便」</text>
     <g font-size="11.5" fill="#334155">
-      <rect x="58" y="354" width="226" height="46" rx="6" fill="#f1f5f9"/>
+      <rect x="58" y="354" width="226" height="46" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
       <text x="70" y="374">「手摸头发 / 扶帽檐」</text>
       <text x="70" y="392" fill="#64748b">手有事做，人立刻放松</text>
 
-      <rect x="298" y="354" width="226" height="46" rx="6" fill="#f1f5f9"/>
+      <rect x="298" y="354" width="226" height="46" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
       <text x="310" y="374">「往前走两步，回头」</text>
       <text x="310" y="392" fill="#64748b">动作中抓拍最自然</text>
 
-      <rect x="538" y="354" width="226" height="46" rx="6" fill="#f1f5f9"/>
+      <rect x="538" y="354" width="226" height="46" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
       <text x="550" y="374">「看我肩膀后面那棵树」</text>
       <text x="550" y="392" fill="#64748b">眼神有方向，不像在瞪镜头</text>
     </g>
