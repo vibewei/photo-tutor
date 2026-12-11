@@ -14,10 +14,9 @@
     <rect x="96" y="148" width="22" height="48" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
     <rect x="180" y="166" width="24" height="30" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
 
-    <circle cx="130" cy="203" r="7" fill="#d1d5db" stroke="#1f2937" stroke-width="1.2"/>
-    <path d="M121 241 L121 218 Q121 212 130 212 Q139 212 139 218 L139 241 Z" fill="#d1d5db" stroke="#1f2937" stroke-width="1.2"/>
-    <line x1="125" y1="241" x2="124" y2="262" stroke="#1f2937" stroke-width="1.4"/>
-    <line x1="135" y1="241" x2="136" y2="262" stroke="#1f2937" stroke-width="1.4"/>
+    <circle cx="130" cy="200" r="9" fill="#9ca3af"/>
+    <rect x="126" y="207" width="8" height="12" fill="#9ca3af"/>
+    <path d="M117 262 L117 233 C117 223 122 219 130 219 C138 219 143 223 143 233 L143 262 Z" fill="#9ca3af"/>
 
     <text x="130" y="292" font-size="13.5" font-weight="600" fill="#111827" text-anchor="middle">16mm 广角</text>
     <text x="130" y="312" font-size="11.5" fill="#374151" text-anchor="middle">人小、环境多</text>
@@ -33,10 +32,9 @@
     <rect x="258" y="156" width="30" height="40" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
     <rect x="356" y="164" width="26" height="32" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
 
-    <circle cx="325" cy="187" r="9" fill="#d1d5db" stroke="#1f2937" stroke-width="1.2"/>
-    <path d="M313 235 L313 205 Q313 198 325 198 Q337 198 337 205 L337 235 Z" fill="#d1d5db" stroke="#1f2937" stroke-width="1.2"/>
-    <line x1="319" y1="235" x2="318" y2="262" stroke="#1f2937" stroke-width="1.4"/>
-    <line x1="331" y1="235" x2="332" y2="262" stroke="#1f2937" stroke-width="1.4"/>
+    <circle cx="325" cy="194" r="11" fill="#9ca3af"/>
+    <rect x="320" y="203" width="10" height="13" fill="#9ca3af"/>
+    <path d="M306 262 L306 227 C306 215 312 209 325 209 C338 209 344 215 344 227 L344 262 Z" fill="#9ca3af"/>
 
     <text x="325" y="292" font-size="13.5" font-weight="600" fill="#111827" text-anchor="middle">35mm 小广角</text>
     <text x="325" y="312" font-size="11.5" fill="#374151" text-anchor="middle">人景兼顾</text>
@@ -52,10 +50,9 @@
     <rect x="452" y="150" width="34" height="46" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
     <rect x="556" y="158" width="30" height="38" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
 
-    <circle cx="520" cy="173" r="11" fill="#d1d5db" stroke="#1f2937" stroke-width="1.2"/>
-    <path d="M505 230 L505 195 Q505 186 520 186 Q535 186 535 195 L535 230 Z" fill="#d1d5db" stroke="#1f2937" stroke-width="1.2"/>
-    <line x1="512" y1="230" x2="511" y2="262" stroke="#1f2937" stroke-width="1.4"/>
-    <line x1="528" y1="230" x2="529" y2="262" stroke="#1f2937" stroke-width="1.4"/>
+    <circle cx="520" cy="186" r="13" fill="#9ca3af"/>
+    <rect x="514" y="197" width="12" height="14" fill="#9ca3af"/>
+    <path d="M498 262 L498 217 C498 203 505 196 520 196 C535 196 542 203 542 217 L542 262 Z" fill="#9ca3af"/>
 
     <text x="520" y="292" font-size="13.5" font-weight="600" fill="#111827" text-anchor="middle">50mm 标准</text>
     <text x="520" y="312" font-size="11.5" fill="#374151" text-anchor="middle">接近人眼所见</text>
@@ -71,10 +68,9 @@
     <rect x="644" y="146" width="38" height="50" fill="#f3f4f6" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
     <rect x="746" y="154" width="32" height="42" fill="#f3f4f6" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
 
-    <circle cx="715" cy="153" r="13" fill="#d1d5db" stroke="#1f2937" stroke-width="1.2"/>
-    <path d="M697 223 L697 181 Q697 169 715 169 Q733 169 733 181 L733 223 Z" fill="#d1d5db" stroke="#1f2937" stroke-width="1.2"/>
-    <line x1="706" y1="223" x2="705" y2="262" stroke="#1f2937" stroke-width="1.4"/>
-    <line x1="724" y1="223" x2="725" y2="262" stroke="#1f2937" stroke-width="1.4"/>
+    <circle cx="715" cy="176" r="16" fill="#9ca3af"/>
+    <rect x="708" y="189" width="14" height="16" fill="#9ca3af"/>
+    <path d="M689 262 L689 206 C689 190 698 180 715 180 C732 180 741 190 741 206 L741 262 Z" fill="#9ca3af"/>
 
     <text x="715" y="292" font-size="13.5" font-weight="600" fill="#111827" text-anchor="middle">85mm 中长焦</text>
     <text x="715" y="312" font-size="11.5" fill="#374151" text-anchor="middle">人突出、背景压缩虚化</text>

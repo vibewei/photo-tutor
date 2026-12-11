@@ -12,13 +12,15 @@
     <line x1="155" y1="106" x2="155" y2="116" stroke="#1f2937" stroke-width="1.4"/>
     <polygon points="155,126 150,116 160,116" fill="#1f2937"/>
 
-    <g stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 3" fill="none">
-      <circle cx="182" cy="158" r="24"/>
-      <path d="M158 250 L158 208 Q158 182 182 182 Q206 182 206 208 L206 250"/>
+    <g fill="#d1d5db">
+      <circle cx="189" cy="154" r="24"/>
+      <rect x="179" y="172" width="20" height="32"/>
+      <path d="M158 244 L158 212 C158 192 172 186 189 186 C206 186 220 192 220 212 L220 244 Z"/>
     </g>
 
-    <circle cx="155" cy="152" r="24" fill="#f9fafb" stroke="#1f2937" stroke-width="1.6"/>
-    <path d="M132 244 L132 202 Q132 178 155 178 Q178 178 178 202 L178 244 Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.4"/>
+    <circle cx="155" cy="152" r="24" fill="#9ca3af"/>
+    <rect x="145" y="170" width="20" height="32" fill="#9ca3af"/>
+    <path d="M124 244 L124 212 C124 192 138 184 155 184 C172 184 186 192 186 212 L186 244 Z" fill="#9ca3af"/>
 
     <text x="155" y="262" font-size="11.5" fill="#374151" text-anchor="middle">脸白、背景黑、有硬影子</text>
     <text x="155" y="282" font-size="11" fill="#6b7280" text-anchor="middle">只在「必须拍到」时用</text>
@@ -40,8 +42,9 @@
     <polygon points="352,188 349,177 359,181" fill="#374151"/>
     <polygon points="468,188 461,181 471,177" fill="#374151"/>
 
-    <circle cx="410" cy="196" r="20" fill="#f9fafb" stroke="#1f2937" stroke-width="1.6"/>
-    <path d="M390 268 L390 240 Q390 220 410 220 Q430 220 430 240 L430 268 Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.4"/>
+    <circle cx="410" cy="196" r="20" fill="#9ca3af"/>
+    <rect x="402" y="212" width="16" height="26" fill="#9ca3af"/>
+    <path d="M382 268 L382 242 C382 226 394 218 410 218 C426 218 438 226 438 242 L438 268 Z" fill="#9ca3af"/>
 
     <text x="410" y="290" font-size="11.5" fill="#374151" text-anchor="middle">光先打到顶面再撒下来，柔和无硬影</text>
   </g>
@@ -69,8 +72,9 @@
     <polygon points="665,165 660,155 670,155" fill="#374151"/>
     <polygon points="696,163 688,156 697,152" fill="#374151"/>
 
-    <circle cx="665" cy="196" r="20" fill="#f9fafb" stroke="#1f2937" stroke-width="1.6"/>
-    <path d="M645 268 L645 240 Q645 220 665 220 Q685 220 685 240 L685 268 Z" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.4"/>
+    <circle cx="665" cy="196" r="20" fill="#9ca3af"/>
+    <rect x="657" y="212" width="16" height="26" fill="#9ca3af"/>
+    <path d="M637 268 L637 242 C637 226 649 218 665 218 C681 218 693 226 693 242 L693 268 Z" fill="#9ca3af"/>
 
     <text x="665" y="290" font-size="11.5" fill="#374151" text-anchor="middle">适合房间矮、没法跳闪的场合</text>
   </g>
