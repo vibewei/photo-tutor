@@ -67,7 +67,7 @@ export function SimulatorClient({ initial }: { initial: ExposureParams }) {
           />
           <Histogram bins={histogram} />
           <p className="text-xs text-muted-foreground">
-            画面分层模拟：亮度随曝光变化，背景按光圈虚化，快门变慢时画面整体柔化，ISO 升高时暗部起噪点。
+            真实照片分层模拟：亮度随曝光变化，背景按光圈虚化，快门变慢时画面整体柔化，ISO 升高时暗部起噪点。
             真实拍摄还有镜头差异，这里只保证「方向对」。
           </p>
         </div>
@@ -203,10 +203,10 @@ function shakeRisk(scene: ScenePreset, shutter: number, safeShutter: number): Ri
   if (ratio >= 1) {
     return {
       label: "手抖",
-      level: scene.subjectSpeed >= 50 ? "ok" : "warn",
+      level: scene.subjectSpeed >= 50 ? "bad" : "warn",
       text:
         scene.subjectSpeed >= 50
-          ? "水流正在拉成绸缎，记得用三脚架"
+          ? "主体在动，这么慢会拖影"
           : "到了安全快门边缘，建议再快一点",
     };
   }

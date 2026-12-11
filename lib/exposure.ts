@@ -137,7 +137,8 @@ export function motionBlurPx(
   opts: { subjectSpeed: number; safeShutter: number }
 ): number {
   const subject = opts.subjectSpeed * shutter * 4;
-  const shake = Math.max(0, 1 - shutter / opts.safeShutter) * 8;
+  // 只有慢于安全快门才叠加手抖；快门更快时不抖
+  const shake = Math.max(0, shutter / opts.safeShutter - 1) * 8;
   return clamp(subject + shake, 0, 14);
 }
 

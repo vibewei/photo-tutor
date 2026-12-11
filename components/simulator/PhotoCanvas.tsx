@@ -59,10 +59,7 @@ export function PhotoCanvas({
   return (
     <div className="relative aspect-[4/3] overflow-hidden rounded-lg border bg-black">
       {/* 整体亮度 + 轻微柔化（快门） */}
-      <div
-        className="absolute inset-0"
-        style={{ filter: baseFilter, transition: "filter 120ms ease-out" }}
-      >
+      <div className="absolute inset-0" style={{ filter: baseFilter }}>
         {/* 背景层：整图按光圈虚化 */}
         <Image
           src={scene.image}
@@ -70,7 +67,7 @@ export function PhotoCanvas({
           fill
           sizes="(max-width: 1024px) 100vw, 60vw"
           className="object-cover"
-          style={{ filter: `blur(${blurRadius}px)`, transition: "filter 120ms ease-out" }}
+          style={{ filter: `blur(${blurRadius}px)` }}
         />
         {/* 主体层：只在对焦附近清晰 */}
         {sharpPercent < 96 && (
