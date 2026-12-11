@@ -1,127 +1,95 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#eef2f7"/>
-    </linearGradient>
-    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#f1f5f9"/>
-    </linearGradient>
-    <radialGradient id="badgeBlue" cx="0.4" cy="0.32" r="0.85">
-      <stop offset="0" stop-color="#60a5fa"/>
-      <stop offset="0.6" stop-color="#2563eb"/>
-      <stop offset="1" stop-color="#1d4ed8"/>
-    </radialGradient>
-    <radialGradient id="badgeGreen" cx="0.4" cy="0.32" r="0.85">
-      <stop offset="0" stop-color="#4ade80"/>
-      <stop offset="0.6" stop-color="#16a34a"/>
-      <stop offset="1" stop-color="#15803d"/>
-    </radialGradient>
-    <radialGradient id="lensOuter" cx="0.4" cy="0.32" r="0.9">
-      <stop offset="0" stop-color="#4b5563"/>
-      <stop offset="1" stop-color="#111827"/>
-    </radialGradient>
-    <radialGradient id="lensGlass" cx="0.42" cy="0.34" r="0.8">
-      <stop offset="0" stop-color="#9ca3af"/>
-      <stop offset="0.6" stop-color="#4b5563"/>
-      <stop offset="1" stop-color="#1f2937"/>
-    </radialGradient>
-    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#374151"/>
-      <stop offset="1" stop-color="#0f172a"/>
-    </linearGradient>
-    <radialGradient id="dial" cx="0.4" cy="0.3" r="0.85">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.6" stop-color="#cbd5e1"/>
-      <stop offset="1" stop-color="#94a3b8"/>
-    </radialGradient>
-    <linearGradient id="iconBlue" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#eff6ff"/>
-      <stop offset="1" stop-color="#bfdbfe"/>
-    </linearGradient>
-    <linearGradient id="iconGreen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f0fdf4"/>
-      <stop offset="1" stop-color="#bbf7d0"/>
-    </linearGradient>
-    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.2"/>
-    </filter>
-  </defs>
+  <rect width="820" height="300" fill="#ffffff"/>
 
-  <rect x="0" y="0" width="820" height="300" fill="url(#bg)"/>
-  <text x="410" y="32" font-size="17" font-weight="bold" fill="#1e293b" text-anchor="middle">从开箱到拍出第一张，只要五步</text>
+  <text x="410" y="32" font-size="17" font-weight="600" fill="#111827" text-anchor="middle">从开箱到拍出第一张，只要五步</text>
 
-  <!-- 步骤1 -->
+  <!-- ============ 步骤 1 ============ -->
   <g>
-    <rect x="26" y="58" width="142" height="180" rx="10" fill="url(#card)" stroke="#cbd5e1" stroke-width="2" filter="url(#sh)"/>
-    <circle cx="97" cy="90" r="17" fill="url(#badgeBlue)"/>
-    <text x="97" y="96" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
-    <rect x="62" y="122" width="70" height="42" rx="5" fill="url(#iconBlue)" stroke="#2563eb" stroke-width="2" filter="url(#sh)"/>
-    <rect x="72" y="130" width="22" height="14" rx="2" fill="#2563eb"/>
-    <rect x="100" y="130" width="22" height="14" rx="2" fill="#93c5fd"/>
-    <text x="97" y="190" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">装电池和卡</text>
-    <text x="97" y="212" font-size="11" fill="#64748b" text-anchor="middle">底部仓盖推开，</text>
-    <text x="97" y="228" font-size="11" fill="#64748b" text-anchor="middle">卡插到底听到咔</text>
+    <rect x="26" y="58" width="142" height="180" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+    <circle cx="97" cy="90" r="15" fill="#f3f4f6" stroke="#1f2937" stroke-width="1.4"/>
+    <text x="97" y="96" font-size="14" font-weight="600" fill="#111827" text-anchor="middle">1</text>
+
+    <rect x="62" y="122" width="70" height="42" rx="4" fill="#f9fafb" stroke="#1f2937" stroke-width="1.4"/>
+    <rect x="72" y="132" width="22" height="14" rx="2" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
+    <rect x="100" y="132" width="22" height="14" rx="2" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+
+    <text x="97" y="190" font-size="13" font-weight="600" fill="#111827" text-anchor="middle">装电池和卡</text>
+    <text x="97" y="212" font-size="11" fill="#6b7280" text-anchor="middle">底部仓盖推开，</text>
+    <text x="97" y="228" font-size="11" fill="#6b7280" text-anchor="middle">卡插到底听到咔</text>
   </g>
 
-  <!-- 步骤2 -->
+  <!-- ============ 步骤 2 ============ -->
   <g>
-    <rect x="183" y="58" width="142" height="180" rx="10" fill="url(#card)" stroke="#cbd5e1" stroke-width="2" filter="url(#sh)"/>
-    <circle cx="254" cy="90" r="17" fill="url(#badgeBlue)"/>
-    <text x="254" y="96" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
-    <circle cx="254" cy="142" r="26" fill="url(#lensOuter)"/>
-    <circle cx="254" cy="142" r="16" fill="url(#lensGlass)" stroke="#9ca3af" stroke-width="2"/>
-    <circle cx="272" cy="124" r="4" fill="#f8fafc"/>
-    <text x="254" y="190" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">装镜头</text>
-    <text x="254" y="212" font-size="11" fill="#64748b" text-anchor="middle">白点对白点，</text>
-    <text x="254" y="228" font-size="11" fill="#64748b" text-anchor="middle">顺时针拧到底</text>
+    <rect x="183" y="58" width="142" height="180" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+    <circle cx="254" cy="90" r="15" fill="#f3f4f6" stroke="#1f2937" stroke-width="1.4"/>
+    <text x="254" y="96" font-size="14" font-weight="600" fill="#111827" text-anchor="middle">2</text>
+
+    <circle cx="254" cy="142" r="26" fill="#f3f4f6" stroke="#1f2937" stroke-width="1.4"/>
+    <circle cx="254" cy="142" r="16" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+    <circle cx="254" cy="142" r="7" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
+    <circle cx="272" cy="124" r="3.4" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+
+    <text x="254" y="190" font-size="13" font-weight="600" fill="#111827" text-anchor="middle">装镜头</text>
+    <text x="254" y="212" font-size="11" fill="#6b7280" text-anchor="middle">白点对白点，</text>
+    <text x="254" y="228" font-size="11" fill="#6b7280" text-anchor="middle">顺时针拧到底</text>
   </g>
 
-  <!-- 步骤3 -->
+  <!-- ============ 步骤 3 ============ -->
   <g>
-    <rect x="340" y="58" width="142" height="180" rx="10" fill="url(#card)" stroke="#cbd5e1" stroke-width="2" filter="url(#sh)"/>
-    <circle cx="411" cy="90" r="17" fill="url(#badgeBlue)"/>
-    <text x="411" y="96" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
-    <rect x="372" y="120" width="78" height="46" rx="5" fill="url(#screen)" filter="url(#sh)"/>
-    <text x="411" y="148" font-size="11" fill="#e2e8f0" text-anchor="middle">语言 / 日期</text>
-    <text x="411" y="190" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">开机设时间</text>
-    <text x="411" y="212" font-size="11" fill="#64748b" text-anchor="middle">按提示选中文，</text>
-    <text x="411" y="228" font-size="11" fill="#64748b" text-anchor="middle">日期影响照片信息</text>
+    <rect x="340" y="58" width="142" height="180" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+    <circle cx="411" cy="90" r="15" fill="#f3f4f6" stroke="#1f2937" stroke-width="1.4"/>
+    <text x="411" y="96" font-size="14" font-weight="600" fill="#111827" text-anchor="middle">3</text>
+
+    <rect x="372" y="120" width="78" height="46" rx="4" fill="#ffffff" stroke="#1f2937" stroke-width="1.4"/>
+    <line x1="372" y1="134" x2="450" y2="134" stroke="#9ca3af" stroke-width="1"/>
+    <text x="411" y="156" font-size="11" fill="#374151" text-anchor="middle">语言 / 日期</text>
+
+    <text x="411" y="190" font-size="13" font-weight="600" fill="#111827" text-anchor="middle">开机设时间</text>
+    <text x="411" y="212" font-size="11" fill="#6b7280" text-anchor="middle">按提示选中文，</text>
+    <text x="411" y="228" font-size="11" fill="#6b7280" text-anchor="middle">日期影响照片信息</text>
   </g>
 
-  <!-- 步骤4 -->
+  <!-- ============ 步骤 4 ============ -->
   <g>
-    <rect x="497" y="58" width="142" height="180" rx="10" fill="url(#card)" stroke="#cbd5e1" stroke-width="2" filter="url(#sh)"/>
-    <circle cx="568" cy="90" r="17" fill="url(#badgeBlue)"/>
-    <text x="568" y="96" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
-    <circle cx="568" cy="142" r="28" fill="url(#dial)" stroke="#64748b" stroke-width="2" filter="url(#sh)"/>
-    <text x="568" y="150" font-size="17" font-weight="bold" fill="#1e40af" text-anchor="middle">A</text>
-    <text x="568" y="190" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">拨到 A 档</text>
-    <text x="568" y="212" font-size="11" fill="#64748b" text-anchor="middle">转动拨盘到 A，</text>
-    <text x="568" y="228" font-size="11" fill="#64748b" text-anchor="middle">光圈先设 f/4</text>
+    <rect x="497" y="58" width="142" height="180" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+    <circle cx="568" cy="90" r="15" fill="#f3f4f6" stroke="#1f2937" stroke-width="1.4"/>
+    <text x="568" y="96" font-size="14" font-weight="600" fill="#111827" text-anchor="middle">4</text>
+
+    <circle cx="568" cy="142" r="26" fill="#ffffff" stroke="#1f2937" stroke-width="1.4"/>
+    <circle cx="568" cy="142" r="18" fill="#f9fafb" stroke="#6b7280" stroke-width="1"/>
+    <text x="568" y="149" font-size="16" font-weight="600" fill="#111827" text-anchor="middle">A</text>
+    <polygon points="568,110 562,120 574,120" fill="#1f2937"/>
+
+    <text x="568" y="190" font-size="13" font-weight="600" fill="#111827" text-anchor="middle">拨到 A 档</text>
+    <text x="568" y="212" font-size="11" fill="#6b7280" text-anchor="middle">转动拨盘到 A，</text>
+    <text x="568" y="228" font-size="11" fill="#6b7280" text-anchor="middle">光圈先设 f/4</text>
   </g>
 
-  <!-- 步骤5 -->
+  <!-- ============ 步骤 5 ============ -->
   <g>
-    <rect x="654" y="58" width="142" height="180" rx="10" fill="url(#card)" stroke="#16a34a" stroke-width="2.5" filter="url(#sh)"/>
-    <circle cx="725" cy="90" r="17" fill="url(#badgeGreen)"/>
-    <text x="725" y="96" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
-    <rect x="686" y="122" width="78" height="42" rx="5" fill="url(#iconGreen)" stroke="#16a34a" stroke-width="2" filter="url(#sh)"/>
-    <circle cx="725" cy="143" r="12" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-    <text x="725" y="190" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">半按 → 按到底</text>
-    <text x="725" y="212" font-size="11" fill="#64748b" text-anchor="middle">半按出现绿框，</text>
-    <text x="725" y="228" font-size="11" fill="#64748b" text-anchor="middle">再按到底就拍下</text>
+    <rect x="654" y="58" width="142" height="180" fill="#ffffff" stroke="#1f2937" stroke-width="2.2"/>
+    <circle cx="725" cy="90" r="15" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+    <text x="725" y="96" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">5</text>
+
+    <rect x="686" y="122" width="78" height="42" rx="6" fill="#f9fafb" stroke="#1f2937" stroke-width="1.4"/>
+    <circle cx="725" cy="143" r="12" fill="#ffffff" stroke="#1f2937" stroke-width="1.6"/>
+    <circle cx="725" cy="143" r="5" fill="#d1d5db"/>
+
+    <text x="725" y="190" font-size="13" font-weight="600" fill="#111827" text-anchor="middle">半按 → 按到底</text>
+    <text x="725" y="212" font-size="11" fill="#6b7280" text-anchor="middle">半按出现绿框，</text>
+    <text x="725" y="228" font-size="11" fill="#6b7280" text-anchor="middle">再按到底就拍下</text>
   </g>
 
-  <!-- 箭头 -->
-  <g stroke="#94a3b8" stroke-width="2.5" fill="none">
-    <line x1="170" y1="148" x2="180" y2="148"/><polygon points="178,143 187,148 178,153" fill="#94a3b8" stroke="none"/>
-    <line x1="327" y1="148" x2="337" y2="148"/><polygon points="335,143 344,148 335,153" fill="#94a3b8" stroke="none"/>
-    <line x1="484" y1="148" x2="494" y2="148"/><polygon points="492,143 501,148 492,153" fill="#94a3b8" stroke="none"/>
-    <line x1="641" y1="148" x2="651" y2="148"/><polygon points="649,143 658,148 649,153" fill="#94a3b8" stroke="none"/>
+  <!-- ============ 箭头 ============ -->
+  <g stroke="#9ca3af" stroke-width="1.4" fill="none">
+    <line x1="170" y1="148" x2="176" y2="148"/><polygon points="184,148 174,143 174,153" fill="#9ca3af" stroke="none"/>
+    <line x1="327" y1="148" x2="333" y2="148"/><polygon points="341,148 331,143 331,153" fill="#9ca3af" stroke="none"/>
+    <line x1="484" y1="148" x2="490" y2="148"/><polygon points="498,148 488,143 488,153" fill="#9ca3af" stroke="none"/>
+    <line x1="641" y1="148" x2="647" y2="148"/><polygon points="655,148 645,143 645,153" fill="#9ca3af" stroke="none"/>
   </g>
 
-  <rect x="130" y="258" width="560" height="22" rx="11" fill="#fff7ed" stroke="#f59e0b" stroke-width="2" filter="url(#sh)"/>
-  <text x="410" y="272" font-size="12.5" fill="#64748b" text-anchor="middle">第一次开机电池可能只有一点电，先充两小时再出门</text>
+  <g>
+    <rect x="130" y="258" width="560" height="24" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+    <text x="410" y="274" font-size="12" fill="#374151" text-anchor="middle">第一次开机电池可能只有一点电，先充两小时再出门</text>
+  </g>
 </svg>

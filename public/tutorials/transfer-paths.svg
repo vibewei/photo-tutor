@@ -1,125 +1,88 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="390" viewBox="0 0 820 390" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#eef2f7"/>
-    </linearGradient>
-    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#f1f5f9"/>
-    </linearGradient>
-    <linearGradient id="device" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4b5563"/>
-      <stop offset="1" stop-color="#111827"/>
-    </linearGradient>
-    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#60a5fa"/>
-      <stop offset="1" stop-color="#2563eb"/>
-    </linearGradient>
-    <radialGradient id="lens" cx="0.4" cy="0.35" r="0.85">
-      <stop offset="0" stop-color="#9ca3af"/>
-      <stop offset="0.6" stop-color="#4b5563"/>
-      <stop offset="1" stop-color="#1f2937"/>
-    </radialGradient>
-    <linearGradient id="greenSolid" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#22c55e"/>
-      <stop offset="1" stop-color="#15803d"/>
-    </linearGradient>
-    <linearGradient id="greenCard" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f0fdf4"/>
-      <stop offset="1" stop-color="#dcfce7"/>
-    </linearGradient>
-    <linearGradient id="blueCard" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#eff6ff"/>
-      <stop offset="1" stop-color="#dbeafe"/>
-    </linearGradient>
-    <linearGradient id="purpleCard" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#faf5ff"/>
-      <stop offset="1" stop-color="#f3e8ff"/>
-    </linearGradient>
-    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.18"/>
-    </filter>
-  </defs>
+  <rect width="820" height="390" fill="#ffffff"/>
 
-  <rect x="0" y="0" width="820" height="390" fill="url(#bg)"/>
-  <text x="410" y="30" font-size="17" font-weight="bold" fill="#1e293b" text-anchor="middle">照片出相机的三条路，各管一件事</text>
+  <text x="410" y="30" font-size="17" font-weight="600" fill="#111827" text-anchor="middle">照片出相机的三条路，各管一件事</text>
 
-  <!-- 路径1 SnapBridge -->
+  <!-- ============ ① SnapBridge ============ -->
   <g>
-    <rect x="30" y="54" width="760" height="94" rx="8" fill="url(#card)" stroke="#2563eb" stroke-width="2" filter="url(#sh)"/>
-    <text x="48" y="80" font-size="13.5" font-weight="bold" fill="#1e40af">① SnapBridge 无线（最快发朋友圈）</text>
+    <rect x="30" y="54" width="760" height="94" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+    <rect x="30" y="54" width="5" height="94" fill="#1f2937"/>
+    <text x="48" y="80" font-size="13.5" font-weight="600" fill="#111827">① SnapBridge 无线（最快发朋友圈）</text>
 
-    <rect x="48" y="92" width="58" height="40" rx="5" fill="url(#device)"/>
-    <circle cx="77" cy="112" r="12" fill="url(#lens)" stroke="#9ca3af" stroke-width="2"/>
-    <text x="77" y="146" font-size="10.5" fill="#64748b" text-anchor="middle">相机</text>
+    <rect x="48" y="92" width="58" height="40" rx="4" fill="#f3f4f6" stroke="#1f2937" stroke-width="1.4"/>
+    <circle cx="77" cy="112" r="12" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+    <text x="77" y="146" font-size="10.5" fill="#6b7280" text-anchor="middle">相机</text>
 
-    <line x1="112" y1="112" x2="150" y2="112" stroke="#2563eb" stroke-width="2.5"/>
-    <polygon points="148,106 160,112 148,118" fill="#2563eb"/>
-    <text x="136" y="102" font-size="10.5" fill="#2563eb" text-anchor="middle">蓝牙+WiFi</text>
+    <line x1="112" y1="112" x2="148" y2="112" stroke="#6b7280" stroke-width="1.4"/>
+    <polygon points="156,112 146,107 146,117" fill="#6b7280"/>
+    <text x="134" y="104" font-size="10.5" fill="#6b7280" text-anchor="middle">蓝牙+WiFi</text>
 
-    <rect x="166" y="88" width="52" height="48" rx="6" fill="url(#device)"/>
-    <rect x="172" y="96" width="40" height="32" rx="3" fill="url(#screen)"/>
-    <text x="192" y="146" font-size="10.5" fill="#64748b" text-anchor="middle">手机 App</text>
+    <rect x="166" y="88" width="52" height="48" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.4"/>
+    <rect x="172" y="96" width="40" height="32" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+    <text x="192" y="146" font-size="10.5" fill="#6b7280" text-anchor="middle">手机 App</text>
 
-    <line x1="224" y1="112" x2="262" y2="112" stroke="#2563eb" stroke-width="2.5"/>
-    <polygon points="260,106 272,112 260,118" fill="#2563eb"/>
-    <text x="248" y="102" font-size="10.5" fill="#2563eb" text-anchor="middle">保存</text>
+    <line x1="224" y1="112" x2="260" y2="112" stroke="#6b7280" stroke-width="1.4"/>
+    <polygon points="268,112 258,107 258,117" fill="#6b7280"/>
+    <text x="246" y="104" font-size="10.5" fill="#6b7280" text-anchor="middle">保存</text>
 
-    <rect x="278" y="92" width="58" height="40" rx="5" fill="url(#blueCard)" stroke="#2563eb" stroke-width="2"/>
-    <text x="307" y="117" font-size="11" fill="#1e40af" text-anchor="middle">手机相册</text>
+    <rect x="278" y="92" width="58" height="40" rx="4" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2"/>
+    <text x="307" y="117" font-size="11" fill="#374151" text-anchor="middle">手机相册</text>
 
-    <text x="356" y="102" font-size="11.5" fill="#166534">优点：不用拔卡，随时发</text>
-    <text x="356" y="124" font-size="11.5" fill="#b91c1c">缺点：传原图慢、视频基本传不动</text>
+    <text x="356" y="102" font-size="11.5" fill="#374151">优点：不用拔卡，随时发</text>
+    <text x="356" y="124" font-size="11.5" font-weight="600" fill="#111827">缺点：传原图慢、视频基本传不动</text>
   </g>
 
-  <!-- 路径2 读卡器 -->
+  <!-- ============ ② 读卡器 ============ -->
   <g>
-    <rect x="30" y="156" width="760" height="94" rx="8" fill="url(#card)" stroke="#16a34a" stroke-width="2" filter="url(#sh)"/>
-    <text x="48" y="182" font-size="13.5" font-weight="bold" fill="#166534">② 读卡器（导出全部照片的常规做法）</text>
+    <rect x="30" y="156" width="760" height="94" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+    <rect x="30" y="156" width="5" height="94" fill="#1f2937"/>
+    <text x="48" y="182" font-size="13.5" font-weight="600" fill="#111827">② 读卡器（导出全部照片的常规做法）</text>
 
-    <rect x="48" y="194" width="44" height="34" rx="4" fill="url(#greenSolid)"/>
-    <rect x="54" y="200" width="20" height="22" rx="2" fill="#dcfce7"/>
-    <text x="70" y="248" font-size="10.5" fill="#64748b" text-anchor="middle">存储卡</text>
+    <rect x="48" y="194" width="44" height="34" rx="3" fill="#f3f4f6" stroke="#1f2937" stroke-width="1.4"/>
+    <rect x="54" y="200" width="20" height="22" rx="2" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+    <text x="70" y="248" font-size="10.5" fill="#6b7280" text-anchor="middle">存储卡</text>
 
-    <line x1="98" y1="212" x2="132" y2="212" stroke="#16a34a" stroke-width="2.5"/>
-    <polygon points="130,206 142,212 130,218" fill="#16a34a"/>
-    <text x="120" y="202" font-size="10.5" fill="#16a34a" text-anchor="middle">插入</text>
+    <line x1="98" y1="212" x2="130" y2="212" stroke="#6b7280" stroke-width="1.4"/>
+    <polygon points="138,212 128,207 128,217" fill="#6b7280"/>
+    <text x="118" y="204" font-size="10.5" fill="#6b7280" text-anchor="middle">插入</text>
 
-    <rect x="148" y="192" width="66" height="38" rx="5" fill="url(#greenCard)" stroke="#16a34a" stroke-width="2"/>
-    <text x="181" y="216" font-size="11" fill="#166534" text-anchor="middle">读卡器</text>
+    <rect x="148" y="192" width="66" height="38" rx="4" fill="#f9fafb" stroke="#1f2937" stroke-width="1.4"/>
+    <text x="181" y="216" font-size="11" fill="#374151" text-anchor="middle">读卡器</text>
 
-    <line x1="220" y1="212" x2="254" y2="212" stroke="#16a34a" stroke-width="2.5"/>
-    <polygon points="252,206 264,212 252,218" fill="#16a34a"/>
-    <text x="242" y="202" font-size="10.5" fill="#16a34a" text-anchor="middle">USB</text>
+    <line x1="220" y1="212" x2="252" y2="212" stroke="#6b7280" stroke-width="1.4"/>
+    <polygon points="260,212 250,207 250,217" fill="#6b7280"/>
+    <text x="240" y="204" font-size="10.5" fill="#6b7280" text-anchor="middle">USB</text>
 
-    <rect x="270" y="192" width="72" height="38" rx="5" fill="url(#greenSolid)"/>
-    <text x="306" y="216" font-size="11" fill="#ffffff" text-anchor="middle">电脑 / 手机</text>
+    <rect x="270" y="192" width="72" height="38" rx="4" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.4"/>
+    <text x="306" y="216" font-size="11" fill="#374151" text-anchor="middle">电脑 / 手机</text>
 
-    <text x="356" y="204" font-size="11.5" fill="#166534">优点：速度快、能传视频、稳定</text>
-    <text x="356" y="226" font-size="11.5" fill="#b91c1c">缺点：要拔卡，忘了带读卡器就没辙</text>
+    <text x="356" y="204" font-size="11.5" fill="#374151">优点：速度快、能传视频、稳定</text>
+    <text x="356" y="226" font-size="11.5" font-weight="600" fill="#111827">缺点：要拔卡，忘了带读卡器就没辙</text>
   </g>
 
-  <!-- 路径3 数据线 -->
+  <!-- ============ ③ 数据线 ============ -->
   <g>
-    <rect x="30" y="258" width="760" height="94" rx="8" fill="url(#card)" stroke="#9333ea" stroke-width="2" filter="url(#sh)"/>
-    <text x="48" y="284" font-size="13.5" font-weight="bold" fill="#6b21a8">③ 数据线直连（临时应急）</text>
+    <rect x="30" y="258" width="760" height="94" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+    <rect x="30" y="258" width="5" height="94" fill="#1f2937"/>
+    <text x="48" y="284" font-size="13.5" font-weight="600" fill="#111827">③ 数据线直连（临时应急）</text>
 
-    <rect x="48" y="296" width="58" height="38" rx="5" fill="url(#device)"/>
-    <circle cx="77" cy="315" r="11" fill="url(#lens)" stroke="#9ca3af" stroke-width="2"/>
-    <text x="77" y="348" font-size="10.5" fill="#64748b" text-anchor="middle">相机</text>
+    <rect x="48" y="296" width="58" height="38" rx="4" fill="#f3f4f6" stroke="#1f2937" stroke-width="1.4"/>
+    <circle cx="77" cy="315" r="11" fill="#ffffff" stroke="#1f2937" stroke-width="1.2"/>
+    <text x="77" y="348" font-size="10.5" fill="#6b7280" text-anchor="middle">相机</text>
 
-    <path d="M110 315 Q150 300 190 315" stroke="#9333ea" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
-    <polygon points="188,309 200,316 187,321" fill="#9333ea"/>
-    <text x="152" y="306" font-size="10.5" fill="#6b21a8" text-anchor="middle">USB-C 线</text>
+    <path d="M110 315 Q150 300 186 315" fill="none" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="7 5"/>
+    <polygon points="194,318 182,313 186,306" fill="#6b7280"/>
+    <text x="150" y="306" font-size="10.5" fill="#6b7280" text-anchor="middle">USB-C 线</text>
 
-    <rect x="206" y="294" width="72" height="42" rx="5" fill="url(#purpleCard)" stroke="#9333ea" stroke-width="2"/>
-    <text x="242" y="320" font-size="11" fill="#6b21a8" text-anchor="middle">电脑</text>
+    <rect x="206" y="294" width="72" height="42" rx="4" fill="#f9fafb" stroke="#1f2937" stroke-width="1.4"/>
+    <text x="242" y="320" font-size="11" fill="#374151" text-anchor="middle">电脑</text>
 
-    <text x="356" y="306" font-size="11.5" fill="#166534">优点：不用读卡器</text>
-    <text x="356" y="328" font-size="11.5" fill="#b91c1c">缺点：相机要开机耗电，部分系统识别不稳</text>
+    <text x="356" y="306" font-size="11.5" fill="#374151">优点：不用读卡器</text>
+    <text x="356" y="328" font-size="11.5" font-weight="600" fill="#111827">缺点：相机要开机耗电，部分系统识别不稳</text>
   </g>
 
-  <rect x="130" y="362" width="560" height="22" rx="11" fill="#fff7ed" stroke="#f59e0b" stroke-width="2" filter="url(#sh)"/>
-  <text x="410" y="376" font-size="12.5" fill="#92400e" text-anchor="middle">日常：无线发单张，读卡器导全部。数据线只当备用方案。</text>
+  <g>
+    <rect x="130" y="362" width="560" height="22" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+    <text x="410" y="377" font-size="12" fill="#374151" text-anchor="middle">日常：无线发单张，读卡器导全部。数据线只当备用方案。</text>
+  </g>
 </svg>

@@ -1,109 +1,98 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="420" viewBox="0 0 820 420" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#eef2f7"/>
-    </linearGradient>
-    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#f1f5f9"/>
-    </linearGradient>
-    <linearGradient id="skyDull" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#bfdbfe"/>
-      <stop offset="1" stop-color="#93c5fd"/>
-    </linearGradient>
-    <linearGradient id="skyGood" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#60a5fa"/>
-      <stop offset="1" stop-color="#1d4ed8"/>
-    </linearGradient>
-    <linearGradient id="waterBad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#64748b"/>
-      <stop offset="1" stop-color="#475569"/>
-    </linearGradient>
-    <linearGradient id="waterGood" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3b82f6"/>
-      <stop offset="1" stop-color="#1e3a8a"/>
-    </linearGradient>
-    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#94a3b8"/>
-      <stop offset="1" stop-color="#64748b"/>
-    </linearGradient>
-    <linearGradient id="silkWater" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#cbd5e1"/>
-      <stop offset="1" stop-color="#94a3b8"/>
-    </linearGradient>
-    <radialGradient id="rainDrop" cx="0.4" cy="0.35" r="0.8">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#cbd5e1"/>
-    </radialGradient>
-    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.18"/>
-    </filter>
-  </defs>
+  <rect width="820" height="420" fill="#ffffff"/>
 
-  <rect x="0" y="0" width="820" height="420" fill="url(#bg)"/>
-  <text x="410" y="30" font-size="17" font-weight="bold" fill="#1e293b" text-anchor="middle">三片滤镜，各自解决一个真问题</text>
-  <text x="410" y="50" font-size="12.5" fill="#64748b" text-anchor="middle">每格上面是「没用」，下面是「用了」；滤镜拧在镜头前端，Z30 套头口径 46mm</text>
+  <text x="410" y="30" font-size="17" font-weight="600" fill="#111827" text-anchor="middle">三片滤镜，各自解决一个真问题</text>
+  <text x="410" y="50" font-size="12.5" fill="#6b7280" text-anchor="middle">每格上面是「没用」，下面是「用了」；滤镜拧在镜头前端，Z30 套头口径 46mm</text>
 
-  <!-- UV -->
+  <!-- ============ UV 镜 ============ -->
   <g>
-    <text x="150" y="78" font-size="14" font-weight="bold" fill="#1e40af" text-anchor="middle">UV 镜</text>
-    <rect x="30" y="88" width="240" height="100" rx="6" fill="url(#card)" stroke="#cbd5e1" stroke-width="2" filter="url(#sh)"/>
-    <rect x="30" y="88" width="240" height="60" fill="url(#skyDull)"/>
-    <path d="M30 148 L100 116 L170 148 L240 122 L270 148 L270 188 L30 188 Z" fill="url(#ground)"/>
-    <text x="150" y="208" font-size="11" fill="#64748b" text-anchor="middle">不装：画面正常</text>
+    <text x="150" y="76" font-size="14" font-weight="600" fill="#111827" text-anchor="middle">UV 镜</text>
 
-    <rect x="30" y="218" width="240" height="100" rx="6" fill="url(#card)" stroke="#cbd5e1" stroke-width="2" filter="url(#sh)"/>
-    <rect x="30" y="218" width="240" height="60" fill="url(#skyDull)"/>
-    <path d="M30 278 L100 246 L170 278 L240 252 L270 278 L270 318 L30 318 Z" fill="url(#ground)"/>
-    <text x="150" y="338" font-size="11" fill="#334155" text-anchor="middle">装了：看起来几乎一样</text>
-    <text x="150" y="360" font-size="12" fill="#166534" text-anchor="middle" font-weight="bold">真正的用处：挡灰、挡划伤</text>
-    <text x="150" y="378" font-size="11" fill="#64748b" text-anchor="middle">坏了换一片，比换镜头便宜</text>
+    <rect x="30" y="86" width="240" height="100" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+    <rect x="30" y="86" width="240" height="54" fill="#f3f4f6"/>
+    <path d="M30 140 L96 108 L162 140 L228 112 L270 140 L270 186 L30 186 Z" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.2"/>
+    <text x="150" y="204" font-size="11" fill="#6b7280" text-anchor="middle">不装：画面正常</text>
+
+    <rect x="30" y="216" width="240" height="100" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+    <rect x="30" y="216" width="240" height="54" fill="#f3f4f6"/>
+    <path d="M30 270 L96 238 L162 270 L228 242 L270 270 L270 316 L30 316 Z" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.2"/>
+    <text x="150" y="336" font-size="11" fill="#374151" text-anchor="middle">装了：看起来几乎一样</text>
+    <text x="150" y="358" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">真正的用处：挡灰、挡划伤</text>
+    <text x="150" y="376" font-size="11" fill="#6b7280" text-anchor="middle">坏了换一片，比换镜头便宜</text>
   </g>
 
-  <!-- CPL -->
+  <!-- ============ CPL 偏振镜 ============ -->
   <g>
-    <text x="410" y="78" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">CPL 偏振镜</text>
-    <rect x="290" y="88" width="240" height="100" rx="6" fill="url(#card)" stroke="#cbd5e1" stroke-width="2" filter="url(#sh)"/>
-    <rect x="290" y="88" width="240" height="52" fill="url(#skyDull)"/>
-    <rect x="290" y="140" width="240" height="48" fill="url(#waterBad)"/>
-    <g fill="#e2e8f0" opacity="0.9">
-      <rect x="310" y="156" width="60" height="4"/><rect x="390" y="168" width="80" height="4"/><rect x="490" y="152" width="40" height="4"/>
-    </g>
-    <text x="410" y="208" font-size="11" fill="#b91c1c" text-anchor="middle">不装：水面反光一片白，天空发灰</text>
+    <text x="410" y="76" font-size="14" font-weight="600" fill="#111827" text-anchor="middle">CPL 偏振镜</text>
 
-    <rect x="290" y="218" width="240" height="100" rx="6" fill="url(#card)" stroke="#cbd5e1" stroke-width="2" filter="url(#sh)"/>
-    <rect x="290" y="218" width="240" height="52" fill="url(#skyGood)"/>
-    <rect x="290" y="270" width="240" height="48" fill="url(#waterGood)"/>
-    <text x="410" y="338" font-size="11" fill="#166534" text-anchor="middle">装了：天空蓝透、水面见底</text>
-    <text x="410" y="360" font-size="12" fill="#166534" text-anchor="middle" font-weight="bold">用处：去反光、让天空更蓝</text>
-    <text x="410" y="378" font-size="11" fill="#64748b" text-anchor="middle">装好后转动前圈，边转边看效果</text>
+    <rect x="290" y="86" width="240" height="100" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+    <rect x="290" y="86" width="240" height="48" fill="#e5e7eb"/>
+    <rect x="290" y="134" width="240" height="52" fill="#9ca3af"/>
+    <g stroke="#f9fafb" stroke-width="3">
+      <line x1="300" y1="150" x2="370" y2="150"/>
+      <line x1="390" y1="166" x2="470" y2="166"/>
+      <line x1="490" y1="146" x2="530" y2="146"/>
+    </g>
+    <text x="410" y="204" font-size="11" fill="#374151" text-anchor="middle">不装：水面反光一片白，天空发灰</text>
+
+    <rect x="290" y="216" width="240" height="100" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+    <rect x="290" y="216" width="240" height="48" fill="#d1d5db"/>
+    <g stroke="#f9fafb" stroke-width="1.2">
+      <line x1="302" y1="224" x2="302" y2="260"/>
+      <line x1="326" y1="224" x2="326" y2="260"/>
+      <line x1="350" y1="224" x2="350" y2="260"/>
+      <line x1="374" y1="224" x2="374" y2="260"/>
+      <line x1="398" y1="224" x2="398" y2="260"/>
+      <line x1="422" y1="224" x2="422" y2="260"/>
+      <line x1="446" y1="224" x2="446" y2="260"/>
+      <line x1="470" y1="224" x2="470" y2="260"/>
+      <line x1="494" y1="224" x2="494" y2="260"/>
+      <line x1="518" y1="224" x2="518" y2="260"/>
+    </g>
+    <rect x="290" y="264" width="240" height="52" fill="#f3f4f6"/>
+    <g fill="#d1d5db" stroke="#9ca3af" stroke-width="1">
+      <ellipse cx="340" cy="296" rx="14" ry="7"/>
+      <ellipse cx="392" cy="284" rx="10" ry="5"/>
+      <ellipse cx="452" cy="298" rx="16" ry="8"/>
+      <ellipse cx="500" cy="286" rx="9" ry="4"/>
+    </g>
+    <text x="410" y="336" font-size="11" fill="#374151" text-anchor="middle">装了：天空蓝透、水面见底</text>
+    <text x="410" y="358" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">用处：去反光、让天空更蓝</text>
+    <text x="410" y="376" font-size="11" fill="#6b7280" text-anchor="middle">装好后转动前圈，边转边看效果</text>
   </g>
 
-  <!-- ND -->
+  <!-- ============ ND 减光镜 ============ -->
   <g>
-    <text x="670" y="78" font-size="14" font-weight="bold" fill="#6b21a8" text-anchor="middle">ND 减光镜</text>
-    <rect x="550" y="88" width="240" height="100" rx="6" fill="url(#card)" stroke="#cbd5e1" stroke-width="2" filter="url(#sh)"/>
-    <path d="M600 88 L620 188 M650 88 L670 188" stroke="#f8fafc" stroke-width="9"/>
-    <g fill="url(#rainDrop)">
-      <circle cx="612" cy="120" r="3"/><circle cx="640" cy="106" r="3"/><circle cx="590" cy="140" r="3"/>
-      <circle cx="660" cy="132" r="3"/><circle cx="700" cy="112" r="3"/><circle cx="726" cy="146" r="3"/>
-    </g>
-    <text x="670" y="208" font-size="11" fill="#64748b" text-anchor="middle">不装：白天快门降不下来</text>
+    <text x="670" y="76" font-size="14" font-weight="600" fill="#111827" text-anchor="middle">ND 减光镜</text>
 
-    <rect x="550" y="218" width="240" height="100" rx="6" fill="url(#card)" stroke="#cbd5e1" stroke-width="2" filter="url(#sh)"/>
-    <g fill="url(#silkWater)" opacity="0.5">
-      <ellipse cx="626" cy="264" rx="48" ry="13"/>
-      <ellipse cx="704" cy="282" rx="54" ry="11"/>
-      <ellipse cx="642" cy="302" rx="42" ry="9"/>
+    <rect x="550" y="86" width="240" height="100" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+    <g stroke="#9ca3af" stroke-width="1.4">
+      <line x1="600" y1="96" x2="592" y2="180"/>
+      <line x1="640" y1="96" x2="632" y2="180"/>
+      <line x1="680" y1="96" x2="672" y2="180"/>
+      <line x1="720" y1="96" x2="712" y2="180"/>
     </g>
-    <rect x="612" y="232" width="8" height="72" rx="4" fill="#f8fafc" opacity="0.9"/>
-    <rect x="676" y="240" width="8" height="62" rx="4" fill="#f8fafc" opacity="0.9"/>
-    <text x="670" y="338" font-size="11" fill="#6b21a8" text-anchor="middle">装了：水变丝绸，云会流动</text>
-    <text x="670" y="360" font-size="12" fill="#166534" text-anchor="middle" font-weight="bold">用处：白天也能拍长曝光</text>
-    <text x="670" y="378" font-size="11" fill="#64748b" text-anchor="middle">配三脚架，曝光 1~30 秒</text>
+    <g fill="#6b7280">
+      <circle cx="612" cy="120" r="3"/><circle cx="648" cy="106" r="3"/><circle cx="590" cy="142" r="3"/>
+      <circle cx="668" cy="132" r="3"/><circle cx="704" cy="114" r="3"/><circle cx="730" cy="148" r="3"/>
+    </g>
+    <text x="670" y="204" font-size="11" fill="#6b7280" text-anchor="middle">不装：白天快门降不下来</text>
+
+    <rect x="550" y="216" width="240" height="100" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+    <g stroke="#cbd5e1" stroke-width="2" fill="none">
+      <path d="M566 262 q34 -8 68 0 q34 8 68 0 q34 -8 68 0"/>
+      <path d="M566 282 q34 -8 68 0 q34 8 68 0 q34 -8 68 0"/>
+      <path d="M566 302 q34 -8 68 0 q34 8 68 0 q34 -8 68 0"/>
+    </g>
+    <rect x="612" y="232" width="8" height="70" rx="4" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
+    <rect x="676" y="240" width="8" height="62" rx="4" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
+    <text x="670" y="336" font-size="11" fill="#374151" text-anchor="middle">装了：水变丝绸，云会流动</text>
+    <text x="670" y="358" font-size="12" font-weight="600" fill="#111827" text-anchor="middle">用处：白天也能拍长曝光</text>
+    <text x="670" y="376" font-size="11" fill="#6b7280" text-anchor="middle">配三脚架，曝光 1~30 秒</text>
   </g>
 
-  <rect x="120" y="392" width="580" height="22" rx="11" fill="#fff7ed" stroke="#f59e0b" stroke-width="2" filter="url(#sh)"/>
-  <text x="410" y="404" font-size="12.5" fill="#92400e" text-anchor="middle">买第一片：CPL（用得最多）；第二片：ND。UV 就当是给镜头买保险。</text>
+  <g>
+    <rect x="120" y="392" width="580" height="22" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+    <text x="410" y="407" font-size="12" fill="#374151" text-anchor="middle">买第一片：CPL（用得最多）；第二片：ND。UV 就当是给镜头买保险。</text>
+  </g>
 </svg>
