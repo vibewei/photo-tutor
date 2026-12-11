@@ -65,6 +65,7 @@ export function PhotoCanvas({
           src={scene.image}
           alt=""
           fill
+          priority
           sizes="(max-width: 1024px) 100vw, 60vw"
           className="object-cover"
           style={{ filter: `blur(${blurRadius}px)` }}
@@ -79,6 +80,7 @@ export function PhotoCanvas({
               src={scene.image}
               alt=""
               fill
+              priority
               sizes="(max-width: 1024px) 100vw, 60vw"
               className="object-cover"
             />

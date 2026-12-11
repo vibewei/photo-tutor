@@ -22,12 +22,15 @@ export function Histogram({ bins }: { bins: number[] }) {
       >
         <rect width={width} height={height} className="fill-muted" opacity="0.35" />
         {bins.map((value, index) => {
-          const barHeight = Math.max(1, value * (height - 6));
+          // 统一保留两位小数：避免服务端/客户端浮点格式化差异触发 hydration 警告
+          const barHeight = Math.round(Math.max(1, value * (height - 6)) * 100) / 100;
+          const x = Math.round(index * (barWidth + gap) * 100) / 100;
+          const y = Math.round((height - barHeight) * 100) / 100;
           return (
             <rect
               key={index}
-              x={index * (barWidth + gap)}
-              y={height - barHeight}
+              x={x}
+              y={y}
               width={barWidth}
               height={barHeight}
               className="fill-foreground"
