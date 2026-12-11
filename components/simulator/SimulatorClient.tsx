@@ -8,7 +8,6 @@ import { RiskMeters, type RiskItem } from "@/components/simulator/RiskMeters";
 import { ScenarioPicker } from "@/components/simulator/ScenarioPicker";
 import {
   APERTURE_STOPS,
-  DEFAULT_EXPOSURE,
   ISO_STOPS,
   SHUTTER_STOPS,
   apertureBlurRadius,
@@ -29,8 +28,8 @@ export function SimulatorClient({ initial }: { initial: ExposureParams }) {
   const [scene, setScene] = useState<ScenePreset>(SCENE_PRESETS[0]);
   const [params, setParams] = useState<ExposureParams>(initial);
 
-  const result = useMemo(() => calcExposure(params, DEFAULT_EXPOSURE), [params]);
-  const histogram = useMemo(() => buildHistogram(params, DEFAULT_EXPOSURE), [params]);
+  const result = useMemo(() => calcExposure(params, scene.ideal), [params, scene]);
+  const histogram = useMemo(() => buildHistogram(params, scene.ideal), [params, scene]);
   const equivalents = useMemo(() => equivalentExposures(params), [params]);
   const evOffset = Math.log2(result.ratio);
 
@@ -124,7 +123,7 @@ export function SimulatorClient({ initial }: { initial: ExposureParams }) {
             <div className="text-xs text-muted-foreground">EV 曝光值</div>
             <div className="mt-1 text-2xl font-bold">{result.ev.toFixed(1)}</div>
             <div className="mt-1 text-xs text-muted-foreground">
-              比基准 {evOffset >= 0 ? "+" : ""}
+              比推荐参数 {evOffset >= 0 ? "+" : ""}
               {evOffset.toFixed(1)} 档
             </div>
           </div>
