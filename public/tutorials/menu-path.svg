@@ -1,112 +1,75 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="430" viewBox="0 0 820 430" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#eef2f7"/>
-    </linearGradient>
-    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#f1f5f9"/>
-    </linearGradient>
-    <linearGradient id="device" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#374151"/>
-      <stop offset="1" stop-color="#111827"/>
-    </linearGradient>
-    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1f2937"/>
-      <stop offset="1" stop-color="#0b1120"/>
-    </linearGradient>
-    <linearGradient id="scrGlare" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.08"/>
-      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="tabActive" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3b82f6"/>
-      <stop offset="1" stop-color="#1d4ed8"/>
-    </linearGradient>
-    <linearGradient id="tabInactive" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4b5563"/>
-      <stop offset="1" stop-color="#1f2937"/>
-    </linearGradient>
-    <linearGradient id="rowSel" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.34"/>
-      <stop offset="1" stop-color="#2563eb" stop-opacity="0.18"/>
-    </linearGradient>
-    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.22"/>
-    </filter>
-  </defs>
+  <rect width="820" height="430" fill="#ffffff"/>
 
-  <rect x="0" y="0" width="820" height="430" fill="url(#bg)"/>
-  <text x="410" y="32" font-size="17" font-weight="bold" fill="#1e293b" text-anchor="middle">Z30 的菜单长这样：六排标签，每排好几页</text>
-  <text x="410" y="54" font-size="12.5" fill="#64748b" text-anchor="middle">按 MENU 键进来，左右拨动切换标签（播放 / 拍照 / 视频 / 自定义 / 设置 / 我的）</text>
+  <text x="410" y="32" font-size="17" font-weight="600" fill="#111827" text-anchor="middle">Z30 的菜单长这样：六排标签，每排好几页</text>
+  <text x="410" y="54" font-size="12.5" fill="#6b7280" text-anchor="middle">按 MENU 键进来，左右拨动切换标签（播放 / 拍照 / 视频 / 自定义 / 设置 / 我的）</text>
 
-  <!-- 屏幕示意 -->
-  <rect x="40" y="72" width="330" height="286" rx="10" fill="url(#device)" stroke="#0f172a" stroke-width="3" filter="url(#sh)"/>
-  <rect x="40" y="72" width="330" height="286" rx="10" fill="url(#scr)"/>
-  <rect x="40" y="72" width="330" height="286" rx="10" fill="url(#scrGlare)"/>
+  <!-- ================= 菜单界面（官方线稿风格） ================= -->
+  <rect x="40" y="72" width="330" height="286" rx="8" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
 
   <!-- 标签栏 -->
   <g font-size="11" text-anchor="middle">
-    <rect x="52" y="86" width="44" height="26" rx="4" fill="url(#tabInactive)"/>
-    <text x="74" y="104" fill="#9ca3af">播放</text>
-    <rect x="100" y="86" width="44" height="26" rx="4" fill="url(#tabActive)"/>
-    <text x="122" y="104" fill="#ffffff" font-weight="bold">拍照</text>
-    <rect x="148" y="86" width="44" height="26" rx="4" fill="url(#tabInactive)"/>
-    <text x="170" y="104" fill="#9ca3af">视频</text>
-    <rect x="196" y="86" width="44" height="26" rx="4" fill="url(#tabInactive)"/>
-    <text x="218" y="104" fill="#9ca3af">自定义</text>
-    <rect x="244" y="86" width="44" height="26" rx="4" fill="url(#tabInactive)"/>
-    <text x="266" y="104" fill="#9ca3af">设置</text>
-    <rect x="292" y="86" width="44" height="26" rx="4" fill="url(#tabInactive)"/>
-    <text x="314" y="104" fill="#9ca3af">我的</text>
+    <rect x="52" y="86" width="44" height="26" rx="3" fill="#ffffff" stroke="#9ca3af" stroke-width="1.1"/>
+    <text x="74" y="104" fill="#374151">播放</text>
+    <rect x="100" y="86" width="44" height="26" rx="3" fill="#1f2937" stroke="#1f2937" stroke-width="1.1"/>
+    <text x="122" y="104" fill="#ffffff" font-weight="600">拍照</text>
+    <rect x="148" y="86" width="44" height="26" rx="3" fill="#ffffff" stroke="#9ca3af" stroke-width="1.1"/>
+    <text x="170" y="104" fill="#374151">视频</text>
+    <rect x="196" y="86" width="44" height="26" rx="3" fill="#ffffff" stroke="#9ca3af" stroke-width="1.1"/>
+    <text x="218" y="104" fill="#374151">自定义</text>
+    <rect x="244" y="86" width="44" height="26" rx="3" fill="#ffffff" stroke="#9ca3af" stroke-width="1.1"/>
+    <text x="266" y="104" fill="#374151">设置</text>
+    <rect x="292" y="86" width="44" height="26" rx="3" fill="#ffffff" stroke="#9ca3af" stroke-width="1.1"/>
+    <text x="314" y="104" fill="#374151">我的</text>
   </g>
 
-  <!-- 页码 -->
-  <text x="60" y="134" font-size="11" fill="#9ca3af">第 1 页 / 共 4 页</text>
+  <text x="60" y="134" font-size="11" fill="#6b7280">第 1 页 / 共 4 页</text>
+  <line x1="56" y1="140" x2="354" y2="140" stroke="#e5e7eb" stroke-width="1"/>
 
   <!-- 列表 -->
   <g font-size="12.5">
-    <rect x="56" y="144" width="298" height="34" rx="4" fill="url(#rowSel)"/>
-    <text x="68" y="166" fill="#ffffff" font-weight="bold">图像品质</text>
-    <text x="340" y="166" fill="#dbeafe" text-anchor="end">NEF+JPEG 精细</text>
+    <rect x="56" y="144" width="298" height="34" fill="#f3f4f6"/>
+    <text x="68" y="166" fill="#111827" font-weight="600">图像品质</text>
+    <text x="340" y="166" fill="#111827" font-weight="600" text-anchor="end">NEF+JPEG 精细</text>
 
-    <rect x="56" y="184" width="298" height="34" rx="4" fill="#374151" opacity="0.6"/>
-    <text x="68" y="206" fill="#e5e7eb">图像尺寸</text>
-    <text x="340" y="206" fill="#9ca3af" text-anchor="end">L</text>
+    <text x="68" y="206" fill="#374151">图像尺寸</text>
+    <text x="340" y="206" fill="#374151" text-anchor="end">L</text>
+    <line x1="56" y1="180" x2="354" y2="180" stroke="#e5e7eb" stroke-width="1"/>
 
-    <rect x="56" y="224" width="298" height="34" rx="4" fill="#374151" opacity="0.6"/>
-    <text x="68" y="246" fill="#e5e7eb">白平衡</text>
-    <text x="340" y="246" fill="#9ca3af" text-anchor="end">自动</text>
+    <text x="68" y="246" fill="#374151">白平衡</text>
+    <text x="340" y="246" fill="#374151" text-anchor="end">自动</text>
+    <line x1="56" y1="220" x2="354" y2="220" stroke="#e5e7eb" stroke-width="1"/>
 
-    <rect x="56" y="264" width="298" height="34" rx="4" fill="#374151" opacity="0.6"/>
-    <text x="68" y="286" fill="#e5e7eb">优化校准</text>
-    <text x="340" y="286" fill="#9ca3af" text-anchor="end">标准</text>
-  </g>
-  <text x="60" y="330" font-size="11" fill="#9ca3af">上下拨动选择，按 OK 进入修改</text>
-
-  <!-- 右侧三条路径 -->
-  <text x="400" y="86" font-size="13.5" font-weight="bold" fill="#1e293b">三个最常改的项目，这样找：</text>
-
-  <g>
-    <rect x="400" y="98" width="380" height="58" rx="6" fill="url(#card)" stroke="#2563eb" stroke-width="2" filter="url(#sh)"/>
-    <text x="414" y="120" font-size="12.5" fill="#1e40af" font-weight="bold">图像品质（决定能不能后期）</text>
-    <text x="414" y="143" font-size="12" fill="#334155">MENU → 拍照 → 第 1 页 → 图像品质 → NEF+JPEG</text>
+    <text x="68" y="286" fill="#374151">优化校准</text>
+    <text x="340" y="286" fill="#374151" text-anchor="end">标准</text>
+    <line x1="56" y1="260" x2="354" y2="260" stroke="#e5e7eb" stroke-width="1"/>
+    <line x1="56" y1="300" x2="354" y2="300" stroke="#e5e7eb" stroke-width="1"/>
   </g>
 
+  <text x="60" y="330" font-size="11" fill="#6b7280">上下拨动选择，按 OK 进入修改</text>
+
+  <!-- ================= 右侧三条路径 ================= -->
+  <text x="400" y="86" font-size="13.5" font-weight="600" fill="#111827">三个最常改的项目，这样找：</text>
+
   <g>
-    <rect x="400" y="166" width="380" height="58" rx="6" fill="url(#card)" stroke="#16a34a" stroke-width="2" filter="url(#sh)"/>
-    <text x="414" y="188" font-size="12.5" fill="#166534" font-weight="bold">自动对焦模式（决定抓不抓得住）</text>
-    <text x="414" y="211" font-size="12" fill="#334155">MENU → 拍照 → 第 3 页 → 自动对焦 → AF-A</text>
+    <rect x="400" y="98" width="380" height="58" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.4"/>
+    <text x="414" y="120" font-size="12.5" fill="#111827" font-weight="600">图像品质（决定能不能后期）</text>
+    <text x="414" y="143" font-size="12" fill="#374151">MENU → 拍照 → 第 1 页 → 图像品质 → NEF+JPEG</text>
   </g>
 
   <g>
-    <rect x="400" y="234" width="380" height="58" rx="6" fill="url(#card)" stroke="#9333ea" stroke-width="2" filter="url(#sh)"/>
-    <text x="414" y="256" font-size="12.5" fill="#6b21a8" font-weight="bold">静音拍摄（图书馆、博物馆用）</text>
-    <text x="414" y="279" font-size="12" fill="#334155">MENU → 设置 → 第 2 页 → 静音拍摄 → 开启</text>
+    <rect x="400" y="166" width="380" height="58" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.4"/>
+    <text x="414" y="188" font-size="12.5" fill="#111827" font-weight="600">自动对焦模式（决定抓不抓得住）</text>
+    <text x="414" y="211" font-size="12" fill="#374151">MENU → 拍照 → 第 3 页 → 自动对焦 → AF-A</text>
   </g>
 
-  <rect x="400" y="304" width="380" height="54" rx="6" fill="#fff7ed" stroke="#f59e0b" stroke-width="2" filter="url(#sh)"/>
-  <text x="414" y="326" font-size="12.5" fill="#92400e" font-weight="bold">别每次都钻进菜单：</text>
-  <text x="414" y="347" font-size="12" fill="#92400e">常用 12 项设好一次就行了，日常只按 i 键用快捷菜单。</text>
+  <g>
+    <rect x="400" y="234" width="380" height="58" rx="6" fill="#ffffff" stroke="#1f2937" stroke-width="1.4"/>
+    <text x="414" y="256" font-size="12.5" fill="#111827" font-weight="600">静音拍摄（图书馆、博物馆用）</text>
+    <text x="414" y="279" font-size="12" fill="#374151">MENU → 设置 → 第 2 页 → 静音拍摄 → 开启</text>
+  </g>
+
+  <rect x="400" y="304" width="380" height="54" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+  <text x="414" y="326" font-size="12.5" fill="#111827" font-weight="600">别每次都钻进菜单：</text>
+  <text x="414" y="347" font-size="12" fill="#374151">常用 12 项设好一次就行了，日常只按 i 键用快捷菜单。</text>
 </svg>
